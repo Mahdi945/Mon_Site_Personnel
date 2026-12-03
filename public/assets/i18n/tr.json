@@ -1,37 +1,278 @@
 {
-    "NAVBAR": {
-      "HOME": "Ana Sayfa",
-      "ABOUT": "Hakkında",
-      "CONTACT": "İletişim",
-      "LANGUAGES": "Diller",
-      "FRENCH": "Fransızca",
-      "ENGLISH": "İngilizce",
-      "ARABIC": "Arapça",
-      "GERMAN": "Almanca",
-      "TURKISH": "Türkçe",
-      "SPANISH": "İspanyolca",
-      "DARK_MODE": "Karanlık Mod",
-      "LIGHT_MODE": "Aydınlık Mod"
+  "NAV": {
+    "MAIN": "Ana menü",
+    "SKIP": "İçeriğe geç",
+    "HOME": "Ana sayfa",
+    "ABOUT": "Hakkımda",
+    "SKILLS": "Yetenekler",
+    "EXPERIENCE": "Deneyim",
+    "PROJECTS": "Projeler",
+    "CONTACT": "İletişim",
+    "CV": "CV indir",
+    "THEME": "Açık / koyu tema",
+    "LANGUAGE": "Dili değiştir",
+    "MENU": "Menüyü aç"
+  },
+  "HERO": {
+    "AVAILABLE": "Çalışan öğrenci (Werkstudent) pozisyonlarına açığım",
+    "GREETING": "Merhaba, ben",
+    "ROLES": ["Full-Stack Geliştirici", "Veri Bilimi Öğrencisi", "Angular & NestJS Mühendisi", "Makine Öğrenmesi Meraklısı"],
+    "PITCH": "Veritabanı tasarımından kullanıcı arayüzüne kadar eksiksiz web uygulamaları geliştiriyorum ve bu mühendislik bakış açısını artık veri bilimi ile makine öğrenmesine taşıyorum.",
+    "CTA_PROJECTS": "Projelerimi gör",
+    "CTA_CV": "CV indir",
+    "LOCATION": "Köthen (Anhalt), Almanya",
+    "BADGE_MASTER": "Veri Bilimi yüksek lisans öğrencisi"
+  },
+  "STATS": {
+    "EXPERIENCE": "profesyonel deneyim",
+    "PROJECTS": "tamamlanan proje",
+    "LANGUAGES": "konuşulan dil",
+    "ERROR": "ML modelimin tahmin hatası (nRMSE)"
+  },
+  "ABOUT": {
+    "KICKER": "Hakkımda",
+    "TITLE": "Ürün çıkaran bir geliştirici, yetişmekte olan bir veri bilimci",
+    "P1": "Ben Mehdi. Hochschule Anhalt'ta Veri Bilimi yüksek lisans öğrencisiyim ve ISET Radès'ten Bilgi Teknolojileri (Bilgi Sistemleri Geliştirme) alanında lisans derecem var.",
+    "P2": "Son yıllarda gerçek şirketler için full-stack uygulamalar geliştirdim: akaryakıt istasyonları ile taşımacılık ve lojistik için ERP sistemleri, kurumsal web siteleri ve iç araçlar. Çoğunlukla Angular, NestJS/Node.js ve SQL/NoSQL veritabanlarıyla çalıştım; gereksinim analizi, veritabanı tasarımı, backend ve frontend benim sorumluluğumdaydı.",
+    "P3": "Bugün bu deneyimi makine öğrenmesiyle birleştiriyorum: veri hazırlama ve özellik mühendisliğinden canlı ortamda çalışan modellere kadar. Yapılandırılmış, analitik ve güvenilir çalışırım; yazılım geliştirme, veri bilimi veya genel olarak bilişim alanında çalışan öğrenci pozisyonu arıyorum.",
+    "INTERESTS": "Kodun dışında",
+    "INTEREST": {
+      "AI": "Yapay zekâ",
+      "TECH": "Yeni teknolojiler",
+      "FOOTBALL": "Futbol",
+      "TENNIS": "Tenis"
     },
-    "HOME": {
-      "TITLE": "Merhaba, ben Mahdi Bey",
-      "DESCRIPTION": "Bilgi Sistemleri Geliştirme alanında ulusal diplomaya sahibim ve çok yönlüyüm. Her türlü geliştirme alanında çalışabilirim: web geliştirme, veritabanı yönetimi ve sistem tasarımı. Her gün yeni şeyler öğrenme tutkum var ve bilgimi ve becerilerimi genişletmeye her zaman hevesliyim.",
-      "CV": "ÖZGEÇMİŞİ İNDİR"
+    "FACTS": {
+      "STUDY_LABEL": "Şu anda",
+      "STUDY": "Veri Bilimi Yüksek Lisansı, Hochschule Anhalt",
+      "FOCUS_LABEL": "Odak",
+      "FOCUS": "Full-stack geliştirme ve makine öğrenmesi",
+      "LOOKING_LABEL": "Aradığım",
+      "LOOKING": "Çalışan öğrenci pozisyonu (Werkstudent)",
+      "BASE_LABEL": "Konum",
+      "BASE": "Köthen (Anhalt), Almanya"
     },
-    "ABOUT": {
-      "skills": "Becerilerim",
-      "project": "Projelerim",
-      "GITHUB_TEXT": "Tüm projelerimi görmek için GitHub profilimi ziyaret edin",
-      "VISIT_GITHUB": "GitHub'ımı Ziyaret Et"
-    },
-    "CONTACT": {
-        "TITLE": "İletişim Bilgileri",
-        "DESCRIPTION": "Bizimle iletişime geçmekten çekinmeyin!",
-        "EMAIL": "E-posta: Mahdibeyy@gmail.com",
-        "PHONE": "Telefon: (+216) 56 327 280",
-        "ADDRESS": "Adres: 14 Rue Sokrat, Bir El Bey, Ben Arous, Tunus",
-        "EMAIL_LABEL": "E-posta:",
-        "PHONE_LABEL": "Telefon:",
-        "ADDRESS_LABEL": "Adres:"
+    "LANGUAGES": "Diller",
+    "LANG": {
+      "AR": "Arapça",
+      "FR": "Fransızca",
+      "EN": "İngilizce",
+      "DE": "Almanca",
+      "NATIVE": "Ana dil"
     }
+  },
+  "SKILLS": {
+    "KICKER": "Araç kutusu",
+    "TITLE": "Kullandığım teknolojiler",
+    "SUB": "Veri hattından kullanıcı arayüzüne: geliştirmek, analiz etmek ve yayına almak için kullandığım teknolojiler.",
+    "GROUPS": {
+      "DATA": "Veri Bilimi ve Makine Öğrenmesi",
+      "FRONTEND": "Frontend",
+      "BACKEND": "Backend ve API'ler",
+      "DB": "Veritabanları",
+      "TOOLS": "DevOps ve Araçlar"
+    },
+    "SOFT_TITLE": "Nasıl çalışırım",
+    "SOFT": {
+      "RELIABLE": "Güvenilir ve sorumluluk sahibi",
+      "STRUCTURED": "Düzenli ve bağımsız",
+      "INITIATIVE": "İnisiyatif sahibi ve öğrenmeye istekli",
+      "TEAM": "Takım oyuncusu ve iletişimi güçlü"
+    }
+  },
+  "EXPERIENCE": {
+    "KICKER": "Yolculuk",
+    "TITLE": "Deneyim ve eğitim",
+    "SUB": "Gerçek şirketler için gerçek projeler ve sağlam bir akademik temel.",
+    "WORK": "İş deneyimi",
+    "EDU": "Eğitim",
+    "PRESENT": "Günümüz",
+    "ITEMS": {
+      "MSPRO_DEV": {
+        "ROLE": "Full-Stack Geliştirici",
+        "B1": "Müşteri şirketler için web siteleri ve web uygulamaları tasarlayıp geliştirdim.",
+        "B2": "Tüm katmanlarda çalıştım: kullanıcı arayüzü, sunucu mantığı ve veritabanları.",
+        "B3": "Angular, NestJS, PostgreSQL ve Keycloak ile taşımacılık ve lojistik ERP'si Shipnology'yi geliştirdim."
+      },
+      "MSPRO_PFE": {
+        "ROLE": "Bitirme Stajı (PFE)",
+        "B1": "Akaryakıt istasyonu yönetimi için eksiksiz bir ERP web uygulaması olan Carbotrack'i geliştirdim.",
+        "B2": "Gereksinim analizi, veritabanı tasarımı ve frontend/backend geliştirmeden sorumluydum.",
+        "B3": "Dijital çözümlerle iş süreçlerini iyileştirdim."
+      },
+      "CNC": {
+        "ROLE": "İleri Düzey Staj",
+        "B1": "Şirketi tanıtan bir iç web uygulamasını planlayıp geliştirdim.",
+        "B2": "MEAN stack ile veritabanı işlevlerini (CRUD) uyguladım.",
+        "B3": "İç kullanım için testler, hata düzeltmeleri ve dokümantasyon yaptım."
+      },
+      "SNCFT": {
+        "ROLE": "Tanışma Stajı",
+        "B1": "Demiryolu kontrol merkezinin BT altyapısını gözlemleyip analiz ettim.",
+        "B2": "Donanım ve ağ sistemlerinde basit bakım çalışmalarına destek verdim."
+      },
+      "MASTER": {
+        "ROLE": "Yüksek Lisans, Veri Bilimi",
+        "DESC": "Makine öğrenmesi, istatistik ve veri mühendisliği; XGBoost ile PAR nowcasting projesi dahil."
+      },
+      "BACHELOR": {
+        "ROLE": "Bilgi Teknolojileri Lisansı, Bilgi Sistemleri Geliştirme",
+        "DESC": "Yazılım mühendisliği, veritabanları, web geliştirme ve bilgi sistemleri tasarımı."
+      },
+      "BAC": {
+        "ROLE": "Lise Diploması (Bakalorya), Deneysel Bilimler",
+        "DESC": "Fen bilimleri ağırlıklı ortaöğretim diploması."
+      }
+    }
+  },
+  "PROJECTS": {
+    "KICKER": "Seçilmiş çalışmalar",
+    "TITLE": "Projeler",
+    "SUB": "Canlı ERP sistemleri, makine öğrenmesi uygulamaları ve aradaki her şey.",
+    "FILTERS": {
+      "ALL": "Tümü",
+      "DATA": "Veri ve Yapay Zekâ",
+      "WEB": "Full-Stack ve ERP",
+      "OTHER": "IoT"
+    },
+    "FEATURED": "Öne çıkan",
+    "BADGE": {
+      "CURRENT": "Güncel çalışma",
+      "TEAM": "Takım projesi",
+      "PRIVATE": "Özel"
+    },
+    "LIVE": "Canlı demo",
+    "CODE": "Kaynak kod",
+    "FRONTEND": "Frontend",
+    "BACKEND": "Backend",
+    "CONFIDENTIAL": "Kurum içi proje, kod gizli",
+    "NO_REPO": "Akademik proje, herkese açık depo yok",
+    "MORE_TEXT": "Daha fazla deneme ve kod GitHub hesabımda.",
+    "MORE": "GitHub'ımı ziyaret et",
+    "ITEMS": {
+      "TRX": {
+        "TITLE": "TRX 2.0 · Trasenix",
+        "DESC": "Trasenix'teki güncel çalışmam: Almanya bakım gayrimenkulü pazarı için bir veri platformunun modernizasyonuna katkı sağlıyorum. Hedef, eski bir monolitik sistemi otomatik veri toplama, yapay zekâ destekli raporlama, harita oluşturma ve ayrıntılı yetkilendirme içeren modüler, buluta hazır bir platforma dönüştürmek."
+      },
+      "PAR": {
+        "TITLE": "PAR Predictor · ML ile anlık tahmin",
+        "DESC": "Yüksek lisans projesi: tarımsal fotovoltaik sistemler için fotosentetik aktif radyasyonu (PAR) anlık tahmin eden (nowcasting) bir XGBoost modeli. McCree formülüne göre hatayı %35'ten ~%8 nRMSE'ye düşürüyor. Canlı hava verisi, uzman modu ve toplu veri seti puanlaması sunan bir Streamlit uygulaması olarak yayında."
+      },
+      "SHIPNOLOGY": {
+        "TITLE": "Shipnology · Taşımacılık ve Lojistik ERP",
+        "DESC": "Uluslararası taşımacılık ve lojistik için birleşik bir ERP: gönderi takibi, analitik paneller, doküman yönetimi ve Keycloak ile güvenli tek oturum açma."
+      },
+      "CARBOTRACK": {
+        "TITLE": "Carbotrack · Akaryakıt İstasyonu ERP",
+        "DESC": "Akaryakıt istasyonları için eksiksiz bir ERP: stok yönetimi, satış ve kasa takibi, personel yönetimi ve raporlama; Socket.IO ile gerçek zamanlı güncellemeler. Lisans bitirme projem."
+      },
+      "TRADING": {
+        "TITLE": "Trading Bot",
+        "DESC": "Piyasa trendlerini analiz edip işlem stratejilerini uygulayan otomatik bir alım-satım sistemi; Python, Jupyter Notebook ve Anaconda ile geliştirildi."
+      },
+      "AWEN": {
+        "TITLE": "3awen · Yardım Platformu",
+        "DESC": "Hayır etkinlikleri düzenlemek ve kâr amacı gütmeyen girişimler için maddi destek toplamak üzere bir platform; Stripe ile çevrimiçi ödeme."
+      },
+      "CNC": {
+        "TITLE": "CNC Service · Kurumsal Web Sitesi",
+        "DESC": "Bir CNC makine onarım şirketinin faaliyetlerini tanıtan ve yöneten web uygulaması; herkese açık site ve yönetim paneli."
+      },
+      "MARYOULI": {
+        "TITLE": "Maryouli · E-Ticaret",
+        "DESC": "Symfony ile geliştirilmiş futbol forması mağazası: ürün kataloğu, sepet ve sipariş yönetimi."
+      },
+      "PFE_PHP": {
+        "TITLE": "Öğrenci ve Bitirme Projesi Yönetimi",
+        "DESC": "ISET Radès için öğrencileri, dersleri ve bitirme projesi konularını yöneten bir PHP uygulaması."
+      },
+      "PARKING": {
+        "TITLE": "Otomatik Otopark Sistemi (IoT)",
+        "DESC": "Sensörlerle boş park yerlerini algılayıp sürücüleri yönlendiren akıllı bir otopark yönetim sistemi."
+      }
+    }
+  },
+  "CASE": {
+    "KICKER": "Veri bilimi vaka çalışması",
+    "TITLE": "Güneş panellerinin altındaki bitkiler için ışık tahmini",
+    "INTRO": "Tarımsal fotovoltaikte bitkiler güneş panellerinin altında yetişir; bu yüzden bitkilere ne kadar fotosentetik aktif radyasyon (PAR) ulaştığını bilmek gerekir. Klasik McCree formülü hızlıdır ama isabetsizdir. Ekibimiz onu bir makine öğrenmesi hattıyla değiştirdi.",
+    "STEPS": {
+      "DATA": {
+        "T": "Veri hazırlama",
+        "D": "İki ölçüm istasyonundan gelen dakikalık sensör verilerini temizleyip yeniden örnekledik, boşlukları ve aykırı değerleri ele aldık, eğitim ve çıkarımda aynı ön işlemeyi kullandık."
+      },
+      "FEATURES": {
+        "T": "Özellik mühendisliği",
+        "D": "pvlib ile güneş geometrisini (zenit, hava kütlesi, açıklık indeksi, DNI) hesapladık ve ışınım, sıcaklık, nem, rüzgâr gibi hava değişkenleriyle birleştirdik."
+      },
+      "MODEL": {
+        "T": "Modelleme ve değerlendirme",
+        "D": "Bir XGBoost regresörünü eğitip ayarladık, test verisinde McCree ile karşılaştırdık ve her tahminin ne kadar güvenilir olduğunu gösteren bir eğitim alanı kontrolü ekledik."
+      },
+      "DEPLOY": {
+        "T": "Yayına alma",
+        "D": "Bir Streamlit web uygulaması yayınladık: hava verisi Open-Meteo'dan otomatik çekiliyor (1940'tan +15 güne), uzman modu özellik önemini gösteriyor ve tüm veri setleri yüklenip puanlanabiliyor ve dışa aktarılabiliyor."
+      }
+    },
+    "METRIC": "Tahmin hatası",
+    "BASELINE": "McCree formülü (referans)",
+    "MODEL": "XGBoost modeli",
+    "F_ERROR": "referansa göre daha az hata",
+    "F_MAE": "µmol/m²/s tipik hata (MAE)",
+    "F_RANGE": "1940'a uzanan hava verisi",
+    "F_MODES": "uygulama modu: normal, uzman, toplu",
+    "CTA_LIVE": "Canlı uygulamayı dene",
+    "NOTE": "Takım projesi · Veri Bilimi Yüksek Lisansı, Hochschule Anhalt, 2026"
+  },
+  "GITHUB": {
+    "KICKER": "Canlı veri",
+    "TITLE": "GitHub hesabım, gerçek zamanlı analiz",
+    "SUB": "Bu panel GitHub API'sini doğrudan tarayıcınızdan çağırıyor ve herkese açık depolarımı anında topluyor. Ham veriyi içgörüye dönüştürmenin küçük bir örneği.",
+    "REPOS": "herkese açık depo",
+    "LANGS_COUNT": "programlama dili",
+    "DEPLOYED": "canlıya alınmış proje",
+    "ACTIVE": "bu yıl güncellenen depo",
+    "LANGS": "Depo başına ana dil",
+    "RECENT": "Son güncellenenler",
+    "VIEW": "Profilin tamamını gör",
+    "ERROR": "GitHub API'sine şu anda ulaşılamıyor (istek sınırı). Profilime yine de doğrudan göz atabilirsiniz."
+  },
+  "CONTACT": {
+    "KICKER": "İletişim",
+    "TITLE": "Birlikte çalışalım",
+    "SUB": "Yazılım geliştirme veya veri bilimi alanında çalışan öğrenci mi arıyorsunuz, ya da aklınızda bir proje mi var? Bana mesaj gönderin, doğrudan gelen kutuma ulaşır.",
+    "EMAIL": "E-posta",
+    "PHONE": "Telefon",
+    "LOCATION": "Konum",
+    "COPY": "E-posta adresini kopyala",
+    "TOPIC": "Konu nedir?",
+    "TOPICS": {
+      "JOB": "İş teklifi",
+      "PROJECT": "Proje",
+      "FREELANCE": "Serbest çalışma",
+      "OTHER": "Diğer"
+    },
+    "NAME": "Ad",
+    "NAME_PH": "Adınız",
+    "COMPANY": "Şirket",
+    "COMPANY_PH": "Şirket veya kurum (isteğe bağlı)",
+    "MESSAGE": "Mesaj",
+    "MESSAGE_PH": "Pozisyonu veya projeyi anlatın…",
+    "REQUIRED": "Bu alan zorunludur.",
+    "INVALID_EMAIL": "Lütfen geçerli bir e-posta adresi girin.",
+    "MESSAGE_MIN": "Lütfen en az 10 karakter yazın.",
+    "SEND": "Mesajı gönder",
+    "SENDING": "Gönderiliyor…",
+    "SUCCESS_TITLE": "Mesaj gönderildi!",
+    "SUCCESS": "Yazdığınız için teşekkürler. En kısa sürede dönüş yapacağım.",
+    "ANOTHER": "Başka bir mesaj gönder",
+    "ERROR": "Üzgünüm, mesaj gönderilemedi. Lütfen doğrudan şu adrese yazın:",
+    "PRIVACY": "Bilgileriniz yalnızca mesajınızı yanıtlamak için kullanılır."
+  },
+  "FOOTER": {
+    "TAGLINE": "Full-Stack Geliştirici · Veri Bilimi Öğrencisi",
+    "NAV": "Alt bilgi menüsü",
+    "BUILT": "Angular ile tasarlandı ve geliştirildi",
+    "TOP": "Başa dön"
+  }
 }

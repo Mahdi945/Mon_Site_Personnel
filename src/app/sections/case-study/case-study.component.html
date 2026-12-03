@@ -1,0 +1,70 @@
+<section id="case-study" class="section case">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="kicker">{{ 'CASE.KICKER' | translate }}</span>
+      <h2 class="section-title">{{ 'CASE.TITLE' | translate }}</h2>
+      <p class="section-sub">{{ 'CASE.INTRO' | translate }}</p>
+    </div>
+
+    <div class="layout">
+      <ol class="steps">
+        @for (s of steps; track s.key; let i = $index) {
+          <li class="card hoverable" appReveal [revealDelay]="i * 80">
+            <span class="num mono">0{{ i + 1 }}</span>
+            <span class="s-icon"><i [class]="s.icon"></i></span>
+            <div>
+              <h3>{{ 'CASE.STEPS.' + s.key + '.T' | translate }}</h3>
+              <p>{{ 'CASE.STEPS.' + s.key + '.D' | translate }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+
+      <aside class="card results" appReveal [revealDelay]="120">
+        <div class="r-head">
+          <span class="mono label">{{ 'CASE.METRIC' | translate }}</span>
+          <span class="chip chip-accent mono">nRMSE ↓</span>
+        </div>
+
+        <div class="bars">
+          @for (r of results; track r.key) {
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>{{ 'CASE.' + r.key | translate }}</span>
+                <strong class="mono" [class.good]="r.tone === 'good'">{{ r.tone === 'good' ? '~' : '' }}{{ r.value }}%</strong>
+              </div>
+              <div class="track">
+                <span class="fill" [class]="r.tone" [style.--w]="(r.value / 40) * 100 + '%'"></span>
+              </div>
+            </div>
+          }
+        </div>
+
+        <ul class="facts">
+          @for (f of facts; track f.key) {
+            <li>
+              <strong class="gradient-text">{{ f.value }}</strong>
+              <span>{{ 'CASE.' + f.key | translate }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="chips stack">
+          @for (t of ['Python', 'XGBoost', 'scikit-learn', 'pandas', 'pvlib', 'Open-Meteo API', 'Streamlit', 'Plotly']; track t) {
+            <span class="chip">{{ t }}</span>
+          }
+        </div>
+
+        <div class="cta">
+          <a class="btn btn-primary btn-sm" [href]="live" target="_blank" rel="noopener">
+            <i class="fa-solid fa-play"></i> {{ 'CASE.CTA_LIVE' | translate }}
+          </a>
+          <a class="btn btn-ghost btn-sm" [href]="code" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github"></i> {{ 'PROJECTS.CODE' | translate }}
+          </a>
+        </div>
+        <p class="note muted">{{ 'CASE.NOTE' | translate }}</p>
+      </aside>
+    </div>
+  </div>
+</section>

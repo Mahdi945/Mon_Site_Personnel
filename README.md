@@ -1,27 +1,67 @@
-# Poo
+# Mehdi Bey · Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.7.
+Personal portfolio of **Mehdi Bey**, full-stack developer and Data Science master's student at Hochschule Anhalt.
+A single-page Angular app in 6 languages (EN · DE · FR · ES · TR · AR with RTL), with light/dark mode, a live GitHub
+analytics panel, a data-science case study, and a contact form that delivers to my inbox.
 
-## Development server
+**Live:** https://mahdibey.tech
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Sections
 
-## Code scaffolding
+| Anchor | Content |
+| --- | --- |
+| `#home` | Hero, typed roles, key figures, CV download in the current language |
+| `#about` | Profile, quick facts, language levels, interests |
+| `#skills` | Tech stack grouped by Data/ML, Frontend, Backend, Databases, Tools |
+| `#experience` | Work and education timeline |
+| `#projects` | Filterable project grid (Data & AI / Full-Stack & ERP / IoT) |
+| `#case-study` | PAR Predictor deep dive: XGBoost nowcasting (35% → ~8% nRMSE) |
+| `#github` | Live stats computed in the browser from the GitHub REST API |
+| `#contact` | Contact form (FormSubmit) + direct channels |
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Shareable links: `?lang=de`, `?lang=fr`, … preselect the language, `?theme=light` the theme,
+and `#projects` etc. jump straight to a section, e.g. `https://mahdibey.tech/?lang=de#projects`.
 
-## Build
+## Development
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+npm install
+npm start          # http://localhost:4200
+npm run build      # production build -> dist/mahdi-portfolio/browser
+```
 
-## Running unit tests
+## Where to change things
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+| What | File |
+| --- | --- |
+| Links, dates, tech stacks, project images | `src/app/data/portfolio.data.ts` |
+| All texts (one file per language) | `public/assets/i18n/<lang>.json` |
+| Colours, fonts, spacing | `src/styles.css` (design tokens at the top) |
+| Project screenshots | `public/assets/img/projects/` |
 
-## Running end-to-end tests
+Adding a project: add an entry to `PROJECTS` in `portfolio.data.ts` and a `PROJECTS.ITEMS.<ID>` block
+(`TITLE`, `DESC`) to **each** language file.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## CV (PDF, 6 languages)
 
-## Further help
+The CV PDFs in `public/assets/cv/` are generated from the same translation files as the website,
+so the CV and the site never drift apart:
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+python tools/cv/build_cv.py          # all languages
+python tools/cv/build_cv.py de en    # only some
+```
+
+Requires Python 3 and Google Chrome or Microsoft Edge (used headless to print the PDF).
+CV-only texts (section titles, profile summary) are in `CV_TEXT` inside the script.
+
+## Contact form
+
+Messages are sent through [FormSubmit](https://formsubmit.co) to `mahdibeyy@gmail.com`; no backend or API key is needed.
+**The very first submission from the live site triggers a one-time activation email**. Click the link in it once and
+every following message is delivered. The endpoint is `CONTACT_ENDPOINT` in `portfolio.data.ts`.
+
+## Deployment
+
+Deployed on Vercel. `vercel.json` sets the build output and redirects the old routes (`/home`, `/about`,
+`/contact`) and the old CV URL (`/assets/Mehdi_Bey_CV.pdf`) to their new locations.

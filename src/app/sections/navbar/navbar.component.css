@@ -1,0 +1,202 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.nav.scrolled,
+.nav.open {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom-color: var(--border);
+}
+
+.progress {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: var(--gradient);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+:host-context([dir='rtl']) .progress { transform-origin: right; }
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: #06121a;
+  background: var(--gradient);
+  box-shadow: var(--glow);
+}
+
+.brand-name { font-size: 1.1rem; }
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.links a:not(.btn) {
+  display: block;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.links a:not(.btn):hover { color: var(--text-strong); }
+
+.links a.active {
+  color: var(--text-strong);
+  background: rgba(var(--accent-rgb), 0.14);
+  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.35);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lang { position: relative; }
+
+.lang-btn {
+  width: auto;
+  padding-inline: 0.7rem;
+  gap: 0.4rem;
+  display: inline-flex;
+  font-size: 0.8rem;
+}
+
+.lang-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.5rem);
+  min-width: 190px;
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  box-shadow: var(--shadow);
+  animation: drop 0.18s var(--ease);
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.lang-menu button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+  text-align: start;
+  font-size: 0.92rem;
+}
+
+.lang-menu button:hover,
+.lang-menu button.selected { background: var(--surface-2); }
+
+.lang-menu .code {
+  font-size: 0.72rem;
+  color: var(--muted);
+  width: 1.6rem;
+}
+
+.lang-menu .fa-check {
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.burger,
+.mobile-only { display: none; }
+
+@media (max-width: 1080px) {
+  .brand-name { display: none; }
+}
+
+@media (max-width: 920px) {
+  .burger { display: inline-grid; }
+  .desktop-only { display: none; }
+  .mobile-only { display: block; }
+
+  .links {
+    position: fixed;
+    top: var(--nav-h);
+    inset-inline: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.2rem;
+    padding: 1rem 1.25rem 1.5rem;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    transform: translateY(-8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s var(--ease), visibility 0.25s;
+  }
+
+  .nav.open .links {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .links a:not(.btn) {
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+
+  .links .btn {
+    margin-top: 0.6rem;
+    width: 100%;
+  }
+}

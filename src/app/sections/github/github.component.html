@@ -1,0 +1,108 @@
+<section id="github" class="section">
+  <div class="container">
+    <div class="section-head center" appReveal>
+      <span class="kicker">{{ 'GITHUB.KICKER' | translate }}</span>
+      <h2 class="section-title">{{ 'GITHUB.TITLE' | translate }}</h2>
+      <p class="section-sub">{{ 'GITHUB.SUB' | translate }}</p>
+    </div>
+
+    @switch (state()) {
+      @case ('loading') {
+        <div class="panel card skeleton" aria-busy="true">
+          <span></span><span></span><span></span>
+        </div>
+      }
+      @case ('error') {
+        <div class="panel card error">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <p>{{ 'GITHUB.ERROR' | translate }}</p>
+          <a class="btn btn-ghost btn-sm" [href]="profile.github" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github"></i> {{ 'GITHUB.VIEW' | translate }}
+          </a>
+        </div>
+      }
+      @case ('ready') {
+        <div class="panel" appReveal>
+          <div class="card kpis">
+            <div>
+              <strong class="gradient-text">{{ repos().length }}</strong>
+              <span>{{ 'GITHUB.REPOS' | translate }}</span>
+            </div>
+            <div>
+              <strong class="gradient-text">{{ languages().length }}</strong>
+              <span>{{ 'GITHUB.LANGS_COUNT' | translate }}</span>
+            </div>
+            <div>
+              <strong class="gradient-text">{{ deployed() }}</strong>
+              <span>{{ 'GITHUB.DEPLOYED' | translate }}</span>
+            </div>
+            <div>
+              <strong class="gradient-text">{{ activeThisYear() }}</strong>
+              <span>{{ 'GITHUB.ACTIVE' | translate }}</span>
+            </div>
+          </div>
+
+          <div class="card langs">
+            <h3>{{ 'GITHUB.LANGS' | translate }}</h3>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 42 42" class="donut" role="img" [attr.aria-label]="'GITHUB.LANGS' | translate">
+                <circle cx="21" cy="21" r="15.9155" class="donut-bg" />
+                @for (s of donut(); track s.name) {
+                  <circle
+                    cx="21"
+                    cy="21"
+                    r="15.9155"
+                    fill="none"
+                    [attr.stroke]="s.color"
+                    stroke-width="5"
+                    [attr.stroke-dasharray]="s.dash"
+                    [attr.stroke-dashoffset]="s.offset"
+                  />
+                }
+                <text x="21" y="20" class="donut-num">{{ repos().length }}</text>
+                <text x="21" y="25.5" class="donut-label">repos</text>
+              </svg>
+              <ul class="legend">
+                @for (l of languages(); track l.name) {
+                  <li>
+                    <span class="swatch" [style.background]="l.color"></span>
+                    <span class="l-name">{{ l.name }}</span>
+                    <span class="mono l-pct">{{ l.pct }}%</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <div class="card recent">
+            <h3>{{ 'GITHUB.RECENT' | translate }}</h3>
+            <ul>
+              @for (r of recent(); track r.name) {
+                <li>
+                  <a [href]="r.html_url" target="_blank" rel="noopener">
+                    <span class="r-name"><i class="fa-regular fa-folder-open"></i> {{ r.name }}</span>
+                    <span class="r-meta">
+                      @if (r.language) {
+                        <span class="mono">{{ r.language }}</span> ·
+                      }
+                      {{ relative(r.pushed_at) }}
+                    </span>
+                  </a>
+                </li>
+              }
+            </ul>
+            <a class="view" [href]="profile.github" target="_blank" rel="noopener">
+              {{ 'GITHUB.VIEW' | translate }} <i class="fa-solid fa-arrow-right flip-rtl"></i>
+            </a>
+          </div>
+        </div>
+        <p class="source mono muted">
+          <i class="fa-solid fa-satellite-dish"></i> GET api.github.com/users/{{ profile.githubUser }}/repos
+          @if (fetchedAt()) {
+            · {{ fetchedAt() | date: 'HH:mm' }}
+          }
+        </p>
+      }
+    }
+  </div>
+</section>

@@ -1,23 +1,34 @@
-import { Component, OnInit } from '@angular/core';
-import { LoadingService } from './shared/services/loading.service';
+import { AfterViewInit, Component } from '@angular/core';
+import { TranslateService } from '@ngx-translate/core';
+import { take } from 'rxjs';
+import { LanguageService } from './core/language.service';
+import { ThemeService } from './core/theme.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
 })
-export class AppComponent implements OnInit {
-  title = 'poo';
+export class AppComponent implements AfterViewInit {
+  // LanguageService/ThemeService are injected here so language (incl. RTL) and theme
+  // are applied before the sections render.
+  constructor(
+    _lang: LanguageService,
+    _theme: ThemeService,
+    private translate: TranslateService,
+  ) {}
 
-  constructor(private loadingService: LoadingService) {}
-
-  ngOnInit(): void {
-    // Afficher le spinner uniquement au chargement initial
-    this.loadingService.show();
-    
-    // Cacher le spinner après que la page soit complètement chargée
-    setTimeout(() => {
-      this.loadingService.hide();
-    }, 1500);
+  /**
+   * The sections only exist after Angular renders, so the browser's own jump to
+   * "#section" on page load misses. Re-do it once the texts are loaded.
+   */
+  ngAfterViewInit(): void {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    this.translate
+      .get('NAV.HOME')
+      .pipe(take(1))
+      .subscribe(() => {
+        setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' as ScrollBehavior }), 50);
+      });
   }
 }

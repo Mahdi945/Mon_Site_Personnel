@@ -1,0 +1,98 @@
+<section id="projects" class="section">
+  <div class="container">
+    <div class="head">
+      <div class="section-head" appReveal>
+        <span class="kicker">{{ 'PROJECTS.KICKER' | translate }}</span>
+        <h2 class="section-title">{{ 'PROJECTS.TITLE' | translate }}</h2>
+        <p class="section-sub">{{ 'PROJECTS.SUB' | translate }}</p>
+      </div>
+
+      <div class="filters" role="tablist" appReveal>
+        @for (f of filters; track f) {
+          <button
+            type="button"
+            role="tab"
+            [attr.aria-selected]="filter() === f"
+            [class.active]="filter() === f"
+            (click)="filter.set(f)"
+          >
+            {{ 'PROJECTS.FILTERS.' + f | translate }}
+            <span class="count mono">{{ count(f) }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="grid">
+      @for (p of visible(); track p.id) {
+        <article class="card hoverable project" [class.featured]="p.featured">
+          <div class="media">
+            @if (p.image) {
+              <img [src]="p.image" [alt]="'PROJECTS.ITEMS.' + p.id + '.TITLE' | translate" loading="lazy" />
+            } @else if (p.cover) {
+              <div class="cover" [style.background]="'linear-gradient(135deg,' + p.cover.from + ',' + p.cover.to + ')'">
+                <i [class]="p.cover.icon"></i>
+              </div>
+            }
+            <div class="badges">
+              @if (p.featured) {
+                <span class="badge featured-badge"><i class="fa-solid fa-star"></i> {{ 'PROJECTS.FEATURED' | translate }}</span>
+              }
+              @if (p.badge) {
+                <span class="badge" [class.current]="p.badge === 'CURRENT'">
+                  @if (p.badge === 'CURRENT') {<span class="live-dot"></span>}
+                  {{ 'PROJECTS.BADGE.' + p.badge | translate }}
+                </span>
+              }
+            </div>
+          </div>
+
+          <div class="body">
+            <div class="title-row">
+              <h3>{{ 'PROJECTS.ITEMS.' + p.id + '.TITLE' | translate }}</h3>
+              @if (p.year) {<span class="mono year">{{ p.year }}</span>}
+            </div>
+            <p class="desc">{{ 'PROJECTS.ITEMS.' + p.id + '.DESC' | translate }}</p>
+
+            <div class="chips">
+              @for (t of p.tags; track t) {
+                <span class="chip">{{ t }}</span>
+              }
+            </div>
+
+            <div class="links">
+              @if (p.live) {
+                <a class="btn btn-primary btn-sm" [href]="p.live" target="_blank" rel="noopener">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> {{ 'PROJECTS.LIVE' | translate }}
+                </a>
+              }
+              @if (p.code) {
+                <a class="btn btn-ghost btn-sm" [href]="p.code" target="_blank" rel="noopener">
+                  <i class="fa-brands fa-github"></i> {{ (p.code2 ? 'PROJECTS.FRONTEND' : 'PROJECTS.CODE') | translate }}
+                </a>
+              }
+              @if (p.code2) {
+                <a class="btn btn-ghost btn-sm" [href]="p.code2" target="_blank" rel="noopener">
+                  <i class="fa-brands fa-github"></i> {{ 'PROJECTS.BACKEND' | translate }}
+                </a>
+              }
+              @if (!p.live && !p.code) {
+                <span class="private muted">
+                  <i class="fa-solid fa-lock"></i>
+                  {{ (p.badge === 'CURRENT' ? 'PROJECTS.CONFIDENTIAL' : 'PROJECTS.NO_REPO') | translate }}
+                </span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="more" appReveal>
+      <p class="muted">{{ 'PROJECTS.MORE_TEXT' | translate }}</p>
+      <a class="btn btn-ghost" [href]="github" target="_blank" rel="noopener">
+        <i class="fa-brands fa-github"></i> {{ 'PROJECTS.MORE' | translate }}
+      </a>
+    </div>
+  </div>
+</section>

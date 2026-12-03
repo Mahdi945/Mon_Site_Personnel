@@ -1,37 +1,278 @@
 {
-    "NAVBAR": {
-      "HOME": "Inicio",
-      "ABOUT": "Acerca de",
-      "CONTACT": "Contacto",
-      "LANGUAGES": "Idiomas",
-      "FRENCH": "Francés",
-      "ENGLISH": "Inglés",
-      "ARABIC": "Árabe",
-      "GERMAN": "Alemán",
-      "TURKISH": "Turco",
-      "SPANISH": "Español",
-      "DARK_MODE": "Modo Oscuro",
-      "LIGHT_MODE": "Modo Claro"
+  "NAV": {
+    "MAIN": "Navegación principal",
+    "SKIP": "Saltar al contenido",
+    "HOME": "Inicio",
+    "ABOUT": "Sobre mí",
+    "SKILLS": "Habilidades",
+    "EXPERIENCE": "Trayectoria",
+    "PROJECTS": "Proyectos",
+    "CONTACT": "Contacto",
+    "CV": "Descargar CV",
+    "THEME": "Cambiar modo claro / oscuro",
+    "LANGUAGE": "Cambiar idioma",
+    "MENU": "Abrir menú"
+  },
+  "HERO": {
+    "AVAILABLE": "Disponible como estudiante trabajador (Werkstudent)",
+    "GREETING": "Hola, soy",
+    "ROLES": ["Desarrollador Full-Stack", "Estudiante de Data Science", "Ingeniero Angular & NestJS", "Apasionado del Machine Learning"],
+    "PITCH": "Desarrollo aplicaciones web completas, desde el diseño de la base de datos hasta la interfaz, y ahora aplico esa mentalidad de ingeniería a la ciencia de datos y el machine learning.",
+    "CTA_PROJECTS": "Ver mis proyectos",
+    "CTA_CV": "Descargar CV",
+    "LOCATION": "Köthen (Anhalt), Alemania",
+    "BADGE_MASTER": "Estudiante de máster en Data Science"
+  },
+  "STATS": {
+    "EXPERIENCE": "experiencias profesionales",
+    "PROJECTS": "proyectos realizados",
+    "LANGUAGES": "idiomas",
+    "ERROR": "de error de predicción con mi modelo ML (nRMSE)"
+  },
+  "ABOUT": {
+    "KICKER": "Sobre mí",
+    "TITLE": "Un desarrollador que entrega y un futuro data scientist",
+    "P1": "Soy Mehdi, estudiante del máster en Data Science en la Hochschule Anhalt, con una licenciatura en Tecnologías de la Información (Desarrollo de Sistemas de Información) por el ISET Radès.",
+    "P2": "En los últimos años he desarrollado aplicaciones full-stack para empresas reales: sistemas ERP para gasolineras y para transporte y logística, webs corporativas y herramientas internas, principalmente con Angular, NestJS/Node.js y bases de datos SQL/NoSQL. Me encargué del análisis de requisitos, el diseño de la base de datos, el backend y el frontend.",
+    "P3": "Hoy combino esa experiencia con el machine learning: desde la preparación de datos y el feature engineering hasta modelos en producción. Trabajo de forma estructurada, analítica y fiable, y busco un puesto de estudiante (Werkstudent) en desarrollo de software, ciencia de datos o informática en general.",
+    "INTERESTS": "Más allá del código",
+    "INTEREST": {
+      "AI": "Inteligencia artificial",
+      "TECH": "Nuevas tecnologías",
+      "FOOTBALL": "Fútbol",
+      "TENNIS": "Tenis"
     },
-    "HOME": {
-      "TITLE": "Hola, soy Mahdi Bey",
-      "DESCRIPTION": "Tengo un diploma nacional en Desarrollo de Sistemas de Información y soy versátil. Puedo trabajar en cualquier campo de desarrollo: desarrollo web, gestión de bases de datos y diseño de sistemas. Tengo pasión por aprender cosas nuevas cada día y siempre estoy ansioso por ampliar mis conocimientos y habilidades.",
-      "CV": "DESCARGAR CURRÍCULUM"
+    "FACTS": {
+      "STUDY_LABEL": "Actualmente",
+      "STUDY": "Máster en Data Science, Hochschule Anhalt",
+      "FOCUS_LABEL": "Enfoque",
+      "FOCUS": "Desarrollo full-stack y machine learning",
+      "LOOKING_LABEL": "Busco",
+      "LOOKING": "Un puesto de estudiante (Werkstudent)",
+      "BASE_LABEL": "Ubicación",
+      "BASE": "Köthen (Anhalt), Alemania"
     },
-    "ABOUT": {
-      "skills": "Mis Habilidades",
-      "project": "Mis Proyectos",
-      "GITHUB_TEXT": "Para ver todos mis proyectos, visita mi perfil de GitHub",
-      "VISIT_GITHUB": "Visitar Mi GitHub"
-    },
-    "CONTACT": {
-        "TITLE": "Información de Contacto",
-        "DESCRIPTION": "¡No dudes en contactarnos!",
-        "EMAIL": "Correo electrónico: Mahdibeyy@gmail.com",
-        "PHONE": "Teléfono: (+216) 56 327 280",
-        "ADDRESS": "Dirección: 14 Rue Sokrat, Bir El Bey, Ben Arous, Túnez",
-        "EMAIL_LABEL": "Correo electrónico:",
-        "PHONE_LABEL": "Teléfono:",
-        "ADDRESS_LABEL": "Dirección:"
+    "LANGUAGES": "Idiomas",
+    "LANG": {
+      "AR": "Árabe",
+      "FR": "Francés",
+      "EN": "Inglés",
+      "DE": "Alemán",
+      "NATIVE": "Lengua materna"
     }
+  },
+  "SKILLS": {
+    "KICKER": "Caja de herramientas",
+    "TITLE": "Tecnologías con las que trabajo",
+    "SUB": "Del pipeline de datos a la interfaz de usuario: el stack que uso para construir, analizar y desplegar.",
+    "GROUPS": {
+      "DATA": "Data Science y Machine Learning",
+      "FRONTEND": "Frontend",
+      "BACKEND": "Backend y APIs",
+      "DB": "Bases de datos",
+      "TOOLS": "DevOps y herramientas"
+    },
+    "SOFT_TITLE": "Cómo trabajo",
+    "SOFT": {
+      "RELIABLE": "Fiable y responsable",
+      "STRUCTURED": "Estructurado y autónomo",
+      "INITIATIVE": "Iniciativa propia y ganas de aprender",
+      "TEAM": "Trabajo en equipo y buena comunicación"
+    }
+  },
+  "EXPERIENCE": {
+    "KICKER": "Trayectoria",
+    "TITLE": "Experiencia y formación",
+    "SUB": "Proyectos reales para empresas reales y una base académica sólida.",
+    "WORK": "Experiencia profesional",
+    "EDU": "Formación",
+    "PRESENT": "Actualidad",
+    "ITEMS": {
+      "MSPRO_DEV": {
+        "ROLE": "Desarrollador Full-Stack",
+        "B1": "Diseño y desarrollo de sitios y aplicaciones web para empresas clientes.",
+        "B2": "Trabajo en todo el stack: interfaces de usuario, lógica de servidor y bases de datos.",
+        "B3": "Desarrollo de Shipnology, un ERP de transporte y logística, con Angular, NestJS, PostgreSQL y Keycloak."
+      },
+      "MSPRO_PFE": {
+        "ROLE": "Prácticas de fin de carrera (PFE)",
+        "B1": "Desarrollo de Carbotrack, una aplicación web ERP completa para la gestión de gasolineras.",
+        "B2": "Responsable del análisis de requisitos, el diseño de la base de datos y la implementación del frontend y el backend.",
+        "B3": "Optimización de procesos de negocio mediante soluciones digitales."
+      },
+      "CNC": {
+        "ROLE": "Prácticas avanzadas",
+        "B1": "Planificación y desarrollo de una aplicación web interna para presentar la empresa.",
+        "B2": "Implementación de funciones de base de datos (CRUD) con el stack MEAN.",
+        "B3": "Pruebas, corrección de errores y documentación para uso interno."
+      },
+      "SNCFT": {
+        "ROLE": "Prácticas de introducción",
+        "B1": "Observación y análisis de la infraestructura informática del centro de control ferroviario.",
+        "B2": "Apoyo en tareas sencillas de mantenimiento de hardware y redes."
+      },
+      "MASTER": {
+        "ROLE": "Máster en Ciencias, Data Science",
+        "DESC": "Machine learning, estadística e ingeniería de datos, incluido el proyecto de nowcasting PAR con XGBoost."
+      },
+      "BACHELOR": {
+        "ROLE": "Licenciatura en Tecnologías de la Información, Desarrollo de Sistemas de Información",
+        "DESC": "Ingeniería de software, bases de datos, desarrollo web y diseño de sistemas de información."
+      },
+      "BAC": {
+        "ROLE": "Bachillerato, Ciencias Experimentales",
+        "DESC": "Título de educación secundaria con orientación científica."
+      }
+    }
+  },
+  "PROJECTS": {
+    "KICKER": "Trabajo seleccionado",
+    "TITLE": "Proyectos",
+    "SUB": "Sistemas ERP en producción, aplicaciones de machine learning y todo lo que hay entre medias.",
+    "FILTERS": {
+      "ALL": "Todos",
+      "DATA": "Datos e IA",
+      "WEB": "Full-Stack y ERP",
+      "OTHER": "IoT"
+    },
+    "FEATURED": "Destacado",
+    "BADGE": {
+      "CURRENT": "Trabajo actual",
+      "TEAM": "Proyecto en equipo",
+      "PRIVATE": "Privado"
+    },
+    "LIVE": "Demo en vivo",
+    "CODE": "Código fuente",
+    "FRONTEND": "Frontend",
+    "BACKEND": "Backend",
+    "CONFIDENTIAL": "Proyecto interno, código confidencial",
+    "NO_REPO": "Proyecto académico, sin repositorio público",
+    "MORE_TEXT": "Más experimentos y código en mi GitHub.",
+    "MORE": "Visitar mi GitHub",
+    "ITEMS": {
+      "TRX": {
+        "TITLE": "TRX 2.0 · Trasenix",
+        "DESC": "Mi trabajo actual en Trasenix: ayudo a modernizar una plataforma de datos para el mercado alemán de inmuebles de cuidados. El objetivo es pasar de un monolito heredado a una plataforma modular y preparada para la nube, con recogida de datos automatizada, informes asistidos por IA, generación de mapas y control de acceso detallado."
+      },
+      "PAR": {
+        "TITLE": "PAR Predictor · Nowcasting con ML",
+        "DESC": "Proyecto de máster: un modelo XGBoost que predice a muy corto plazo (nowcasting) la radiación fotosintéticamente activa (PAR) para agrivoltaica. Reduce el error del 35 % al ~8 % de nRMSE frente a la fórmula de McCree. Desplegado como app de Streamlit con datos meteorológicos en vivo, modo experto y procesamiento de conjuntos de datos completos."
+      },
+      "SHIPNOLOGY": {
+        "TITLE": "Shipnology · ERP de transporte y logística",
+        "DESC": "Un ERP unificado para transporte y logística internacional: seguimiento de envíos, paneles analíticos, gestión documental e inicio de sesión único seguro con Keycloak."
+      },
+      "CARBOTRACK": {
+        "TITLE": "Carbotrack · ERP para gasolineras",
+        "DESC": "Un ERP completo para gasolineras: gestión de stock, ventas y caja, gestión de personal e informes, con actualizaciones en tiempo real mediante Socket.IO. Mi proyecto de fin de carrera."
+      },
+      "TRADING": {
+        "TITLE": "Bot de trading",
+        "DESC": "Un sistema de trading automatizado que analiza tendencias del mercado y ejecuta estrategias, desarrollado en Python con Jupyter Notebook y Anaconda."
+      },
+      "AWEN": {
+        "TITLE": "3awen · Plataforma solidaria",
+        "DESC": "Una plataforma para organizar eventos benéficos y recaudar apoyo económico para iniciativas sin ánimo de lucro, con pagos online mediante Stripe."
+      },
+      "CNC": {
+        "TITLE": "CNC Service · Web corporativa",
+        "DESC": "Una aplicación web para presentar y gestionar la actividad de una empresa de reparación de máquinas CNC, con web pública y panel de administración."
+      },
+      "MARYOULI": {
+        "TITLE": "Maryouli · E-commerce",
+        "DESC": "Una tienda online de camisetas de fútbol creada con Symfony: catálogo, carrito y gestión de pedidos."
+      },
+      "PFE_PHP": {
+        "TITLE": "Gestión de estudiantes y proyectos fin de carrera",
+        "DESC": "Una aplicación PHP para gestionar estudiantes, cursos y temas de proyectos fin de carrera del ISET Radès."
+      },
+      "PARKING": {
+        "TITLE": "Aparcamiento automático (IoT)",
+        "DESC": "Un sistema inteligente de gestión de aparcamientos que detecta plazas libres mediante sensores y guía a los conductores."
+      }
+    }
+  },
+  "CASE": {
+    "KICKER": "Caso práctico de ciencia de datos",
+    "TITLE": "Predecir la luz que reciben los cultivos bajo paneles solares",
+    "INTRO": "En la agrivoltaica los cultivos crecen bajo paneles solares, así que hay que saber cuánta radiación fotosintéticamente activa (PAR) llega a las plantas. La fórmula clásica de McCree es rápida pero imprecisa. Nuestro equipo la sustituyó por un pipeline de machine learning.",
+    "STEPS": {
+      "DATA": {
+        "T": "Preparación de datos",
+        "D": "Limpieza y remuestreo de datos de sensores por minuto de dos estaciones, tratamiento de huecos y valores atípicos, y el mismo preprocesamiento en entrenamiento e inferencia."
+      },
+      "FEATURES": {
+        "T": "Feature engineering",
+        "D": "Cálculo de la geometría solar con pvlib (cenit, masa de aire, índice de claridad, DNI) combinada con variables meteorológicas como irradiancia, temperatura, humedad y viento."
+      },
+      "MODEL": {
+        "T": "Modelado y evaluación",
+        "D": "Entrenamiento y ajuste de un regresor XGBoost, comparación con la referencia McCree en datos de prueba y un control del dominio de entrenamiento para indicar la fiabilidad de cada predicción."
+      },
+      "DEPLOY": {
+        "T": "Despliegue",
+        "D": "Publicación de una app de Streamlit: el tiempo se obtiene automáticamente de Open-Meteo (de 1940 a +15 días), un modo experto muestra la importancia de las variables y se pueden subir, evaluar y exportar conjuntos de datos completos."
+      }
+    },
+    "METRIC": "Error de predicción",
+    "BASELINE": "Fórmula de McCree (referencia)",
+    "MODEL": "Modelo XGBoost",
+    "F_ERROR": "menos error que la referencia",
+    "F_MAE": "µmol/m²/s de error típico (MAE)",
+    "F_RANGE": "historial meteorológico desde 1940",
+    "F_MODES": "modos: normal, experto, lote",
+    "CTA_LIVE": "Probar la app",
+    "NOTE": "Proyecto en equipo · Máster en Data Science, Hochschule Anhalt, 2026"
+  },
+  "GITHUB": {
+    "KICKER": "Datos en vivo",
+    "TITLE": "Mi GitHub, analizado en tiempo real",
+    "SUB": "Este panel consulta la API de GitHub desde tu navegador y agrega mis repositorios públicos al momento. Un pequeño ejemplo de cómo convertir datos en información.",
+    "REPOS": "repositorios públicos",
+    "LANGS_COUNT": "lenguajes de programación",
+    "DEPLOYED": "proyectos desplegados",
+    "ACTIVE": "repositorios actualizados este año",
+    "LANGS": "Lenguaje principal por repositorio",
+    "RECENT": "Actualizados recientemente",
+    "VIEW": "Ver perfil completo",
+    "ERROR": "La API de GitHub no está disponible ahora mismo (límite de peticiones). Aun así puedes ver mi perfil directamente."
+  },
+  "CONTACT": {
+    "KICKER": "Contacto",
+    "TITLE": "Trabajemos juntos",
+    "SUB": "¿Buscas un estudiante para desarrollo de software o ciencia de datos, o tienes un proyecto en mente? Envíame un mensaje y llegará directamente a mi bandeja de entrada.",
+    "EMAIL": "Correo",
+    "PHONE": "Teléfono",
+    "LOCATION": "Ubicación",
+    "COPY": "Copiar correo electrónico",
+    "TOPIC": "¿De qué se trata?",
+    "TOPICS": {
+      "JOB": "Oferta de empleo",
+      "PROJECT": "Proyecto",
+      "FREELANCE": "Freelance",
+      "OTHER": "Otro"
+    },
+    "NAME": "Nombre",
+    "NAME_PH": "Tu nombre",
+    "COMPANY": "Empresa",
+    "COMPANY_PH": "Empresa u organización (opcional)",
+    "MESSAGE": "Mensaje",
+    "MESSAGE_PH": "Cuéntame sobre el puesto o el proyecto…",
+    "REQUIRED": "Este campo es obligatorio.",
+    "INVALID_EMAIL": "Introduce un correo electrónico válido.",
+    "MESSAGE_MIN": "Escribe al menos 10 caracteres.",
+    "SEND": "Enviar mensaje",
+    "SENDING": "Enviando…",
+    "SUCCESS_TITLE": "¡Mensaje enviado!",
+    "SUCCESS": "Gracias por escribirme. Te responderé lo antes posible.",
+    "ANOTHER": "Enviar otro mensaje",
+    "ERROR": "Lo siento, no se pudo enviar el mensaje. Escríbeme directamente a",
+    "PRIVACY": "Tus datos solo se usan para responder a tu mensaje."
+  },
+  "FOOTER": {
+    "TAGLINE": "Desarrollador Full-Stack · Estudiante de Data Science",
+    "NAV": "Navegación del pie de página",
+    "BUILT": "Diseñado y desarrollado con Angular",
+    "TOP": "Volver arriba"
+  }
 }

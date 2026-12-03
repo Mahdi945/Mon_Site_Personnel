@@ -1,0 +1,95 @@
+<section id="home" class="hero">
+  <app-neural-bg></app-neural-bg>
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <div class="intro">
+      <span class="status" appReveal>
+        <span class="pulse" aria-hidden="true"></span>
+        {{ 'HERO.AVAILABLE' | translate }}
+      </span>
+
+      <h1 appReveal [revealDelay]="80">
+        <span class="hello">{{ 'HERO.GREETING' | translate }}</span>
+        <span class="name gradient-text">Mehdi Bey</span>
+      </h1>
+
+      <p class="typed mono" appReveal [revealDelay]="160" aria-live="polite">
+        <span class="prompt" aria-hidden="true">&gt;_</span>
+        <span>{{ typed() }}</span><span class="caret" aria-hidden="true"></span>
+      </p>
+
+      <p class="pitch" appReveal [revealDelay]="220">{{ 'HERO.PITCH' | translate }}</p>
+
+      <div class="cta" appReveal [revealDelay]="280">
+        <a href="#projects" class="btn btn-primary">
+          {{ 'HERO.CTA_PROJECTS' | translate }} <i class="fa-solid fa-arrow-down"></i>
+        </a>
+        <a [href]="lang.cvUrl()" target="_blank" rel="noopener" class="btn btn-ghost">
+          <i class="fa-solid fa-file-arrow-down"></i> {{ 'HERO.CTA_CV' | translate }}
+        </a>
+      </div>
+
+      <ul class="socials" appReveal [revealDelay]="340">
+        @for (s of socials; track s.label) {
+          <li>
+            <a class="icon-btn" [href]="s.href" target="_blank" rel="noopener" [attr.aria-label]="s.label" [title]="s.label">
+              <i [class]="s.icon"></i>
+            </a>
+          </li>
+        }
+        <li class="location muted">
+          <i class="fa-solid fa-location-dot"></i> {{ 'HERO.LOCATION' | translate }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="visual" appReveal [revealDelay]="150">
+      <div class="orb">
+        <div class="ring" aria-hidden="true"></div>
+        <picture>
+          <source srcset="assets/img/avatar.webp" type="image/webp" />
+          <img src="assets/img/avatar.jpg" alt="Mehdi Bey" width="400" height="400" fetchpriority="high" />
+        </picture>
+      </div>
+
+      <div class="float f1 card" aria-hidden="true">
+        <span class="f-icon"><i class="fa-solid fa-brain"></i></span>
+        <div>
+          <strong>XGBoost</strong>
+          <small class="mono">nRMSE 35% → 8%</small>
+        </div>
+      </div>
+
+      <div class="float f2 card code" aria-hidden="true" dir="ltr">
+        <span><b class="k">const</b> stack = [</span>
+        <span>&nbsp;&nbsp;<i class="s">'Angular'</i>, <i class="s">'NestJS'</i>,</span>
+        <span>&nbsp;&nbsp;<i class="s">'Python'</i>, <i class="s">'SQL'</i></span>
+        <span>];</span>
+      </div>
+
+      <div class="float f3 card" aria-hidden="true">
+        <span class="f-icon alt"><i class="fa-solid fa-graduation-cap"></i></span>
+        <div>
+          <strong>{{ 'HERO.BADGE_MASTER' | translate }}</strong>
+          <small>Hochschule Anhalt</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <ul class="stats card">
+      @for (s of stats; track s.key; let i = $index) {
+        <li appReveal [revealDelay]="i * 80">
+          <strong class="gradient-text" [appCountUp]="s.value" [countSuffix]="s.suffix"></strong>
+          <span>{{ 'STATS.' + s.key | translate }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <a href="#about" class="scroll-hint" [attr.aria-label]="'NAV.ABOUT' | translate">
+    <span></span>
+  </a>
+</section>
