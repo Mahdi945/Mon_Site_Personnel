@@ -37,8 +37,8 @@ PERSON = {
     "name": "Mehdi Bey",
     "email": "mahdibeyy@gmail.com",
     "phone": "+49 177 1696478",
-    "portfolio": "mahdibey.tech",
-    "portfolio_url": "https://mahdibey.tech",
+    "portfolio": "mahdibey-mahdis-projects-ccd0dc12.vercel.app",
+    "portfolio_url": "https://mahdibey-mahdis-projects-ccd0dc12.vercel.app",
     "github": "github.com/Mahdi945",
     "github_url": "https://github.com/Mahdi945",
     "linkedin": "linkedin.com/in/mahdi-bey-a91865254",
@@ -259,10 +259,10 @@ def render(lang: str) -> str:
   html, body {{ margin:0; padding:0; }}
   body {{
     font-family: {"'IBM Plex Sans Arabic'," if rtl else ""} 'Inter', 'Segoe UI', Arial, sans-serif;
-    color: var(--ink); font-size: 9pt; line-height: 1.42;
+    color: var(--ink); font-size: 8.8pt; line-height: 1.38;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }}
-  .page {{ width: 210mm; height: 297mm; display: grid; grid-template-columns: 1fr 64mm; grid-template-rows: auto 1fr; overflow: hidden; break-after: page; }}
+  .page {{ width: 210mm; height: 297mm; display: grid; grid-template-columns: 1fr 64mm; grid-template-rows: max-content 1fr; align-content: start; overflow: hidden; break-after: page; }}
   .page2 {{ width: 210mm; min-height: 296mm; padding: 11mm 13mm 10mm; }}
   .page2 .mini {{ display:flex; justify-content:space-between; align-items:baseline; padding-bottom: 3mm; margin-bottom: 6mm; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg,#2dd4bf,#818cf8,#f472b6) 1; }}
   .page2 .mini strong {{ font-family: {"'IBM Plex Sans Arabic'," if rtl else ""} 'Space Grotesk','Inter',sans-serif; font-size: 13pt; }}
@@ -275,16 +275,16 @@ def render(lang: str) -> str:
   .badge {{ display:inline-block; font-size: 7pt; font-weight: 600; color:#0f766e; background:#ccfbf1; border-radius: 1mm; padding: .2mm 1.4mm; margin-inline-start: 1.5mm; vertical-align: middle; }}
   header {{
     grid-column: 1 / -1; display: flex; align-items: center; gap: 7mm;
-    padding: 9mm 13mm 9mm; color: #fff;
+    padding: 9mm 11mm 9mm; color: #fff;
     background: linear-gradient(120deg, #0b1222 0%, #13254a 60%, #1e1b4b 100%);
     position: relative; overflow: hidden;
   }}
   header::after {{ content:''; position:absolute; inset:auto 0 0 0; height:3px; background: linear-gradient(90deg,#2dd4bf,#818cf8,#f472b6); }}
-  header img {{ width: 31mm; height: 31mm; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.85); flex: none; }}
+  header img {{ width: 28mm; height: 28mm; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.85); flex: none; }}
   header .id {{ flex: 1; }}
   h1 {{ font-family: {"'IBM Plex Sans Arabic'," if rtl else ""} 'Space Grotesk', 'Inter', sans-serif; font-size: 27pt; margin: 0; letter-spacing: -.5px; line-height: 1.05; }}
   .title {{ margin-top: 1.5mm; font-size: 11pt; color: #99f6e4; font-weight: 500; }}
-  .contact {{ margin-top: 4mm; display: flex; flex-wrap: wrap; gap: 1.6mm 5mm; font-size: 8.6pt; color: #e2e8f0; }}
+  .contact {{ margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 1.4mm 3.6mm; font-size: 7.9pt; color: #e2e8f0; }}
   .contact a {{ color: inherit; text-decoration: none; }}
   .contact b {{ color: #5eead4; font-weight: 600; margin-inline-end: 1mm; }}
   main {{ padding: 7mm 7mm 8mm 13mm; }}
@@ -341,8 +341,8 @@ def render(lang: str) -> str:
         <span><b>✉</b><a href="mailto:{PERSON['email']}">{PERSON['email']}</a></span>
         <span><b>☎</b>{PERSON['phone']}</span>
         <span><b>⌂</b>{esc(c['location'])}</span>
-        <span><b>◎</b><a href="{PERSON['portfolio_url']}">{PERSON['portfolio']}</a></span>
         <span><b>⌥</b><a href="{PERSON['github_url']}">{PERSON['github']}</a></span>
+        <span><b>◎</b><a href="{PERSON['portfolio_url']}">{PERSON['portfolio']}</a></span>
         <span><b>in</b><a href="{PERSON['linkedin_url']}">{PERSON['linkedin']}</a></span>
       </div>
     </div>
