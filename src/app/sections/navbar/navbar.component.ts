@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, computed, signal } from '@angular/core';
 import { LangCode, LanguageService } from '../../core/language.service';
 import { ThemeService } from '../../core/theme.service';
 
@@ -17,7 +17,17 @@ export class NavbarComponent implements OnInit, OnDestroy {
   readonly langOpen = signal(false);
   readonly progress = signal(0);
 
+  /** Brand name typed out like a terminal command (on load and on hover). */
+  readonly brand = 'Mehdi.Bey';
+  private readonly dot = this.brand.indexOf('.');
+  readonly typedLen = signal(0);
+  readonly typing = signal(false);
+  readonly brandFirst = computed(() => this.brand.slice(0, Math.min(this.typedLen(), this.dot)));
+  readonly brandDot = computed(() => this.typedLen() > this.dot);
+  readonly brandRest = computed(() => this.brand.slice(this.dot + 1, Math.max(this.typedLen(), this.dot + 1)));
+
   private observer?: IntersectionObserver;
+  private typeTimers: number[] = [];
 
   constructor(
     public lang: LanguageService,
@@ -28,6 +38,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.onScroll();
+    this.typeBrand(450);
     // Scroll-spy: highlight the section that crosses the middle of the viewport.
     this.observer = new IntersectionObserver(
       (entries) => {
@@ -87,7 +98,31 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.langOpen.set(false);
   }
 
+  /** Re-type the name when the pointer enters the logo (ignored while typing). */
+  retypeBrand(): void {
+    if (!this.typing()) this.typeBrand(0);
+  }
+
+  private typeBrand(startDelay: number): void {
+    this.typeTimers.forEach(clearTimeout);
+    this.typeTimers = [];
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      this.typedLen.set(this.brand.length);
+      return;
+    }
+    this.typing.set(true);
+    this.typedLen.set(0);
+    let t = startDelay;
+    for (let i = 1; i <= this.brand.length; i++) {
+      t += i === this.dot + 1 ? 220 : 85 + Math.random() * 70; // small pause on the dot, human-like rhythm
+      this.typeTimers.push(window.setTimeout(() => this.typedLen.set(i), t));
+    }
+    // keep the caret blinking a moment, then hide it
+    this.typeTimers.push(window.setTimeout(() => this.typing.set(false), t + 2200));
+  }
+
   ngOnDestroy(): void {
     this.observer?.disconnect();
+    this.typeTimers.forEach(clearTimeout);
   }
 }

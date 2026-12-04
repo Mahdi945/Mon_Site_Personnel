@@ -14,7 +14,7 @@
     "MENU": "Menüyü aç"
   },
   "HERO": {
-    "AVAILABLE": "Çalışan öğrenci (Werkstudent) pozisyonlarına açığım",
+    "AVAILABLE": "Serbest (freelance) işlere ve projelere açığım",
     "GREETING": "Merhaba, ben",
     "ROLES": [
       "Full-Stack Geliştirici",
@@ -39,7 +39,7 @@
     "TITLE": "Ürün çıkaran bir geliştirici, yetişmekte olan bir veri bilimci",
     "P1": "Ben Mehdi. Hochschule Anhalt'ta Veri Bilimi yüksek lisans öğrencisiyim ve ISET Radès'ten Bilgi Teknolojileri (Bilgi Sistemleri Geliştirme) alanında lisans derecem var.",
     "P2": "Son yıllarda gerçek şirketler için full-stack uygulamalar geliştirdim: akaryakıt istasyonları ile taşımacılık ve lojistik için ERP sistemleri, kurumsal web siteleri ve iç araçlar. Çoğunlukla Angular, NestJS/Node.js ve SQL/NoSQL veritabanlarıyla çalıştım; gereksinim analizi, veritabanı tasarımı, backend ve frontend benim sorumluluğumdaydı.",
-    "P3": "Bugün bu deneyimi makine öğrenmesiyle birleştiriyorum: veri hazırlama ve özellik mühendisliğinden canlı ortamda çalışan modellere kadar. Yapılandırılmış, analitik ve güvenilir çalışırım; yazılım geliştirme, veri bilimi veya genel olarak bilişim alanında çalışan öğrenci pozisyonu arıyorum.",
+    "P3": "Bugün bu deneyimi makine öğrenmesiyle birleştiriyorum: veri hazırlama ve özellik mühendisliğinden canlı ortamda çalışan modellere kadar. Yapılandırılmış, analitik ve güvenilir çalışırım. Trasenix'teki görevimin yanı sıra yazılım geliştirme, veri bilimi ve yapay zekâ alanında freelance işlere ve projelere açığım.",
     "INTERESTS": "Kodun dışında",
     "INTEREST": {
       "AI": "Yapay zekâ",
@@ -52,8 +52,8 @@
       "STUDY": "Veri Bilimi Yüksek Lisansı, Hochschule Anhalt",
       "FOCUS_LABEL": "Odak",
       "FOCUS": "Full-stack geliştirme ve makine öğrenmesi",
-      "LOOKING_LABEL": "Aradığım",
-      "LOOKING": "Çalışan öğrenci pozisyonu (Werkstudent)",
+      "LOOKING_LABEL": "Açık olduğum",
+      "LOOKING": "Freelance projeler ve iş birlikleri",
       "BASE_LABEL": "Konum",
       "BASE": "Köthen (Anhalt), Almanya"
     },
@@ -276,7 +276,7 @@
   "CONTACT": {
     "KICKER": "İletişim",
     "TITLE": "Birlikte çalışalım",
-    "SUB": "Yazılım geliştirme veya veri bilimi alanında çalışan öğrenci mi arıyorsunuz, ya da aklınızda bir proje mi var? Bana mesaj gönderin, doğrudan gelen kutuma ulaşır.",
+    "SUB": "Yazılım geliştirme, veri bilimi veya yapay zekâ alanında bir freelance projeniz, iş birliği teklifiniz ya da fikriniz mi var? Bana mesaj gönderin, doğrudan gelen kutuma ulaşır.",
     "EMAIL": "E-posta",
     "PHONE": "Telefon",
     "LOCATION": "Konum",

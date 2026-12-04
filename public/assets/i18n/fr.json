@@ -14,7 +14,7 @@
     "MENU": "Ouvrir le menu"
   },
   "HERO": {
-    "AVAILABLE": "Ouvert aux postes d'étudiant salarié (Werkstudent)",
+    "AVAILABLE": "Ouvert aux missions freelance & projets",
     "GREETING": "Bonjour, je suis",
     "ROLES": [
       "Développeur Full-Stack",
@@ -39,7 +39,7 @@
     "TITLE": "Un développeur qui livre, un data scientist en devenir",
     "P1": "Je m'appelle Mehdi. Je suis étudiant en master Data Science à la Hochschule Anhalt et titulaire d'une licence en Technologies de l'Information (Développement des Systèmes d'Information) de l'ISET Radès.",
     "P2": "Ces dernières années, j'ai développé des applications full-stack pour de vraies entreprises : des ERP pour stations-service et pour le transport & la logistique, des sites d'entreprise et des outils internes, principalement avec Angular, NestJS/Node.js et des bases SQL/NoSQL. J'ai pris en charge l'analyse des besoins, la conception de la base de données, le backend et le frontend.",
-    "P3": "Aujourd'hui, je combine cette expérience avec le machine learning : de la préparation des données et du feature engineering jusqu'à des modèles en production. Je travaille de façon structurée, analytique et fiable, et je recherche un poste d'étudiant salarié en développement logiciel, data science ou informatique en général.",
+    "P3": "Aujourd'hui, je combine cette expérience avec le machine learning : de la préparation des données et du feature engineering jusqu'à des modèles en production. Je travaille de façon structurée, analytique et fiable. En parallèle de mon poste chez Trasenix, je suis ouvert aux missions freelance et aux projets en développement logiciel, data science et IA.",
     "INTERESTS": "En dehors du code",
     "INTEREST": {
       "AI": "Intelligence artificielle",
@@ -52,8 +52,8 @@
       "STUDY": "Master Data Science, Hochschule Anhalt",
       "FOCUS_LABEL": "Spécialité",
       "FOCUS": "Développement full-stack & machine learning",
-      "LOOKING_LABEL": "Je recherche",
-      "LOOKING": "Un poste d'étudiant salarié (Werkstudent)",
+      "LOOKING_LABEL": "Ouvert à",
+      "LOOKING": "Missions freelance & collaborations",
       "BASE_LABEL": "Basé à",
       "BASE": "Köthen (Anhalt), Allemagne"
     },
@@ -276,7 +276,7 @@
   "CONTACT": {
     "KICKER": "Contact",
     "TITLE": "Travaillons ensemble",
-    "SUB": "Vous cherchez un étudiant salarié en développement logiciel ou en data science, ou vous avez un projet ? Envoyez-moi un message, il arrive directement dans ma boîte mail.",
+    "SUB": "Vous avez une mission freelance, une collaboration ou une idée en développement logiciel, data science ou IA ? Envoyez-moi un message, il arrive directement dans ma boîte mail.",
     "EMAIL": "E-mail",
     "PHONE": "Téléphone",
     "LOCATION": "Localisation",

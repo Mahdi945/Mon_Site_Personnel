@@ -14,7 +14,7 @@
     "MENU": "Menü öffnen"
   },
   "HERO": {
-    "AVAILABLE": "Offen für Werkstudentenstellen",
+    "AVAILABLE": "Offen für Freelance-Aufträge & Projekte",
     "GREETING": "Hallo, ich bin",
     "ROLES": [
       "Full-Stack-Entwickler",
@@ -39,7 +39,7 @@
     "TITLE": "Entwickler aus der Praxis, angehender Data Scientist",
     "P1": "Ich bin Mehdi, Masterstudent der Data Science an der Hochschule Anhalt mit einem Bachelor in Informationstechnologie (Entwicklung von Informationssystemen) der ISET Radès.",
     "P2": "In den letzten Jahren habe ich Full-Stack-Anwendungen für echte Unternehmen entwickelt: ERP-Systeme für Tankstellen sowie für Transport & Logistik, Unternehmenswebsites und interne Tools, vor allem mit Angular, NestJS/Node.js und SQL-/NoSQL-Datenbanken. Dabei war ich für Anforderungsanalyse, Datenbankdesign, Backend und Frontend verantwortlich.",
-    "P3": "Heute verbinde ich diese Erfahrung mit Machine Learning: von der Datenaufbereitung über Feature Engineering bis zu Modellen, die produktiv laufen. Ich arbeite strukturiert, analytisch und zuverlässig und suche eine Werkstudentenstelle in der Softwareentwicklung, Data Science oder allgemein in der Informatik.",
+    "P3": "Heute verbinde ich diese Erfahrung mit Machine Learning: von der Datenaufbereitung über Feature Engineering bis zu Modellen, die produktiv laufen. Ich arbeite strukturiert, analytisch und zuverlässig. Neben meiner Tätigkeit bei Trasenix bin ich offen für Freelance-Aufträge und Projekte in Softwareentwicklung, Data Science und KI.",
     "INTERESTS": "Neben dem Code",
     "INTEREST": {
       "AI": "Künstliche Intelligenz",
@@ -52,8 +52,8 @@
       "STUDY": "M.Sc. Data Science, Hochschule Anhalt",
       "FOCUS_LABEL": "Schwerpunkt",
       "FOCUS": "Full-Stack-Entwicklung & Machine Learning",
-      "LOOKING_LABEL": "Ich suche",
-      "LOOKING": "Eine Werkstudentenstelle",
+      "LOOKING_LABEL": "Offen für",
+      "LOOKING": "Freelance-Projekte & Kooperationen",
       "BASE_LABEL": "Standort",
       "BASE": "Köthen (Anhalt), Deutschland"
     },
@@ -276,7 +276,7 @@
   "CONTACT": {
     "KICKER": "Kontakt",
     "TITLE": "Lassen Sie uns zusammenarbeiten",
-    "SUB": "Sie suchen einen Werkstudenten für Softwareentwicklung oder Data Science oder haben ein Projekt? Schreiben Sie mir, die Nachricht landet direkt in meinem Postfach.",
+    "SUB": "Sie haben ein Freelance-Projekt, eine Kooperation oder eine Idee in Softwareentwicklung, Data Science oder KI? Schreiben Sie mir, die Nachricht landet direkt in meinem Postfach.",
     "EMAIL": "E-Mail",
     "PHONE": "Telefon",
     "LOCATION": "Standort",

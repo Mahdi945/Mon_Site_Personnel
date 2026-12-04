@@ -14,7 +14,7 @@
     "MENU": "Open menu"
   },
   "HERO": {
-    "AVAILABLE": "Open to working-student positions",
+    "AVAILABLE": "Open to freelance opportunities & projects",
     "GREETING": "Hi, I'm",
     "ROLES": [
       "Full-Stack Developer",
@@ -39,7 +39,7 @@
     "TITLE": "A developer who ships and a data scientist in the making",
     "P1": "I'm Mehdi, a Data Science master's student at Hochschule Anhalt with a bachelor's degree in Information Technology (Information Systems Development) from ISET Radès.",
     "P2": "Over the last few years I have built full-stack applications for real companies: ERP systems for gas stations and for transport & logistics, company websites and internal tools, mostly with Angular, NestJS/Node.js and SQL/NoSQL databases. I handled requirements analysis, database design, backend and frontend.",
-    "P3": "Today I combine that experience with machine learning: from data preparation and feature engineering to models that run in production. I work in a structured, analytical and reliable way, and I'm looking for a working-student position in software development, data science or IT in general.",
+    "P3": "Today I combine that experience with machine learning: from data preparation and feature engineering to models that run in production. I work in a structured, analytical and reliable way. Alongside my role at Trasenix, I'm open to freelance opportunities and projects in software development, data science and AI.",
     "INTERESTS": "Beyond the code",
     "INTEREST": {
       "AI": "Artificial intelligence",
@@ -52,8 +52,8 @@
       "STUDY": "M.Sc. Data Science, Hochschule Anhalt",
       "FOCUS_LABEL": "Focus",
       "FOCUS": "Full-stack development & machine learning",
-      "LOOKING_LABEL": "Looking for",
-      "LOOKING": "Working-student position (Werkstudent)",
+      "LOOKING_LABEL": "Open to",
+      "LOOKING": "Freelance projects & collaborations",
       "BASE_LABEL": "Based in",
       "BASE": "Köthen (Anhalt), Germany"
     },
@@ -276,7 +276,7 @@
   "CONTACT": {
     "KICKER": "Contact",
     "TITLE": "Let's work together",
-    "SUB": "Looking for a working student in software development or data science, or have a project in mind? Send me a message and it will go straight to my inbox.",
+    "SUB": "Have a freelance project, a collaboration or an idea in software development, data science or AI? Send me a message and it will go straight to my inbox.",
     "EMAIL": "Email",
     "PHONE": "Phone",
     "LOCATION": "Location",

@@ -44,7 +44,33 @@
   color: var(--text-strong);
 }
 
-.brand-name { font-size: 1.1rem; }
+.brand-name {
+  display: inline-grid;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+/* invisible full name reserves the width so the navbar never shifts while typing */
+.brand-name > span { grid-area: 1 / 1; }
+.brand-name .ghost { visibility: hidden; }
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-inline-start: 2px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: var(--gradient);
+  animation: caret 0.9s steps(1) infinite;
+  transition: opacity 0.3s ease;
+}
+
+.caret.off { opacity: 0; animation: none; }
+
+@keyframes caret {
+  50% { opacity: 0; }
+}
 
 .links {
   display: flex;

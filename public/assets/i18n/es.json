@@ -14,7 +14,7 @@
     "MENU": "Abrir menú"
   },
   "HERO": {
-    "AVAILABLE": "Disponible como estudiante trabajador (Werkstudent)",
+    "AVAILABLE": "Disponible para proyectos freelance",
     "GREETING": "Hola, soy",
     "ROLES": [
       "Desarrollador Full-Stack",
@@ -39,7 +39,7 @@
     "TITLE": "Un desarrollador que entrega y un futuro data scientist",
     "P1": "Soy Mehdi, estudiante del máster en Data Science en la Hochschule Anhalt, con una licenciatura en Tecnologías de la Información (Desarrollo de Sistemas de Información) por el ISET Radès.",
     "P2": "En los últimos años he desarrollado aplicaciones full-stack para empresas reales: sistemas ERP para gasolineras y para transporte y logística, webs corporativas y herramientas internas, principalmente con Angular, NestJS/Node.js y bases de datos SQL/NoSQL. Me encargué del análisis de requisitos, el diseño de la base de datos, el backend y el frontend.",
-    "P3": "Hoy combino esa experiencia con el machine learning: desde la preparación de datos y el feature engineering hasta modelos en producción. Trabajo de forma estructurada, analítica y fiable, y busco un puesto de estudiante (Werkstudent) en desarrollo de software, ciencia de datos o informática en general.",
+    "P3": "Hoy combino esa experiencia con el machine learning: desde la preparación de datos y el feature engineering hasta modelos en producción. Trabajo de forma estructurada, analítica y fiable. Además de mi puesto en Trasenix, estoy abierto a oportunidades freelance y proyectos en desarrollo de software, ciencia de datos e IA.",
     "INTERESTS": "Más allá del código",
     "INTEREST": {
       "AI": "Inteligencia artificial",
@@ -52,8 +52,8 @@
       "STUDY": "Máster en Data Science, Hochschule Anhalt",
       "FOCUS_LABEL": "Enfoque",
       "FOCUS": "Desarrollo full-stack y machine learning",
-      "LOOKING_LABEL": "Busco",
-      "LOOKING": "Un puesto de estudiante (Werkstudent)",
+      "LOOKING_LABEL": "Abierto a",
+      "LOOKING": "Proyectos freelance y colaboraciones",
       "BASE_LABEL": "Ubicación",
       "BASE": "Köthen (Anhalt), Alemania"
     },
@@ -276,7 +276,7 @@
   "CONTACT": {
     "KICKER": "Contacto",
     "TITLE": "Trabajemos juntos",
-    "SUB": "¿Buscas un estudiante para desarrollo de software o ciencia de datos, o tienes un proyecto en mente? Envíame un mensaje y llegará directamente a mi bandeja de entrada.",
+    "SUB": "¿Tienes un proyecto freelance, una colaboración o una idea en desarrollo de software, ciencia de datos o IA? Envíame un mensaje y llegará directamente a mi bandeja de entrada.",
     "EMAIL": "Correo",
     "PHONE": "Teléfono",
     "LOCATION": "Ubicación",

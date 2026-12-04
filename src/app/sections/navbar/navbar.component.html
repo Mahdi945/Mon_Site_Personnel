@@ -2,9 +2,15 @@
   <div class="progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></div>
 
   <nav class="container nav-inner" [attr.aria-label]="'NAV.MAIN' | translate">
-    <a href="#home" class="brand" (click)="navigate('home')" aria-label="Mehdi Bey">
+    <a href="#home" class="brand" (click)="navigate('home')" (mouseenter)="retypeBrand()" aria-label="Mehdi Bey">
       <app-logo [size]="40" />
-      <span class="brand-name">Mehdi<span class="gradient-text">.</span>Bey</span>
+      <span class="brand-name" aria-hidden="true">
+        <span class="ghost">Mehdi.Bey_</span>
+        <span class="typed"
+          >{{ brandFirst() }}@if (brandDot()) {<span class="gradient-text">.</span>}{{ brandRest()
+          }}<span class="caret" [class.off]="!typing()"></span
+        ></span>
+      </span>
     </a>
 
     <ul class="links" id="nav-links">

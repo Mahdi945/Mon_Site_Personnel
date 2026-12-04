@@ -58,7 +58,7 @@ CV_TEXT = {
         "title": "Full-Stack Developer · Data Science Master's Student",
         "portfolio": "My Portfolio",
         "profile_h": "Profile",
-        "profile": "Data Science master's student with a bachelor's degree in Information Technology and hands-on experience in full-stack development (Angular, NestJS/Node.js, SQL/NoSQL) and in delivering ERP systems. I work in a structured, analytical and reliable way and I'm highly motivated to apply my skills in practice. I'm looking for a working-student position in software development, data science or IT in general.",
+        "profile": "Data Science master's student with a bachelor's degree in Information Technology and hands-on experience in full-stack development (Angular, NestJS/Node.js, SQL/NoSQL) and in delivering ERP systems. I work in a structured, analytical and reliable way and I'm highly motivated to apply my skills in practice. Currently a working student in development, data & AI at Trasenix and open to freelance opportunities and projects.",
         "experience_h": "Work Experience",
         "education_h": "Education",
         "projects_h": "Projects",
@@ -74,7 +74,7 @@ CV_TEXT = {
         "title": "Full-Stack-Entwickler · Masterstudent Data Science",
         "portfolio": "Mein Portfolio",
         "profile_h": "Profil",
-        "profile": "Masterstudent der Data Science mit Bachelor in Informationstechnologie und praktischer Erfahrung in der Full-Stack-Entwicklung (Angular, NestJS/Node.js, SQL/NoSQL) sowie in der Umsetzung von ERP-Systemen. Ich arbeite strukturiert, analytisch und zuverlässig und bin hoch motiviert, meine Fähigkeiten praktisch einzusetzen. Ich suche eine Werkstudentenstelle im Bereich Softwareentwicklung, Data Science oder allgemein Informatik.",
+        "profile": "Masterstudent der Data Science mit Bachelor in Informationstechnologie und praktischer Erfahrung in der Full-Stack-Entwicklung (Angular, NestJS/Node.js, SQL/NoSQL) sowie in der Umsetzung von ERP-Systemen. Ich arbeite strukturiert, analytisch und zuverlässig und bin hoch motiviert, meine Fähigkeiten praktisch einzusetzen. Derzeit Werkstudent für Entwicklung, Daten & KI bei Trasenix und offen für Freelance-Aufträge und Projekte.",
         "experience_h": "Berufserfahrung",
         "education_h": "Studium",
         "projects_h": "Projekte",
@@ -90,7 +90,7 @@ CV_TEXT = {
         "title": "Développeur Full-Stack · Étudiant en master Data Science",
         "portfolio": "Mon portfolio",
         "profile_h": "Profil",
-        "profile": "Étudiant en master Data Science, titulaire d'une licence en Technologies de l'Information, avec une expérience pratique du développement full-stack (Angular, NestJS/Node.js, SQL/NoSQL) et de la réalisation de systèmes ERP. Je travaille de manière structurée, analytique et fiable, et je suis très motivé à mettre mes compétences en pratique. Je recherche un poste d'étudiant salarié (Werkstudent) en développement logiciel, data science ou informatique en général.",
+        "profile": "Étudiant en master Data Science, titulaire d'une licence en Technologies de l'Information, avec une expérience pratique du développement full-stack (Angular, NestJS/Node.js, SQL/NoSQL) et de la réalisation de systèmes ERP. Je travaille de manière structurée, analytique et fiable, et je suis très motivé à mettre mes compétences en pratique. Actuellement Werkstudent en développement, données & IA chez Trasenix et ouvert aux missions freelance et aux projets.",
         "experience_h": "Expérience professionnelle",
         "education_h": "Formation",
         "projects_h": "Projets",
@@ -106,7 +106,7 @@ CV_TEXT = {
         "title": "Desarrollador Full-Stack · Estudiante de máster en Data Science",
         "portfolio": "Mi portafolio",
         "profile_h": "Perfil",
-        "profile": "Estudiante del máster en Data Science con licenciatura en Tecnologías de la Información y experiencia práctica en desarrollo full-stack (Angular, NestJS/Node.js, SQL/NoSQL) y en la implantación de sistemas ERP. Trabajo de forma estructurada, analítica y fiable, y estoy muy motivado para aplicar mis conocimientos en la práctica. Busco un puesto de estudiante trabajador (Werkstudent) en desarrollo de software, ciencia de datos o informática en general.",
+        "profile": "Estudiante del máster en Data Science con licenciatura en Tecnologías de la Información y experiencia práctica en desarrollo full-stack (Angular, NestJS/Node.js, SQL/NoSQL) y en la implantación de sistemas ERP. Trabajo de forma estructurada, analítica y fiable, y estoy muy motivado para aplicar mis conocimientos en la práctica. Actualmente Werkstudent en desarrollo, datos e IA en Trasenix y abierto a proyectos freelance.",
         "experience_h": "Experiencia profesional",
         "education_h": "Formación",
         "projects_h": "Proyectos",
@@ -122,7 +122,7 @@ CV_TEXT = {
         "title": "Full-Stack Geliştirici · Veri Bilimi Yüksek Lisans Öğrencisi",
         "portfolio": "Portfolyom",
         "profile_h": "Profil",
-        "profile": "Bilgi Teknolojileri lisans derecesine sahip, full-stack geliştirme (Angular, NestJS/Node.js, SQL/NoSQL) ve ERP sistemlerinin hayata geçirilmesinde pratik deneyimi olan bir Veri Bilimi yüksek lisans öğrencisiyim. Yapılandırılmış, analitik ve güvenilir çalışırım; becerilerimi pratikte kullanmak için yüksek motivasyona sahibim. Yazılım geliştirme, veri bilimi veya genel olarak bilişim alanında çalışan öğrenci (Werkstudent) pozisyonu arıyorum.",
+        "profile": "Bilgi Teknolojileri lisans derecesine sahip, full-stack geliştirme (Angular, NestJS/Node.js, SQL/NoSQL) ve ERP sistemlerinin hayata geçirilmesinde pratik deneyimi olan bir Veri Bilimi yüksek lisans öğrencisiyim. Yapılandırılmış, analitik ve güvenilir çalışırım; becerilerimi pratikte kullanmak için yüksek motivasyona sahibim. Şu anda Trasenix'te geliştirme, veri ve yapay zekâ alanında çalışan öğrenciyim; freelance işlere ve projelere açığım.",
         "experience_h": "İş Deneyimi",
         "education_h": "Eğitim",
         "projects_h": "Projeler",
@@ -138,7 +138,7 @@ CV_TEXT = {
         "title": "مطوّر Full-Stack · طالب ماجستير في علوم البيانات",
         "portfolio": "معرض أعمالي",
         "profile_h": "الملف الشخصي",
-        "profile": "طالب ماجستير في علوم البيانات، حاصل على إجازة في تكنولوجيا المعلومات، ولديّ خبرة عملية في تطوير تطبيقات Full-Stack (Angular و NestJS/Node.js وقواعد بيانات SQL/NoSQL) وفي إنجاز أنظمة ERP. أعمل بطريقة منظّمة وتحليلية وموثوقة، ولديّ دافع كبير لتطبيق مهاراتي عمليًا. أبحث عن وظيفة طالب عامل (Werkstudent) في تطوير البرمجيات أو علوم البيانات أو المعلوماتية عمومًا.",
+        "profile": "طالب ماجستير في علوم البيانات، حاصل على إجازة في تكنولوجيا المعلومات، ولديّ خبرة عملية في تطوير تطبيقات Full-Stack (Angular و NestJS/Node.js وقواعد بيانات SQL/NoSQL) وفي إنجاز أنظمة ERP. أعمل بطريقة منظّمة وتحليلية وموثوقة، ولديّ دافع كبير لتطبيق مهاراتي عمليًا. أعمل حاليًا طالبًا عاملًا في التطوير والبيانات والذكاء الاصطناعي لدى Trasenix، ومنفتح على فرص العمل الحر والمشاريع.",
         "experience_h": "الخبرة المهنية",
         "education_h": "التعليم",
         "projects_h": "المشاريع",
@@ -178,11 +178,23 @@ PROJECTS = [
     ("PFE_PHP", "PHP · MySQL"),
     ("PARKING", "IoT · Sensors"),
 ]
-# (i18n id, issuer, yyyy-mm, file in public/certificates)
+# Clickable proof on the CV: (live demo, source code). Keep in sync with portfolio.data.ts
+PROJECT_LINKS = {
+    "PAR": ("https://parpredict.streamlit.app/", "https://github.com/Mahdi945/PAR_Prediction_Website"),
+    "ZIWENA": (None, "https://github.com/Mahdi945/ziwena_agent"),
+    "SHIPNOLOGY": ("https://velosi-front.vercel.app/", None),
+    "CARBOTRACK": (None, "https://github.com/Mahdi945/PFE_Frontend"),
+    "AWEN": ("https://3awen.vercel.app/accueil", "https://github.com/Mahdi945/Front_3awen"),
+    "CNC": ("https://projet-murex-delta.vercel.app/", "https://github.com/Mahdi945/CNC_Front"),
+    "MARYOULI": (None, "https://github.com/Mahdi945/Maryouli-Symfony-"),
+    "PFE_PHP": (None, "https://github.com/Mahdi945/Site_Gestion_PFE"),
+}
+
+# (i18n id, issuer, yyyy-mm, file in public/certificates, short badge)
 CERTS = [
-    ("DATACAMP", "DataCamp", "2026-07", "DataCamp_Associate_Data_Scientist.pdf"),
-    ("TELC", "telc gGmbH", "2025-08", "Telc_B2_Zertifikat.pdf"),
-    ("BACHELOR", "ISET Radès", "2025-07", "BachelorZeugnis.pdf"),
+    ("DATACAMP", "DataCamp", "2026-07", "DataCamp_Associate_Data_Scientist.pdf", "DS"),
+    ("TELC", "telc gGmbH", "2025-08", "Telc_B2_Zertifikat.pdf", "B2"),
+    ("BACHELOR", "ISET Radès", "2025-07", "BachelorZeugnis.pdf", "BSc"),
 ]
 SKILLS = [
     ("DATA", "Python, pandas, NumPy, scikit-learn, XGBoost, Plotly, Streamlit, Jupyter"),
@@ -245,21 +257,34 @@ def render(lang: str) -> str:
             badge = f"<span class='badge'>{esc(t['PROJECTS']['BADGE']['CURRENT'])}</span>"
         elif pid == "PAR":
             badge = f"<span class='badge'>{esc(t['PROJECTS']['BADGE']['TEAM'])}</span>"
+        live, code = PROJECT_LINKS.get(pid, (None, None))
+        links = ""
+        if live:
+            links += f"<a class='lnk live' href='{live}'><i></i>{esc(t['PROJECTS']['LIVE'])} ↗</a>"
+        if code:
+            links += f"<a class='lnk' href='{code}'>{esc(t['PROJECTS']['CODE'])} ↗</a>"
+        title = esc(p['TITLE'])
+        if live or code:
+            title = f"<a href='{live or code}'>{title}</a>"
         proj_html += f"""
         <div class="project{' feat' if feat else ''}">
-          <h3>{esc(p['TITLE'])}{badge}</h3>
-          <span class="stack" dir="ltr">{esc(stack)}</span>
+          <h3>{title}{badge}</h3>
+          <div class="meta-row"><span class="stack" dir="ltr">{esc(stack)}</span><span class="links">{links}</span></div>
           <p>{esc(p['DESC'])}</p>
         </div>"""
 
     certs_html = ""
-    for cid, issuer, date, file in CERTS:
+    for i, (cid, issuer, date, file, short) in enumerate(CERTS):
         ct = t["CERTS"]["ITEMS"][cid]
         y, m = date.split("-")
         certs_html += f"""
-        <a class="cert" href="{PERSON['portfolio_url']}/certificates/{file}">
-          <h3>{esc(ct['TITLE'])} <span class="ext">↗</span></h3>
-          <span class="org">{esc(issuer)} · {MONTHS[lang][int(m) - 1]} {y}</span>
+        <a class="cert c{i}" href="{PERSON['portfolio_url']}/certificates/{file}">
+          <span class="seal">{short}</span>
+          <span class="body">
+            <h3>{esc(ct['TITLE'])}</h3>
+            <span class="org">{esc(issuer)} · {MONTHS[lang][int(m) - 1]} {y}</span>
+          </span>
+          <span class="ext">↗</span>
         </a>"""
 
     skills_html = "".join(
@@ -299,21 +324,31 @@ def render(lang: str) -> str:
   .grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 5mm; }}
   .grid .project {{ padding: 2.6mm 3.4mm; border: 1px solid var(--line); border-radius: 2.4mm; margin: 0; background: #fff; }}
   .grid .project.feat {{ grid-column: 1 / -1; border-color: #fbcfe0; background: linear-gradient(120deg,#fff4ee,#f6f0ff); }}
-  .certs {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm; }}
-  .cert {{ display: block; padding: 2mm 3mm; break-inside: avoid; border: 1px solid var(--line); border-radius: 2.4mm; color: inherit; text-decoration: none; background: #fff; }}
-  .cert h3 {{ font-size: 8.6pt; line-height: 1.25; }}
-  .cert .ext {{ color: var(--accent); font-size: 8pt; }}
-  .cert .org {{ font-size: 8pt; }}
-  .project .stack {{ display:block; margin: .6mm 0 1mm; margin-inline-start: 0; }}
+  .certs {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; align-items: stretch; }}
+  .cert {{ position: relative; display: flex; align-items: center; gap: 2.6mm; min-height: 14mm; padding: 2.2mm 6mm 2.2mm 2.6mm; border: 1px solid var(--line); border-radius: 2.4mm; color: inherit; text-decoration: none; background: #fff; break-inside: avoid; }}
+  [dir=rtl] .cert {{ padding: 2.2mm 2.6mm 2.2mm 6mm; }}
+  .cert .seal {{ flex: none; display: grid; place-items: center; width: 9mm; height: 9mm; border-radius: 2.2mm; color: #fff; font-weight: 700; font-size: 7.4pt; letter-spacing: .2px; background: linear-gradient(135deg,#ff7a50,#ff4f9a); }}
+  .cert.c1 .seal {{ background: linear-gradient(135deg,#ff4f9a,#8b5cf6); }}
+  .cert.c2 .seal {{ background: linear-gradient(135deg,#f5a524,#ff7a50); }}
+  .cert .body {{ display: flex; flex-direction: column; gap: .5mm; min-width: 0; }}
+  .cert h3 {{ font-size: 8.4pt; line-height: 1.22; }}
+  .cert .org {{ font-size: 7.6pt; }}
+  .cert .ext {{ position: absolute; top: 1.6mm; inset-inline-end: 2mm; color: var(--accent); font-size: 8pt; font-weight: 700; }}
+  .meta-row {{ display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; margin: .6mm 0 1mm; }}
+  .links {{ display: flex; gap: 2.4mm; flex: none; white-space: nowrap; }}
+  .lnk {{ font-size: 7.4pt; font-weight: 600; color: var(--accent); text-decoration: none; }}
+  .lnk.live i {{ display: inline-block; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #16a34a; margin-inline-end: 1mm; vertical-align: .2mm; }}
+  .project h3 a {{ color: inherit; text-decoration: none; }}
+  .project .stack {{ display:block; margin: 0; margin-inline-start: 0; }}
   [dir=rtl] .project .stack {{ text-align: right; }}
   .badge {{ display:inline-block; font-size: 7pt; font-weight: 600; color:#be185d; background:#ffe4ef; border-radius: 1mm; padding: .2mm 1.4mm; margin-inline-start: 1.5mm; vertical-align: middle; }}
   header {{
     grid-column: 1 / -1; display: flex; align-items: center; gap: 7mm;
     padding: 7.5mm 11mm 7.5mm; color: #fff;
-    background: linear-gradient(120deg, #1a0f2e 0%, #33124a 60%, #4a1a6b 100%);
+    background: linear-gradient(120deg, #1d2127 0%, #262b33 55%, #2f353e 100%);
     position: relative; overflow: hidden;
   }}
-  header::after {{ content:''; position:absolute; inset:auto 0 0 0; height:3px; background: linear-gradient(90deg,#ff7a50,#ff4f9a,#9b6bff); }}
+  header::after {{ content:''; position:absolute; inset:auto 0 0 0; height:3px; background: linear-gradient(90deg,#ff7a50,#ff4f9a); }}
   header img {{ width: 28mm; height: 28mm; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.85); flex: none; }}
   header .id {{ flex: 1; }}
   h1 {{ font-family: {"'IBM Plex Sans Arabic'," if rtl else ""} 'Space Grotesk', 'Inter', sans-serif; font-size: 27pt; margin: 0; letter-spacing: -.5px; line-height: 1.05; }}
