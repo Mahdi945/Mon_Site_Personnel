@@ -2,6 +2,7 @@ import { AfterViewInit, Component } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { take } from 'rxjs';
 import { LanguageService } from './core/language.service';
+import { SeoService } from './core/seo.service';
 import { ThemeService } from './core/theme.service';
 
 @Component({
@@ -10,10 +11,11 @@ import { ThemeService } from './core/theme.service';
 })
 export class AppComponent implements AfterViewInit {
   // LanguageService/ThemeService are injected here so language (incl. RTL) and theme
-  // are applied before the sections render.
+  // are applied before the sections render; SeoService keeps title/meta in the current language.
   constructor(
     _lang: LanguageService,
     _theme: ThemeService,
+    _seo: SeoService,
     private translate: TranslateService,
   ) {}
 

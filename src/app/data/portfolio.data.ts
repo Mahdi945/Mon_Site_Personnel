@@ -6,6 +6,8 @@
 
 export const PROFILE = {
   name: 'Mehdi Bey',
+  /** Production URL (no trailing slash). Also in src/index.html, public/sitemap.xml, public/robots.txt and the CV script. */
+  site: 'https://mahdibey-portfolio.vercel.app',
   email: 'mahdibeyy@gmail.com',
   phone: '+49 177 1696478',
   phoneHref: 'tel:+491771696478',

@@ -310,5 +310,9 @@
     "NAV": "Footer-Navigation",
     "BUILT": "Gestaltet & entwickelt mit Angular",
     "TOP": "Nach oben"
+  },
+  "SEO": {
+    "TITLE": "Mehdi Bey · Full-Stack-Entwickler & Data-Science-Student",
+    "DESCRIPTION": "Portfolio von Mehdi Bey: Full-Stack-Entwickler (Angular, NestJS, Node.js) und Masterstudent Data Science an der Hochschule Anhalt. Webanwendungen, ERP-Systeme und Machine-Learning-Projekte."
   }
 }

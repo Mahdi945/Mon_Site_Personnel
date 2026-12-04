@@ -310,5 +310,9 @@
     "NAV": "قائمة التذييل",
     "BUILT": "صُمّم وطُوّر باستخدام Angular",
     "TOP": "العودة للأعلى"
+  },
+  "SEO": {
+    "TITLE": "Mehdi Bey · مطوّر Full-Stack وطالب علوم البيانات",
+    "DESCRIPTION": "ملف أعمال مهدي باي: مطوّر Full-Stack ‏(Angular و NestJS و Node.js) وطالب ماجستير في علوم البيانات بجامعة Hochschule Anhalt. تطبيقات ويب وأنظمة ERP ومشاريع تعلّم الآلة."
   }
 }

@@ -310,5 +310,9 @@
     "NAV": "Alt bilgi menüsü",
     "BUILT": "Angular ile tasarlandı ve geliştirildi",
     "TOP": "Başa dön"
+  },
+  "SEO": {
+    "TITLE": "Mehdi Bey · Full-Stack Geliştirici & Veri Bilimi Öğrencisi",
+    "DESCRIPTION": "Mehdi Bey'in portfolyosu: full-stack geliştirici (Angular, NestJS, Node.js) ve Hochschule Anhalt'ta Veri Bilimi yüksek lisans öğrencisi. Web uygulamaları, ERP sistemleri ve makine öğrenimi projeleri."
   }
 }
