@@ -1,68 +1,121 @@
+<div align="center">
+
 # Mehdi Bey · Portfolio
 
-Personal portfolio of **Mehdi Bey**, full-stack developer and Data Science master's student at Hochschule Anhalt.
-A single-page Angular app in 6 languages (EN · DE · FR · ES · TR · AR with RTL), with light/dark mode, a live GitHub
-analytics panel, a data-science case study, and a contact form that delivers to my inbox.
+**Full-stack developer (Angular · NestJS · Node.js) and Data Science master's student at Hochschule Anhalt**
 
-**Live:** https://mahdibey-portfolio.vercel.app
+[![Live site](https://img.shields.io/badge/Live-mahdibey--portfolio.vercel.app-ff4f9a?style=for-the-badge&logo=vercel&logoColor=white)](https://mahdibey-portfolio.vercel.app)
+[![CV](https://img.shields.io/badge/CV-PDF_in_6_languages-9b6bff?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://mahdibey-portfolio.vercel.app/assets/cv/Mehdi_Bey_CV_EN.pdf)
 
-## Sections
+![Angular](https://img.shields.io/badge/Angular_18-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Signals](https://img.shields.io/badge/Signals_%26_control_flow-ff7a50)
+![i18n](https://img.shields.io/badge/i18n-EN_·_DE_·_FR_·_ES_·_TR_·_AR-ffc83d)
+![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?logo=vercel&logoColor=white)
 
-| Anchor | Content |
+<a href="https://mahdibey-portfolio.vercel.app"><img src="docs/screenshots/hero-dark.webp" alt="Portfolio hero section in dark mode" width="100%"></a>
+
+</div>
+
+## About this project
+
+A single-page portfolio that shows who I am, what I build and how I work: from production ERP systems to machine-learning
+models. Everything is hand-built with Angular: no UI kit and no template. It runs in six languages, including
+Arabic in right-to-left layout, in light and dark mode, and stays fast on a phone.
+
+**👉 Visit it: [mahdibey-portfolio.vercel.app](https://mahdibey-portfolio.vercel.app)**. Add `?lang=de`, `?lang=fr`,
+`?lang=ar` … to open it in another language, or `#projects` to jump straight to my work.
+
+## Screenshots
+
+| Projects | Data-science case study |
 | --- | --- |
-| `#home` | Hero, typed roles, key figures, CV download in the current language |
-| `#about` | Profile, quick facts, language levels, interests |
-| `#skills` | Tech stack grouped by Data/ML, Frontend, Backend, Databases, Tools |
-| `#experience` | Work and education timeline |
-| `#certificates` | DataCamp Associate Data Scientist, telc Deutsch B2, Bachelor (PDFs in `public/certificates`, personal data redacted) |
-| `#projects` | Filterable project grid (Data & AI / Full-Stack & ERP / IoT) |
-| `#case-study` | PAR Predictor deep dive: XGBoost nowcasting (35% → ~8% nRMSE) |
-| `#github` | Live stats computed in the browser from the GitHub REST API |
-| `#contact` | Contact form (FormSubmit) + direct channels |
+| <img src="docs/screenshots/projects.webp" alt="Filterable project grid"> | <img src="docs/screenshots/case-study.webp" alt="PAR Predictor case study with model results"> |
+| **Light mode · German** | **Experience timeline** |
+| <img src="docs/screenshots/hero-light-de.webp" alt="Hero in light mode, German"> | <img src="docs/screenshots/experience.webp" alt="Work and education timeline"> |
 
-Shareable links: `?lang=de`, `?lang=fr`, … preselect the language, `?theme=light` the theme,
-and `#projects` etc. jump straight to a section, e.g. `https://mahdibey-portfolio.vercel.app/?lang=de#projects`.
+<p align="center">
+  <img src="docs/screenshots/mobile-ar.webp" alt="Mobile view in Arabic (right-to-left)" width="260"><br>
+  <sub>Mobile, Arabic, right-to-left</sub>
+</p>
 
-## Development
+## Highlights
+
+- **6 languages, one source of truth.** All texts live in `public/assets/i18n/*.json`; Arabic switches the whole
+  layout to RTL. Dates are localised with the browser's `Intl` API.
+- **Live GitHub analytics.** Repositories, languages (donut chart) and recent activity are computed in the browser
+  from the GitHub REST API and cached per session.
+- **Data-science case study.** The PAR Predictor, an XGBoost nowcasting model that cuts the error from 35 % to ~8 %
+  nRMSE, explained step by step with its results.
+- **CV generated from the website.** A Python script builds the CV PDF in all six languages from the same
+  translation files, so the CV and the site never drift apart.
+- **Working contact form without a backend.** Messages go through [FormSubmit](https://formsubmit.co) straight to my
+  inbox, with a honeypot against bots and a timeout so it never hangs.
+- **Small touches.** Animated "MB" logo drawn as one stroke, a typed terminal-style intro, a neural-network canvas
+  background, scroll-spy navigation, a reading-progress bar and count-up statistics.
+
+## Quality
+
+| | |
+| --- | --- |
+| **Performance** | ~95 kB initial transfer. Animations run outside Angular's change detection and pause when off-screen or in a background tab; non-critical icon CSS loads without blocking the first paint; hashed bundles are cached for a year. |
+| **Accessibility** | Keyboard navigation with skip link and visible focus, semantic landmarks, valid ARIA on menus and filters, screen-reader text for animated content, `prefers-reduced-motion` respected everywhere. |
+| **Security** | Strict Content-Security-Policy (inline script allowed only by its SHA-256 hash), Subresource Integrity on CDN stylesheets, `nosniff`, no framing, restrictive referrer and permissions policies. Scanned certificates are published only with personal data redacted. |
+| **SEO** | Per-language title, description and canonical URL, `hreflang` alternates, `sitemap.xml` and `robots.txt`, Open Graph / Twitter cards and schema.org `Person` + `WebSite` structured data. |
+
+## Tech stack
+
+**Frontend:** Angular 18 (NgModule, signals, `@if` / `@for` / `@switch`, `inject()`), TypeScript (strict), RxJS,
+Reactive Forms, ngx-translate · **Styling:** hand-written CSS with design tokens (custom properties), light/dark themes ·
+**Tooling:** Angular CLI (esbuild), Python + headless Chrome for the CV · **Hosting:** Vercel
+
+## Run it locally
 
 ```bash
 npm install
-npm start          # http://localhost:4200
-npm run build      # production build -> dist/mahdi-portfolio/browser
+npm start           # dev server on http://localhost:4200
+npm run build       # production build -> dist/mahdi-portfolio/browser
 ```
 
-## Where to change things
+Requires Node.js 26 (see `engines` in `package.json`).
 
-| What | File |
+## Project structure
+
+| What | Where |
 | --- | --- |
-| Links, dates, tech stacks, project images | `src/app/data/portfolio.data.ts` |
+| Links, dates, tech stacks, projects, certificates | `src/app/data/portfolio.data.ts` |
 | All texts (one file per language) | `public/assets/i18n/<lang>.json` |
-| Colours, fonts, spacing | `src/styles.css` (design tokens at the top) |
-| Project screenshots | `public/assets/img/projects/` |
+| Sections (one component each) | `src/app/sections/` |
+| Shared directive, pipe and components | `src/app/shared/` |
+| Language, theme and SEO state | `src/app/core/` |
+| Design tokens (colours, fonts, radius) | top of `src/styles.css` |
+| SEO tags, structured data, theme pre-boot script | `src/index.html` |
+| Headers (CSP, caching), redirects | `vercel.json` |
+| CV generator | `tools/cv/build_cv.py` |
 
-Adding a project: add an entry to `PROJECTS` in `portfolio.data.ts` and a `PROJECTS.ITEMS.<ID>` block
-(`TITLE`, `DESC`) to **each** language file.
+**Add a project:** add an entry to `PROJECTS` in `portfolio.data.ts` and a `PROJECTS.ITEMS.<ID>` block
+(`TITLE`, `DESC`) to each of the six language files.
 
-## CV (PDF, 6 languages)
-
-The CV PDFs in `public/assets/cv/` are generated from the same translation files as the website,
-so the CV and the site never drift apart:
+## CV in 6 languages
 
 ```bash
-python tools/cv/build_cv.py          # all languages
+python tools/cv/build_cv.py          # all languages -> public/assets/cv/Mehdi_Bey_CV_<LANG>.pdf
 python tools/cv/build_cv.py de en    # only some
 ```
 
 Requires Python 3 and Google Chrome or Microsoft Edge (used headless to print the PDF).
-CV-only texts (section titles, profile summary) are in `CV_TEXT` inside the script.
-
-## Contact form
-
-Messages are sent through [FormSubmit](https://formsubmit.co) to `mahdibeyy@gmail.com`; no backend or API key is needed.
-**The very first submission from the live site triggers a one-time activation email**. Click the link in it once and
-every following message is delivered. The endpoint is `CONTACT_ENDPOINT` in `portfolio.data.ts`.
 
 ## Deployment
 
-Deployed on Vercel. `vercel.json` sets the build output and redirects the old routes (`/home`, `/about`,
-`/contact`) and the old CV URL (`/assets/Mehdi_Bey_CV.pdf`) to their new locations.
+Every push to `main` is built and deployed automatically by Vercel (GitHub integration); other branches get a
+preview URL. `npm run build` first runs `tools/csp-hash.js`, which stops the build if the inline theme script in
+`src/index.html` was changed without updating its hash in the Content-Security-Policy
+(`node tools/csp-hash.js --fix` updates it).
+
+## Contact
+
+**Mehdi Bey** · Köthen (Anhalt), Germany · open to freelance opportunities and projects<br>
+[Portfolio](https://mahdibey-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/mahdi-bey45/) ·
+[Xing](https://www.xing.com/profile/Mahdi_Bey) · [GitHub](https://github.com/Mahdi945) · mahdibeyy@gmail.com
+
+<sub>© Mehdi Bey. The code is public to show how the site is built; the texts, photos and CV are personal content.</sub>

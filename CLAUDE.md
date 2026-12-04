@@ -9,7 +9,13 @@ https://mahdibey-portfolio.vercel.app
 npx ng serve --port 4300           # dev server; port 4200 is usually taken by another local project, don't kill it
 npm run build                      # production build -> dist/mahdi-portfolio/browser (must pass before committing)
 python tools/cv/build_cv.py        # regenerate all 6 CV PDFs (needs Chrome or Edge); add "de en" for only some
+node tools/csp-hash.js --fix       # after editing the inline theme <script> in src/index.html (build fails otherwise)
 ```
+
+Vercel builds with Node 26 (`engines` in `package.json`; the project's old 20.x setting is discontinued).
+The Content-Security-Policy is in `vercel.json`: a new external script, font, stylesheet or API host must be added there.
+Anything in `public/` is deployed and downloadable, linked or not: never put unredacted documents there
+(originals live in the git-ignored `private/`).
 
 There are no unit tests; check changes in the browser (dark + light theme, one RTL language, mobile width).
 
