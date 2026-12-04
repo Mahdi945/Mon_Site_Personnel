@@ -64,7 +64,7 @@
   animation: pop 0.45s var(--ease) both;
 }
 
-.project.featured { grid-column: span 3; }
+.project.wide { grid-column: span 3; }
 
 @keyframes pop {
   from { opacity: 0; transform: translateY(14px) scale(0.98); }
@@ -194,7 +194,7 @@ h3 {
 @media (max-width: 1024px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
   .project,
-  .project.featured { grid-column: span 1; }
+  .project.wide { grid-column: span 1; }
 }
 
 @media (max-width: 640px) {

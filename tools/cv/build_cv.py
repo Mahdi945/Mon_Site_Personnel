@@ -167,10 +167,10 @@ EDUCATION = [
 ]
 PROJECTS = [
     ("TRX", "Data platform · AI reports"),
-    ("PAR", "Python · XGBoost · Streamlit"),
-    ("ZIWENA", "Python · Gemini · RAG · ChromaDB · Streamlit"),
     ("SHIPNOLOGY", "Angular · NestJS · PostgreSQL · Keycloak"),
     ("CARBOTRACK", "Angular · Node.js · MySQL · Socket.IO"),
+    ("PAR", "Python · XGBoost · Streamlit"),
+    ("ZIWENA", "Python · Gemini · RAG · ChromaDB · Streamlit"),
     ("TRADING", "Python · Jupyter · Anaconda"),
     ("AWEN", "Angular · Node.js · MongoDB · Stripe"),
     ("CNC", "Angular · Node.js · MongoDB"),
@@ -249,9 +249,14 @@ def render(lang: str) -> str:
         </div>"""
 
     proj_html = ""
+    # Highlighted (full-width) projects; keep in sync with `featured` in portfolio.data.ts
+    featured = ("TRX", "SHIPNOLOGY", "CARBOTRACK", "PAR")
+    normal = [pid for pid, _ in PROJECTS if pid not in featured]
     for pid, stack in PROJECTS:
         p = t["PROJECTS"]["ITEMS"][pid]
-        feat = pid in ("TRX", "PAR", "ZIWENA")
+        feat = pid in featured
+        # an odd number of small cards: the last one goes full width instead of standing alone
+        full = len(normal) % 2 == 1 and pid == normal[-1]
         badge = ""
         if pid == "TRX":
             badge = f"<span class='badge'>{esc(t['PROJECTS']['BADGE']['CURRENT'])}</span>"
@@ -267,7 +272,7 @@ def render(lang: str) -> str:
         if live or code:
             title = f"<a href='{live or code}'>{title}</a>"
         proj_html += f"""
-        <div class="project{' feat' if feat else ''}">
+        <div class="project{' feat' if feat else ''}{' full' if full else ''}">
           <h3>{title}{badge}</h3>
           <div class="meta-row"><span class="stack" dir="ltr">{esc(stack)}</span><span class="links">{links}</span></div>
           <p>{esc(p['DESC'])}</p>
@@ -321,9 +326,10 @@ def render(lang: str) -> str:
   .page2 .mini {{ display:flex; justify-content:space-between; align-items:baseline; padding-bottom: 2.6mm; margin-bottom: 4.5mm; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg,#ff7a50,#ff4f9a,#9b6bff) 1; }}
   .page2 .mini strong {{ font-family: {"'IBM Plex Sans Arabic'," if rtl else ""} 'Space Grotesk','Inter',sans-serif; font-size: 13pt; }}
   .page2 .mini span {{ color: var(--muted); font-size: 8.6pt; }}
-  .grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 5mm; }}
-  .grid .project {{ padding: 2.6mm 3.4mm; border: 1px solid var(--line); border-radius: 2.4mm; margin: 0; background: #fff; }}
-  .grid .project.feat {{ grid-column: 1 / -1; border-color: #fbcfe0; background: linear-gradient(120deg,#fff4ee,#f6f0ff); }}
+  .grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 2.1mm 5mm; }}
+  .grid .project {{ padding: 2.1mm 3.4mm; border: 1px solid var(--line); border-radius: 2.4mm; margin: 0; background: #fff; }}
+  .grid .project.feat {{ border-color: #fbcfe0; background: linear-gradient(120deg,#fff4ee,#f6f0ff); }}
+  .grid .project.full {{ grid-column: 1 / -1; }}
   .certs {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; align-items: stretch; }}
   .cert {{ position: relative; display: flex; align-items: center; gap: 2.6mm; min-height: 14mm; padding: 2.2mm 6mm 2.2mm 2.6mm; border: 1px solid var(--line); border-radius: 2.4mm; color: inherit; text-decoration: none; background: #fff; break-inside: avoid; }}
   [dir=rtl] .cert {{ padding: 2.2mm 2.6mm 2.2mm 6mm; }}
