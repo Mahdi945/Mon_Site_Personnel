@@ -37,8 +37,7 @@ PERSON = {
     "name": "Mehdi Bey",
     "email": "mahdibeyy@gmail.com",
     "phone": "+49 177 1696478",
-    "portfolio": "mahdibey.tech",
-    "portfolio_url": "https://mahdibey.tech",
+    "portfolio_url": "https://mahdibey-mahdis-projects-ccd0dc12.vercel.app",
     "github": "github.com/Mahdi945",
     "github_url": "https://github.com/Mahdi945",
     "linkedin": "linkedin.com/in/mahdi-bey-a91865254",
@@ -57,6 +56,7 @@ MONTHS = {
 CV_TEXT = {
     "en": {
         "title": "Full-Stack Developer · Data Science Master's Student",
+        "portfolio": "My Portfolio",
         "profile_h": "Profile",
         "profile": "Data Science master's student with a bachelor's degree in Information Technology and hands-on experience in full-stack development (Angular, NestJS/Node.js, SQL/NoSQL) and in delivering ERP systems. I work in a structured, analytical and reliable way and I'm highly motivated to apply my skills in practice. I'm looking for a working-student position in software development, data science or IT in general.",
         "experience_h": "Work Experience",
@@ -71,6 +71,7 @@ CV_TEXT = {
     },
     "de": {
         "title": "Full-Stack-Entwickler · Masterstudent Data Science",
+        "portfolio": "Mein Portfolio",
         "profile_h": "Profil",
         "profile": "Masterstudent der Data Science mit Bachelor in Informationstechnologie und praktischer Erfahrung in der Full-Stack-Entwicklung (Angular, NestJS/Node.js, SQL/NoSQL) sowie in der Umsetzung von ERP-Systemen. Ich arbeite strukturiert, analytisch und zuverlässig und bin hoch motiviert, meine Fähigkeiten praktisch einzusetzen. Ich suche eine Werkstudentenstelle im Bereich Softwareentwicklung, Data Science oder allgemein Informatik.",
         "experience_h": "Berufserfahrung",
@@ -85,6 +86,7 @@ CV_TEXT = {
     },
     "fr": {
         "title": "Développeur Full-Stack · Étudiant en master Data Science",
+        "portfolio": "Mon portfolio",
         "profile_h": "Profil",
         "profile": "Étudiant en master Data Science, titulaire d'une licence en Technologies de l'Information, avec une expérience pratique du développement full-stack (Angular, NestJS/Node.js, SQL/NoSQL) et de la réalisation de systèmes ERP. Je travaille de manière structurée, analytique et fiable, et je suis très motivé à mettre mes compétences en pratique. Je recherche un poste d'étudiant salarié (Werkstudent) en développement logiciel, data science ou informatique en général.",
         "experience_h": "Expérience professionnelle",
@@ -99,6 +101,7 @@ CV_TEXT = {
     },
     "es": {
         "title": "Desarrollador Full-Stack · Estudiante de máster en Data Science",
+        "portfolio": "Mi portafolio",
         "profile_h": "Perfil",
         "profile": "Estudiante del máster en Data Science con licenciatura en Tecnologías de la Información y experiencia práctica en desarrollo full-stack (Angular, NestJS/Node.js, SQL/NoSQL) y en la implantación de sistemas ERP. Trabajo de forma estructurada, analítica y fiable, y estoy muy motivado para aplicar mis conocimientos en la práctica. Busco un puesto de estudiante trabajador (Werkstudent) en desarrollo de software, ciencia de datos o informática en general.",
         "experience_h": "Experiencia profesional",
@@ -113,6 +116,7 @@ CV_TEXT = {
     },
     "tr": {
         "title": "Full-Stack Geliştirici · Veri Bilimi Yüksek Lisans Öğrencisi",
+        "portfolio": "Portfolyom",
         "profile_h": "Profil",
         "profile": "Bilgi Teknolojileri lisans derecesine sahip, full-stack geliştirme (Angular, NestJS/Node.js, SQL/NoSQL) ve ERP sistemlerinin hayata geçirilmesinde pratik deneyimi olan bir Veri Bilimi yüksek lisans öğrencisiyim. Yapılandırılmış, analitik ve güvenilir çalışırım; becerilerimi pratikte kullanmak için yüksek motivasyona sahibim. Yazılım geliştirme, veri bilimi veya genel olarak bilişim alanında çalışan öğrenci (Werkstudent) pozisyonu arıyorum.",
         "experience_h": "İş Deneyimi",
@@ -127,6 +131,7 @@ CV_TEXT = {
     },
     "ar": {
         "title": "مطوّر Full-Stack · طالب ماجستير في علوم البيانات",
+        "portfolio": "معرض أعمالي",
         "profile_h": "الملف الشخصي",
         "profile": "طالب ماجستير في علوم البيانات، حاصل على إجازة في تكنولوجيا المعلومات، ولديّ خبرة عملية في تطوير تطبيقات Full-Stack (Angular و NestJS/Node.js وقواعد بيانات SQL/NoSQL) وفي إنجاز أنظمة ERP. أعمل بطريقة منظّمة وتحليلية وموثوقة، ولديّ دافع كبير لتطبيق مهاراتي عمليًا. أبحث عن وظيفة طالب عامل (Werkstudent) في تطوير البرمجيات أو علوم البيانات أو المعلوماتية عمومًا.",
         "experience_h": "الخبرة المهنية",
@@ -287,6 +292,7 @@ def render(lang: str) -> str:
   .contact {{ margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 1.4mm 3.6mm; font-size: 7.9pt; color: #e2e8f0; }}
   .contact a {{ color: inherit; text-decoration: none; }}
   .contact b {{ color: #5eead4; font-weight: 600; margin-inline-end: 1mm; }}
+  .contact a.portfolio {{ color: #5eead4; font-weight: 600; text-decoration: underline; text-underline-offset: 0.6mm; }}
   main {{ padding: 7mm 7mm 8mm 13mm; }}
   [dir=rtl] main {{ padding: 7mm 13mm 8mm 7mm; }}
   aside {{ padding: 7mm 8mm 8mm 7mm; background: var(--soft); border-inline-start: 1px solid var(--line); }}
@@ -341,8 +347,8 @@ def render(lang: str) -> str:
         <span><b>✉</b><a href="mailto:{PERSON['email']}">{PERSON['email']}</a></span>
         <span><b>☎</b>{PERSON['phone']}</span>
         <span><b>⌂</b>{esc(c['location'])}</span>
+        <span><b>◎</b><a class="portfolio" href="{PERSON['portfolio_url']}"><bdi>{esc(c['portfolio'])}</bdi> ↗</a></span>
         <span><b>⌥</b><a href="{PERSON['github_url']}">{PERSON['github']}</a></span>
-        <span><b>◎</b><a href="{PERSON['portfolio_url']}">{PERSON['portfolio']}</a></span>
         <span><b>in</b><a href="{PERSON['linkedin_url']}">{PERSON['linkedin']}</a></span>
       </div>
     </div>
