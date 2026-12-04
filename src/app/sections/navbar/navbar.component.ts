@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, computed, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, ViewChild, computed, signal } from '@angular/core';
 import { LangCode, LanguageService } from '../../core/language.service';
 import { ThemeService } from '../../core/theme.service';
 
@@ -15,7 +15,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   readonly scrolled = signal(false);
   readonly menuOpen = signal(false);
   readonly langOpen = signal(false);
-  readonly progress = signal(0);
+  @ViewChild('progress', { static: true }) progressRef?: ElementRef<HTMLElement>;
+  private scrollFrame = 0;
 
   /** Brand name typed out like a terminal command (on load and on hover). */
   readonly brand = 'Mehdi.Bey';
@@ -38,6 +39,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.onScroll();
+    // Scroll fires many times per frame: handle it outside Angular, once per frame,
+    // and only re-enter the zone when the "scrolled" state actually flips.
+    this.zone.runOutsideAngular(() => window.addEventListener('scroll', this.onScrollEvent, { passive: true }));
     this.typeBrand(450);
     // Scroll-spy: highlight the section that crosses the middle of the viewport.
     this.observer = new IntersectionObserver(
@@ -57,12 +61,22 @@ export class NavbarComponent implements OnInit, OnDestroy {
     });
   }
 
-  @HostListener('window:scroll')
-  onScroll(): void {
+  private readonly onScrollEvent = () => {
+    if (this.scrollFrame) return;
+    this.scrollFrame = requestAnimationFrame(() => {
+      this.scrollFrame = 0;
+      this.onScroll();
+    });
+  };
+
+  private onScroll(): void {
     const y = window.scrollY;
-    this.scrolled.set(y > 12);
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    this.progress.set(max > 0 ? Math.min(1, y / max) : 0);
+    const p = max > 0 ? Math.min(1, y / max) : 0;
+    const bar = this.progressRef?.nativeElement;
+    if (bar) bar.style.transform = `scaleX(${p})`;
+    const scrolled = y > 12;
+    if (scrolled !== this.scrolled()) this.zone.run(() => this.scrolled.set(scrolled));
   }
 
   @HostListener('document:click', ['$event'])
@@ -122,6 +136,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    window.removeEventListener('scroll', this.onScrollEvent);
+    cancelAnimationFrame(this.scrollFrame);
     this.observer?.disconnect();
     this.typeTimers.forEach(clearTimeout);
   }

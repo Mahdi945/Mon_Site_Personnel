@@ -3,6 +3,8 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { CONTACT_ENDPOINT, PROFILE, SOCIALS } from '../../data/portfolio.data';
 import { LanguageService } from '../../core/language.service';
 
+const SEND_TIMEOUT_MS = 15000;
+
 type Status = 'idle' | 'sending' | 'success' | 'error';
 type Topic = 'JOB' | 'PROJECT' | 'FREELANCE' | 'OTHER';
 
@@ -57,9 +59,13 @@ export class ContactComponent {
     }
 
     this.status.set('sending');
+    // Without a timeout a hanging request would leave the button on "Sending…" forever.
+    const abort = new AbortController();
+    const timeout = setTimeout(() => abort.abort(), SEND_TIMEOUT_MS);
     try {
       const res = await fetch(CONTACT_ENDPOINT, {
         method: 'POST',
+        signal: abort.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name: v.name,
@@ -80,6 +86,8 @@ export class ContactComponent {
       if (ok) this.form.reset({ topic: 'JOB' });
     } catch {
       this.status.set('error');
+    } finally {
+      clearTimeout(timeout);
     }
   }
 

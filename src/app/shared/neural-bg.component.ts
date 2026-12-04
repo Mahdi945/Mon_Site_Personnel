@@ -31,10 +31,14 @@ export class NeuralBgComponent implements AfterViewInit, OnDestroy {
   private height = 0;
   private resizeObserver?: ResizeObserver;
   private visibilityObserver?: IntersectionObserver;
+  private themeObserver?: MutationObserver;
+  /** Theme colours as "r, g, b"; read once per theme change, not every frame. */
+  private colors = { accent: '255, 122, 80', accent2: '178, 141, 255' };
+  /** Pointer in viewport coordinates; converted to canvas coordinates once per frame. */
+  private pointer = { x: -9999, y: -9999 };
   private mouse = { x: -9999, y: -9999 };
   private readonly onMove = (e: PointerEvent) => {
-    const rect = this.canvasRef.nativeElement.getBoundingClientRect();
-    this.mouse = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    this.pointer = { x: e.clientX, y: e.clientY };
   };
 
   constructor(private zone: NgZone) {}
@@ -46,6 +50,13 @@ export class NeuralBgComponent implements AfterViewInit, OnDestroy {
     this.ctx = ctx;
 
     this.zone.runOutsideAngular(() => {
+      this.readColors();
+      this.themeObserver = new MutationObserver(() => {
+        this.readColors();
+        if (!this.running) this.draw();
+      });
+      this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
       this.resizeObserver = new ResizeObserver(() => this.resize());
       this.resizeObserver.observe(canvas);
       this.resize();
@@ -63,23 +74,45 @@ export class NeuralBgComponent implements AfterViewInit, OnDestroy {
     });
   }
 
+  private readColors(): void {
+    const styles = getComputedStyle(document.documentElement);
+    this.colors = {
+      accent: styles.getPropertyValue('--accent-rgb').trim() || '255, 122, 80',
+      accent2: styles.getPropertyValue('--accent-2-rgb').trim() || '178, 141, 255',
+    };
+  }
+
   private resize(): void {
     const canvas = this.canvasRef.nativeElement;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const oldW = this.width;
+    const oldH = this.height;
     this.width = canvas.clientWidth;
     this.height = canvas.clientHeight;
     canvas.width = this.width * dpr;
     canvas.height = this.height * dpr;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    // Keep the existing nodes (scaled to the new size) so a resize doesn't make them jump.
+    if (oldW && oldH) {
+      for (const n of this.nodes) {
+        n.x *= this.width / oldW;
+        n.y *= this.height / oldH;
+      }
+    } else {
+      this.nodes = []; // first real size: place the nodes from scratch
+    }
     const count = Math.round(Math.min(90, Math.max(28, (this.width * this.height) / 16000)));
-    this.nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * this.width,
-      y: Math.random() * this.height,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-      r: Math.random() * 1.6 + 0.8,
-    }));
+    if (this.nodes.length > count) this.nodes.length = count;
+    while (this.nodes.length < count) {
+      this.nodes.push({
+        x: Math.random() * this.width,
+        y: Math.random() * this.height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.6 + 0.8,
+      });
+    }
     this.draw();
   }
 
@@ -101,6 +134,8 @@ export class NeuralBgComponent implements AfterViewInit, OnDestroy {
   }
 
   private update(): void {
+    const rect = this.canvasRef.nativeElement.getBoundingClientRect();
+    this.mouse = { x: this.pointer.x - rect.left, y: this.pointer.y - rect.top };
     for (const n of this.nodes) {
       n.x += n.vx;
       n.y += n.vy;
@@ -110,9 +145,7 @@ export class NeuralBgComponent implements AfterViewInit, OnDestroy {
   }
 
   private draw(): void {
-    const styles = getComputedStyle(document.documentElement);
-    const accent = styles.getPropertyValue('--accent-rgb').trim() || '255, 122, 80';
-    const accent2 = styles.getPropertyValue('--accent-2-rgb').trim() || '178, 141, 255';
+    const { accent, accent2 } = this.colors;
     const ctx = this.ctx;
     const maxDist = 130;
 
@@ -156,6 +189,7 @@ export class NeuralBgComponent implements AfterViewInit, OnDestroy {
     this.stop();
     this.resizeObserver?.disconnect();
     this.visibilityObserver?.disconnect();
+    this.themeObserver?.disconnect();
     window.removeEventListener('pointermove', this.onMove);
   }
 }

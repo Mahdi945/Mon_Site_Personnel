@@ -68,7 +68,7 @@ import { Component, Input } from '@angular/core';
       .trail { stroke: rgba(255, 255, 255, 0.28); stroke-width: 3.4; }
 
       .stroke {
-        stroke: #fff;
+        stroke: var(--on-accent);
         stroke-width: 3.4;
         stroke-dasharray: 100;
         stroke-dashoffset: 100;
@@ -76,7 +76,7 @@ import { Component, Input } from '@angular/core';
       }
 
       .node {
-        fill: #fff;
+        fill: var(--on-accent);
         transform-box: fill-box;
         transform-origin: center;
         animation: pulse 2.4s ease-in-out infinite;
@@ -86,7 +86,7 @@ import { Component, Input } from '@angular/core';
 
       .signal {
         fill: var(--sun);
-        filter: drop-shadow(0 0 2.5px var(--sun)) drop-shadow(0 0 5px #fff);
+        filter: drop-shadow(0 0 2.5px var(--sun)) drop-shadow(0 0 5px var(--on-accent));
       }
 
       :host-context(a:hover) .tile,

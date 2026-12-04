@@ -112,14 +112,14 @@ export class GithubComponent implements OnInit {
   }
 
   /** Start/end angles for the donut, as stroke-dasharray values on a circle with r=15.9155 (circumference 100). */
-  donut(): { color: string; dash: string; offset: number; name: string }[] {
+  readonly donut = computed(() => {
     let acc = 0;
     return this.languages().map((l) => {
       const seg = { color: l.color, dash: `${l.pct} ${100 - l.pct}`, offset: 25 - acc, name: l.name };
       acc += l.pct;
       return seg;
     });
-  }
+  });
 
   relative(date: string): string {
     const diff = (new Date(date).getTime() - Date.now()) / 1000;
@@ -143,7 +143,8 @@ export class GithubComponent implements OnInit {
       const raw = sessionStorage.getItem(CACHE_KEY);
       if (!raw) return null;
       const parsed = JSON.parse(raw);
-      return Date.now() - parsed.at < CACHE_TTL ? parsed : null;
+      const valid = typeof parsed?.at === 'number' && Array.isArray(parsed.repos);
+      return valid && Date.now() - parsed.at < CACHE_TTL ? parsed : null;
     } catch {
       return null;
     }

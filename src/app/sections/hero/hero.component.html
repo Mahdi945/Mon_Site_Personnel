@@ -14,9 +14,10 @@
         <span class="name gradient-text">Mehdi Bey</span>
       </h1>
 
-      <p class="typed mono" appReveal [revealDelay]="160" aria-live="polite">
+      <p class="typed mono" appReveal [revealDelay]="160">
         <span class="prompt" aria-hidden="true">&gt;_</span>
-        <span>{{ typed() }}</span><span class="caret" aria-hidden="true"></span>
+        <span class="sr-only">{{ rolesText() }}</span>
+        <span #typedText aria-hidden="true"></span><span class="caret" aria-hidden="true"></span>
       </p>
 
       <p class="pitch" appReveal [revealDelay]="220">{{ 'HERO.PITCH' | translate }}</p>

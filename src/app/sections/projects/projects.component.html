@@ -7,12 +7,11 @@
         <p class="section-sub">{{ 'PROJECTS.SUB' | translate }}</p>
       </div>
 
-      <div class="filters" role="tablist" appReveal>
+      <div class="filters" role="group" [attr.aria-label]="'PROJECTS.TITLE' | translate" appReveal>
         @for (f of filters; track f) {
           <button
             type="button"
-            role="tab"
-            [attr.aria-selected]="filter() === f"
+            [attr.aria-pressed]="filter() === f"
             [class.active]="filter() === f"
             (click)="filter.set(f)"
           >

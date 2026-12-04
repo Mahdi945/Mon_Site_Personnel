@@ -8,7 +8,7 @@
 
     <ul class="grid">
       @for (c of certs; track c.id; let i = $index) {
-        <li appReveal [style.transition-delay.ms]="i * 90">
+        <li appReveal [revealDelay]="i * 90">
           <article class="card hoverable cert">
             <div class="top">
               <span class="icon"><i [class]="c.icon"></i></span>

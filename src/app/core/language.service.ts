@@ -1,6 +1,7 @@
 import { DOCUMENT } from '@angular/common';
 import { Inject, Injectable, computed, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { safeStorage } from './storage';
 
 export interface Language {
   code: LangCode;
@@ -40,7 +41,7 @@ export class LanguageService {
 
     // Priority: ?lang=de in the URL (handy for sharing) > saved choice > browser language > English
     const fromUrl = new URLSearchParams(window.location.search).get('lang') as LangCode | null;
-    const saved = localStorage.getItem(STORAGE_KEY) as LangCode | null;
+    const saved = safeStorage.get(STORAGE_KEY) as LangCode | null;
     const browser = this.translate.getBrowserLang() as LangCode | undefined;
     const initial = [fromUrl, saved, browser].find((c): c is LangCode => !!c && codes.includes(c)) ?? 'en';
     this.use(initial);
@@ -49,7 +50,7 @@ export class LanguageService {
   use(code: LangCode): void {
     this.current.set(code);
     this.translate.use(code);
-    localStorage.setItem(STORAGE_KEY, code);
+    safeStorage.set(STORAGE_KEY, code);
     const html = this.document.documentElement;
     html.lang = code;
     html.dir = code === 'ar' ? 'rtl' : 'ltr';

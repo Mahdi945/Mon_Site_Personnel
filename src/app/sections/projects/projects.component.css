@@ -121,7 +121,7 @@
   -webkit-backdrop-filter: blur(8px);
 }
 
-.featured-badge i { color: #fbbf24; }
+.featured-badge i { color: var(--sun); }
 
 .badge.current { border-color: rgba(52, 211, 153, 0.5); }
 
@@ -129,7 +129,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #34d399;
+  background: var(--success);
   box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
 }
 

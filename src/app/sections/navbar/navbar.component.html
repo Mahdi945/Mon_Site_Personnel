@@ -1,5 +1,5 @@
 <header class="nav" [class.scrolled]="scrolled()" [class.open]="menuOpen()">
-  <div class="progress" [style.transform]="'scaleX(' + progress() + ')'" aria-hidden="true"></div>
+  <div class="progress" #progress aria-hidden="true"></div>
 
   <nav class="container nav-inner" [attr.aria-label]="'NAV.MAIN' | translate">
     <a href="#home" class="brand" (click)="navigate('home')" (mouseenter)="retypeBrand()" aria-label="Mehdi Bey">
@@ -39,27 +39,26 @@
           class="icon-btn lang-btn"
           (click)="toggleLang()"
           [attr.aria-expanded]="langOpen()"
-          aria-haspopup="listbox"
+          aria-controls="lang-menu"
           [attr.aria-label]="'NAV.LANGUAGE' | translate"
         >
-          <i class="fa-solid fa-globe"></i>
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
           <span class="mono">{{ lang.current().toUpperCase() }}</span>
         </button>
         @if (langOpen()) {
-          <ul class="lang-menu" role="listbox">
+          <ul class="lang-menu" id="lang-menu">
             @for (l of lang.languages; track l.code) {
               <li>
                 <button
                   type="button"
-                  role="option"
-                  [attr.aria-selected]="l.code === lang.current()"
+                  [attr.aria-current]="l.code === lang.current() ? 'true' : null"
                   [class.selected]="l.code === lang.current()"
                   (click)="setLang(l.code)"
                 >
-                  <span class="mono code">{{ l.code.toUpperCase() }}</span>
-                  <span [attr.dir]="l.rtl ? 'rtl' : null">{{ l.label }}</span>
+                  <span class="mono code" aria-hidden="true">{{ l.code.toUpperCase() }}</span>
+                  <span [attr.lang]="l.code" [attr.dir]="l.rtl ? 'rtl' : null">{{ l.label }}</span>
                   @if (l.code === lang.current()) {
-                    <i class="fa-solid fa-check"></i>
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
                   }
                 </button>
               </li>
