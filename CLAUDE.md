@@ -1,7 +1,7 @@
 # Mehdi Bey · Portfolio
 
 Single-page portfolio (Angular 18) in 6 languages, deployed on Vercel from `main`:
-https://mahdibey-mahdis-projects-ccd0dc12.vercel.app
+https://mahdibey-portfolio.vercel.app
 
 ## Commands
 

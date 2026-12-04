@@ -18,6 +18,10 @@
   text-align: center;
 }
 
+/* let grid cells shrink below their longest word on small phones */
+.panel > *,
+.kpis > div { min-width: 0; }
+
 .kpis > div + div { border-inline-start: 1px solid var(--border); }
 
 .kpis strong {
@@ -29,8 +33,11 @@
 }
 
 .kpis span {
+  display: block;
   font-size: 0.85rem;
   color: var(--muted);
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .langs { grid-area: langs; padding: 1.5rem; }
@@ -191,7 +198,7 @@ h3 {
   color: var(--muted);
 }
 
-.error i { font-size: 1.5rem; color: #fbbf24; }
+.error i { font-size: 1.5rem; color: var(--sun); }
 
 @media (max-width: 860px) {
   .panel {
@@ -199,6 +206,7 @@ h3 {
     grid-template-areas: 'kpis' 'langs' 'recent';
   }
   .kpis { grid-template-columns: 1fr 1fr; }
+  .kpis > div { padding: 1.1rem 0.5rem; }
   .kpis > div:nth-child(3) { border-inline-start: 0; }
   .kpis > div:nth-child(n + 3) { border-top: 1px solid var(--border); }
 }

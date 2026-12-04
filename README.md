@@ -4,7 +4,7 @@ Personal portfolio of **Mehdi Bey**, full-stack developer and Data Science maste
 A single-page Angular app in 6 languages (EN · DE · FR · ES · TR · AR with RTL), with light/dark mode, a live GitHub
 analytics panel, a data-science case study, and a contact form that delivers to my inbox.
 
-**Live:** https://mahdibey-mahdis-projects-ccd0dc12.vercel.app
+**Live:** https://mahdibey-portfolio.vercel.app
 
 ## Sections
 
@@ -21,7 +21,7 @@ analytics panel, a data-science case study, and a contact form that delivers to 
 | `#contact` | Contact form (FormSubmit) + direct channels |
 
 Shareable links: `?lang=de`, `?lang=fr`, … preselect the language, `?theme=light` the theme,
-and `#projects` etc. jump straight to a section, e.g. `https://mahdibey-mahdis-projects-ccd0dc12.vercel.app/?lang=de#projects`.
+and `#projects` etc. jump straight to a section, e.g. `https://mahdibey-portfolio.vercel.app/?lang=de#projects`.
 
 ## Development
 

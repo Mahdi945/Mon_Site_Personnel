@@ -53,13 +53,14 @@ import { NAV_SECTIONS } from '../navbar/navbar.component';
       .brand strong { display: block; font-family: var(--font-display); color: var(--text-strong); }
       .brand small { font-size: 0.82rem; }
       .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
-      .links a { font-size: 0.9rem; color: var(--muted); }
+      .links a { display: inline-block; padding-block: 0.6rem; font-size: 0.9rem; color: var(--muted); }
       .links a:hover { color: var(--accent); }
       .socials { display: flex; gap: 0.5rem; }
       .bottom {
         display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
         padding-block: 1.5rem 2rem; margin-top: 2rem; border-top: 1px solid var(--border); font-size: 0.85rem;
       }
+      .top { display: inline-block; padding-block: 0.6rem; }
       .top:hover { color: var(--accent); }
     `,
   ],

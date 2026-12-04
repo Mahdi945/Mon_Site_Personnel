@@ -10,6 +10,9 @@
     var(--surface);
 }
 
+/* grid columns may shrink below their longest word (German headings on small phones) */
+.wrap > * { min-width: 0; }
+
 .channels {
   list-style: none;
   margin: 2rem 0 0;
@@ -50,6 +53,9 @@
 }
 
 .channels a:hover { color: var(--accent); }
+
+/* comfortable tap targets: e-mail / phone rows */
+.channels a { display: inline-block; padding-block: 0.3rem; overflow-wrap: anywhere; }
 
 .copy {
   margin-inline-start: auto;
@@ -217,4 +223,12 @@
 @media (max-width: 560px) {
   .row { grid-template-columns: 1fr; }
   .submit { width: 100%; }
+}
+
+/* keep the e-mail address on one line on common phone widths */
+@media (max-width: 420px) {
+  .channels li { gap: 0.65rem; }
+  .c-icon { width: 40px; height: 40px; }
+  .channels a,
+  .channels span { font-size: 0.94rem; }
 }

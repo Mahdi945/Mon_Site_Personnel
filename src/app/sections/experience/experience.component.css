@@ -4,6 +4,10 @@
   gap: clamp(2rem, 5vw, 3.5rem);
 }
 
+.columns > *,
+.timeline > li,
+.entry { min-width: 0; }
+
 .col-title {
   display: flex;
   align-items: center;

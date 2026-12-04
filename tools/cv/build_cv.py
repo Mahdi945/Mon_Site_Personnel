@@ -37,7 +37,7 @@ PERSON = {
     "name": "Mehdi Bey",
     "email": "mahdibeyy@gmail.com",
     "phone": "+49 177 1696478",
-    "portfolio_url": "https://mahdibey-mahdis-projects-ccd0dc12.vercel.app",
+    "portfolio_url": "https://mahdibey-portfolio.vercel.app",
     "github": "github.com/Mahdi945",
     "github_url": "https://github.com/Mahdi945",
     "linkedin": "linkedin.com/in/mahdi-bey45",
