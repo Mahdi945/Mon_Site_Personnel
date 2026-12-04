@@ -16,7 +16,12 @@
   "HERO": {
     "AVAILABLE": "Offen für Werkstudentenstellen",
     "GREETING": "Hallo, ich bin",
-    "ROLES": ["Full-Stack-Entwickler", "Data-Science-Student", "Angular- & NestJS-Entwickler", "Machine-Learning-Enthusiast"],
+    "ROLES": [
+      "Full-Stack-Entwickler",
+      "Data-Science-Student",
+      "Angular- & NestJS-Entwickler",
+      "Machine-Learning-Enthusiast"
+    ],
     "PITCH": "Ich entwickle komplette Webanwendungen, vom Datenbankdesign bis zur Benutzeroberfläche, und übertrage diese Engineering-Denkweise jetzt auf Data Science und Machine Learning.",
     "CTA_PROJECTS": "Meine Projekte",
     "CTA_CV": "Lebenslauf herunterladen",
@@ -125,6 +130,27 @@
       }
     }
   },
+  "CERTS": {
+    "KICKER": "Zertifikate",
+    "TITLE": "Zertifiziert, nicht nur behauptet",
+    "SUB": "Offizielle Nachweise meiner Data-Science-Kenntnisse, meiner Deutschkenntnisse und meines Abschlusses.",
+    "VIEW": "Zertifikat ansehen",
+    "REDACTED": "Persönliche Daten geschwärzt",
+    "ITEMS": {
+      "DATACAMP": {
+        "TITLE": "Associate Data Scientist",
+        "DESC": "Berufliche Zertifizierung: zeitlich begrenzte Prüfungen und eine praktische Fallstudie in Python zu Datenaufbereitung, explorativer Analyse, Statistik und maschinellem Lernen."
+      },
+      "TELC": {
+        "TITLE": "telc Deutsch B2",
+        "DESC": "Deutsch auf Niveau B2 (GER), bestanden mit 214,5 von 300 Punkten."
+      },
+      "BACHELOR": {
+        "TITLE": "Bachelor in Informationstechnologie",
+        "DESC": "Nationales Bachelordiplom, Schwerpunkt Entwicklung von Informationssystemen, mit dem Prädikat „Gut“. Beglaubigte deutsche Übersetzung."
+      }
+    }
+  },
   "PROJECTS": {
     "KICKER": "Ausgewählte Arbeiten",
     "TITLE": "Projekte",
@@ -157,6 +183,10 @@
       "PAR": {
         "TITLE": "PAR Predictor · ML-Nowcasting",
         "DESC": "Masterprojekt: ein XGBoost-Modell zur kurzfristigen Vorhersage (Nowcasting) der photosynthetisch aktiven Strahlung (PAR) für Agri-Photovoltaik. Es senkt den Fehler gegenüber der McCree-Formel von 35 % auf ~8 % nRMSE. Bereitgestellt als Streamlit-App mit Live-Wetterdaten, Expertenmodus und Batch-Auswertung ganzer Datensätze."
+      },
+      "ZIWENA": {
+        "TITLE": "Ziwena · Persönlicher KI-Agent",
+        "DESC": "Persönlicher KI-Agent auf Basis von Google Gemini mit Langzeitgedächtnis: Ein ChromaDB-Vektorspeicher (Sentence-Transformer-Embeddings) liefert zu jeder Antwort den passenden Kontext und verdichtet alte Erinnerungen automatisch. Er liest den Google Kalender, unterstützt Spracheingabe und -ausgabe und wechselt das Modell, wenn das API-Kontingent erschöpft ist. Streamlit-Oberfläche."
       },
       "SHIPNOLOGY": {
         "TITLE": "Shipnology · ERP für Transport & Logistik",

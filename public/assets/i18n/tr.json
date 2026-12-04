@@ -16,7 +16,12 @@
   "HERO": {
     "AVAILABLE": "Çalışan öğrenci (Werkstudent) pozisyonlarına açığım",
     "GREETING": "Merhaba, ben",
-    "ROLES": ["Full-Stack Geliştirici", "Veri Bilimi Öğrencisi", "Angular & NestJS Mühendisi", "Makine Öğrenmesi Meraklısı"],
+    "ROLES": [
+      "Full-Stack Geliştirici",
+      "Veri Bilimi Öğrencisi",
+      "Angular & NestJS Mühendisi",
+      "Makine Öğrenmesi Meraklısı"
+    ],
     "PITCH": "Veritabanı tasarımından kullanıcı arayüzüne kadar eksiksiz web uygulamaları geliştiriyorum ve bu mühendislik bakış açısını artık veri bilimi ile makine öğrenmesine taşıyorum.",
     "CTA_PROJECTS": "Projelerimi gör",
     "CTA_CV": "CV indir",
@@ -125,6 +130,27 @@
       }
     }
   },
+  "CERTS": {
+    "KICKER": "Sertifikalar",
+    "TITLE": "Sadece iddia değil, belgeli",
+    "SUB": "Veri bilimi becerilerimin, Almancamın ve diplomamın resmî kanıtları.",
+    "VIEW": "Sertifikayı görüntüle",
+    "REDACTED": "Kişisel bilgiler gizlendi",
+    "ITEMS": {
+      "DATACAMP": {
+        "TITLE": "Associate Data Scientist",
+        "DESC": "Mesleki sertifika: süreli sınavlar ve Python ile veri hazırlama, keşifsel analiz, istatistik ve makine öğrenmesi üzerine uygulamalı bir vaka çalışması."
+      },
+      "TELC": {
+        "TITLE": "telc Deutsch B2",
+        "DESC": "B2 seviyesinde Almanca (AOBM), 300 üzerinden 214,5 puanla geçildi."
+      },
+      "BACHELOR": {
+        "TITLE": "Bilgi Teknolojileri Lisansı",
+        "DESC": "Ulusal lisans diploması, Bilgi Sistemleri Geliştirme uzmanlığı, \"İyi\" derecesiyle. Onaylı Almanca tercüme."
+      }
+    }
+  },
   "PROJECTS": {
     "KICKER": "Seçilmiş çalışmalar",
     "TITLE": "Projeler",
@@ -157,6 +183,10 @@
       "PAR": {
         "TITLE": "PAR Predictor · ML ile anlık tahmin",
         "DESC": "Yüksek lisans projesi: tarımsal fotovoltaik sistemler için fotosentetik aktif radyasyonu (PAR) anlık tahmin eden (nowcasting) bir XGBoost modeli. McCree formülüne göre hatayı %35'ten ~%8 nRMSE'ye düşürüyor. Canlı hava verisi, uzman modu ve toplu veri seti puanlaması sunan bir Streamlit uygulaması olarak yayında."
+      },
+      "ZIWENA": {
+        "TITLE": "Ziwena · Kişisel yapay zekâ ajanı",
+        "DESC": "Google Gemini tabanlı, uzun süreli belleğe sahip kişisel bir yapay zekâ ajanı: ChromaDB vektör veritabanı (sentence-transformer gömmeleri) her yanıt için ilgili bağlamı getirir ve eski anıları otomatik olarak özetler. Google Takvim'i okur, sesli giriş ve çıkışı destekler, API kotası dolduğunda modeli değiştirir. Streamlit arayüzü."
       },
       "SHIPNOLOGY": {
         "TITLE": "Shipnology · Taşımacılık ve Lojistik ERP",

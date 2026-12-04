@@ -17,6 +17,8 @@ import { GithubComponent } from './sections/github/github.component';
 import { ContactComponent } from './sections/contact/contact.component';
 import { FooterComponent } from './sections/footer/footer.component';
 import { NeuralBgComponent } from './shared/neural-bg.component';
+import { LogoComponent } from './shared/logo.component';
+import { CertificatesComponent } from './sections/certificates/certificates.component';
 import { RevealDirective } from './shared/reveal.directive';
 import { CountUpDirective } from './shared/count-up.directive';
 import { MonthYearPipe } from './shared/month-year.pipe';
@@ -39,6 +41,8 @@ export function HttpLoaderFactory(http: HttpClient) {
     ContactComponent,
     FooterComponent,
     NeuralBgComponent,
+    LogoComponent,
+    CertificatesComponent,
     RevealDirective,
     CountUpDirective,
     MonthYearPipe,

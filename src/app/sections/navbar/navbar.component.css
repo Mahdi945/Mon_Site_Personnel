@@ -44,19 +44,6 @@
   color: var(--text-strong);
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  font-size: 0.9rem;
-  letter-spacing: 0.02em;
-  color: #06121a;
-  background: var(--gradient);
-  box-shadow: var(--glow);
-}
-
 .brand-name { font-size: 1.1rem; }
 
 .links {

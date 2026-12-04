@@ -8,7 +8,7 @@ import { NAV_SECTIONS } from '../navbar/navbar.component';
     <footer class="footer">
       <div class="container inner">
         <div class="brand">
-          <span class="mark">MB</span>
+          <app-logo [size]="42" />
           <div>
             <strong>Mehdi Bey</strong>
             <small class="muted">{{ 'FOOTER.TAGLINE' | translate }}</small>
@@ -52,10 +52,6 @@ import { NAV_SECTIONS } from '../navbar/navbar.component';
       .brand { display: flex; align-items: center; gap: 0.8rem; }
       .brand strong { display: block; font-family: var(--font-display); color: var(--text-strong); }
       .brand small { font-size: 0.82rem; }
-      .mark {
-        display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
-        font-family: var(--font-display); font-weight: 700; color: #06121a; background: var(--gradient);
-      }
       .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
       .links a { font-size: 0.9rem; color: var(--muted); }
       .links a:hover { color: var(--accent); }

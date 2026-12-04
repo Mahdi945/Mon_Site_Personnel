@@ -12,7 +12,7 @@ export const PROFILE = {
   location: 'Köthen (Anhalt), Germany',
   github: 'https://github.com/Mahdi945',
   githubUser: 'Mahdi945',
-  linkedin: 'https://www.linkedin.com/in/mahdi-bey-a91865254',
+  linkedin: 'https://www.linkedin.com/in/mahdi-bey45/',
   xing: 'https://www.xing.com/profile/Mahdi_Bey',
 };
 
@@ -197,6 +197,51 @@ export const EDUCATION: TimelineItem[] = [
   },
 ];
 
+/* ---------------------------------------------------------- Certificates */
+
+export interface Certificate {
+  /** Translation key under CERTS.ITEMS */
+  id: string;
+  issuer: string;
+  /** yyyy-mm */
+  date: string;
+  icon: string;
+  /** Short highlight shown on the card, e.g. the level */
+  highlight: string;
+  /** PDF in public/certificates (personal data such as birth date and ID numbers is redacted) */
+  file: string;
+  redacted?: boolean;
+}
+
+export const CERTIFICATES: Certificate[] = [
+  {
+    id: 'DATACAMP',
+    issuer: 'DataCamp',
+    date: '2026-07',
+    icon: 'fa-solid fa-chart-simple',
+    highlight: 'Data Science',
+    file: 'certificates/DataCamp_Associate_Data_Scientist.pdf',
+  },
+  {
+    id: 'TELC',
+    issuer: 'telc gGmbH',
+    date: '2025-08',
+    icon: 'fa-solid fa-language',
+    highlight: 'CEFR B2',
+    file: 'certificates/Telc_B2_Zertifikat.pdf',
+    redacted: true,
+  },
+  {
+    id: 'BACHELOR',
+    issuer: 'ISET Radès',
+    date: '2025-07',
+    icon: 'fa-solid fa-graduation-cap',
+    highlight: 'Bachelor',
+    file: 'certificates/BachelorZeugnis.pdf',
+    redacted: true,
+  },
+];
+
 /* -------------------------------------------------------------- Projects */
 
 export type ProjectCategory = 'DATA' | 'WEB' | 'OTHER';
@@ -240,6 +285,14 @@ export const PROJECTS: Project[] = [
     year: '2026',
   },
   {
+    id: 'ZIWENA',
+    categories: ['DATA'],
+    image: 'assets/img/projects/ziwena.svg',
+    tags: ['Python', 'Gemini API', 'RAG', 'ChromaDB', 'sentence-transformers', 'Streamlit', 'Google Calendar API'],
+    code: 'https://github.com/Mahdi945/ziwena_agent',
+    year: '2026',
+  },
+  {
     id: 'SHIPNOLOGY',
     categories: ['WEB'],
     image: 'assets/img/projects/shipnology.webp',
@@ -259,7 +312,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'TRADING',
     categories: ['DATA'],
-    cover: { icon: 'fa-solid fa-chart-line', from: '#0f766e', to: '#1e3a8a' },
+    cover: { icon: 'fa-solid fa-chart-line', from: '#ff7a50', to: '#8b5cf6' },
     tags: ['Python', 'pandas', 'Jupyter', 'Anaconda'],
   },
   {
@@ -301,7 +354,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'PARKING',
     categories: ['OTHER'],
-    cover: { icon: 'fa-solid fa-square-parking', from: '#7c3aed', to: '#0e7490' },
+    cover: { icon: 'fa-solid fa-square-parking', from: '#f43f8e', to: '#ffb347' },
     tags: ['IoT', 'Sensors', 'Embedded'],
     year: '2023',
   },

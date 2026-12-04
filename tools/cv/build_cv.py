@@ -40,8 +40,8 @@ PERSON = {
     "portfolio_url": "https://mahdibey-mahdis-projects-ccd0dc12.vercel.app",
     "github": "github.com/Mahdi945",
     "github_url": "https://github.com/Mahdi945",
-    "linkedin": "linkedin.com/in/mahdi-bey-a91865254",
-    "linkedin_url": "https://www.linkedin.com/in/mahdi-bey-a91865254",
+    "linkedin": "linkedin.com/in/mahdi-bey45",
+    "linkedin_url": "https://www.linkedin.com/in/mahdi-bey45/",
 }
 
 MONTHS = {
@@ -62,6 +62,7 @@ CV_TEXT = {
         "experience_h": "Work Experience",
         "education_h": "Education",
         "projects_h": "Projects",
+        "certs_h": "Certificates",
         "skills_h": "Technical Skills",
         "soft_h": "Personal Skills",
         "languages_h": "Languages",
@@ -77,6 +78,7 @@ CV_TEXT = {
         "experience_h": "Berufserfahrung",
         "education_h": "Studium",
         "projects_h": "Projekte",
+        "certs_h": "Zertifikate",
         "skills_h": "Programmierkenntnisse",
         "soft_h": "Persönliche Kompetenzen",
         "languages_h": "Sprachen",
@@ -92,6 +94,7 @@ CV_TEXT = {
         "experience_h": "Expérience professionnelle",
         "education_h": "Formation",
         "projects_h": "Projets",
+        "certs_h": "Certificats",
         "skills_h": "Compétences techniques",
         "soft_h": "Compétences personnelles",
         "languages_h": "Langues",
@@ -107,6 +110,7 @@ CV_TEXT = {
         "experience_h": "Experiencia profesional",
         "education_h": "Formación",
         "projects_h": "Proyectos",
+        "certs_h": "Certificados",
         "skills_h": "Conocimientos técnicos",
         "soft_h": "Competencias personales",
         "languages_h": "Idiomas",
@@ -122,6 +126,7 @@ CV_TEXT = {
         "experience_h": "İş Deneyimi",
         "education_h": "Eğitim",
         "projects_h": "Projeler",
+        "certs_h": "Sertifikalar",
         "skills_h": "Teknik Beceriler",
         "soft_h": "Kişisel Beceriler",
         "languages_h": "Diller",
@@ -137,6 +142,7 @@ CV_TEXT = {
         "experience_h": "الخبرة المهنية",
         "education_h": "التعليم",
         "projects_h": "المشاريع",
+        "certs_h": "الشهادات",
         "skills_h": "المهارات التقنية",
         "soft_h": "المهارات الشخصية",
         "languages_h": "اللغات",
@@ -161,6 +167,7 @@ EDUCATION = [
 PROJECTS = [
     ("TRX", "Data platform · AI reports"),
     ("PAR", "Python · XGBoost · Streamlit"),
+    ("ZIWENA", "Python · Gemini · RAG · ChromaDB · Streamlit"),
     ("SHIPNOLOGY", "Angular · NestJS · PostgreSQL · Keycloak"),
     ("CARBOTRACK", "Angular · Node.js · MySQL · Socket.IO"),
     ("TRADING", "Python · Jupyter · Anaconda"),
@@ -169,6 +176,12 @@ PROJECTS = [
     ("MARYOULI", "Symfony · PHP · MySQL"),
     ("PFE_PHP", "PHP · MySQL"),
     ("PARKING", "IoT · Sensors"),
+]
+# (i18n id, issuer, yyyy-mm, file in public/certificates)
+CERTS = [
+    ("DATACAMP", "DataCamp", "2026-07", "DataCamp_Associate_Data_Scientist.pdf"),
+    ("TELC", "telc gGmbH", "2025-08", "Telc_B2_Zertifikat.pdf"),
+    ("BACHELOR", "ISET Radès", "2025-07", "BachelorZeugnis.pdf"),
 ]
 SKILLS = [
     ("DATA", "Python, pandas, NumPy, scikit-learn, XGBoost, Plotly, Streamlit, Jupyter"),
@@ -225,7 +238,7 @@ def render(lang: str) -> str:
     proj_html = ""
     for pid, stack in PROJECTS:
         p = t["PROJECTS"]["ITEMS"][pid]
-        feat = pid in ("TRX", "PAR")
+        feat = pid in ("TRX", "PAR", "ZIWENA")
         badge = ""
         if pid == "TRX":
             badge = f"<span class='badge'>{esc(t['PROJECTS']['BADGE']['CURRENT'])}</span>"
@@ -237,6 +250,16 @@ def render(lang: str) -> str:
           <span class="stack" dir="ltr">{esc(stack)}</span>
           <p>{esc(p['DESC'])}</p>
         </div>"""
+
+    certs_html = ""
+    for cid, issuer, date, file in CERTS:
+        ct = t["CERTS"]["ITEMS"][cid]
+        y, m = date.split("-")
+        certs_html += f"""
+        <a class="cert" href="{PERSON['portfolio_url']}/certificates/{file}">
+          <h3>{esc(ct['TITLE'])} <span class="ext">↗</span></h3>
+          <span class="org">{esc(issuer)} · {MONTHS[lang][int(m) - 1]} {y}</span>
+        </a>"""
 
     skills_html = "".join(
         f"<div class='skill'><h4>{esc(t['SKILLS']['GROUPS'][g])}</h4><p dir='ltr'>{esc(s)}</p></div>" for g, s in SKILLS
@@ -260,7 +283,7 @@ def render(lang: str) -> str:
 <style>
   @page {{ size: A4; margin: 0; }}
   * {{ box-sizing: border-box; }}
-  :root {{ --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#0d9488; --accent2:#4f46e5; --soft:#f1f5f9; }}
+  :root {{ --ink:#1c1530; --muted:#564c6b; --line:#ece4f3; --accent:#d93d14; --accent2:#7c3aed; --soft:#fbf6f2; }}
   html, body {{ margin:0; padding:0; }}
   body {{
     font-family: {"'IBM Plex Sans Arabic'," if rtl else ""} 'Inter', 'Segoe UI', Arial, sans-serif;
@@ -268,31 +291,36 @@ def render(lang: str) -> str:
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }}
   .page {{ width: 210mm; height: 297mm; display: grid; grid-template-columns: 1fr 64mm; grid-template-rows: max-content 1fr; align-content: start; overflow: hidden; break-after: page; }}
-  .page2 {{ width: 210mm; min-height: 296mm; padding: 11mm 13mm 10mm; }}
-  .page2 .mini {{ display:flex; justify-content:space-between; align-items:baseline; padding-bottom: 3mm; margin-bottom: 6mm; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg,#2dd4bf,#818cf8,#f472b6) 1; }}
+  .page2 {{ width: 210mm; padding: 8mm 13mm 4mm; }}
+  .page2 .mini {{ display:flex; justify-content:space-between; align-items:baseline; padding-bottom: 2.6mm; margin-bottom: 4.5mm; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg,#ff7a50,#ff4f9a,#9b6bff) 1; }}
   .page2 .mini strong {{ font-family: {"'IBM Plex Sans Arabic'," if rtl else ""} 'Space Grotesk','Inter',sans-serif; font-size: 13pt; }}
   .page2 .mini span {{ color: var(--muted); font-size: 8.6pt; }}
-  .grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm 6mm; }}
-  .grid .project {{ padding: 3mm 3.6mm; border: 1px solid var(--line); border-radius: 2.4mm; margin: 0; background: #fff; }}
-  .grid .project.feat {{ grid-column: 1 / -1; border-color: #99f6e4; background: linear-gradient(120deg,#f0fdfa,#eef2ff); }}
+  .grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 5mm; }}
+  .grid .project {{ padding: 2.6mm 3.4mm; border: 1px solid var(--line); border-radius: 2.4mm; margin: 0; background: #fff; }}
+  .grid .project.feat {{ grid-column: 1 / -1; border-color: #fbcfe0; background: linear-gradient(120deg,#fff4ee,#f6f0ff); }}
+  .certs {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6mm; }}
+  .cert {{ display: block; padding: 2mm 3mm; break-inside: avoid; border: 1px solid var(--line); border-radius: 2.4mm; color: inherit; text-decoration: none; background: #fff; }}
+  .cert h3 {{ font-size: 8.6pt; line-height: 1.25; }}
+  .cert .ext {{ color: var(--accent); font-size: 8pt; }}
+  .cert .org {{ font-size: 8pt; }}
   .project .stack {{ display:block; margin: .6mm 0 1mm; margin-inline-start: 0; }}
   [dir=rtl] .project .stack {{ text-align: right; }}
-  .badge {{ display:inline-block; font-size: 7pt; font-weight: 600; color:#0f766e; background:#ccfbf1; border-radius: 1mm; padding: .2mm 1.4mm; margin-inline-start: 1.5mm; vertical-align: middle; }}
+  .badge {{ display:inline-block; font-size: 7pt; font-weight: 600; color:#be185d; background:#ffe4ef; border-radius: 1mm; padding: .2mm 1.4mm; margin-inline-start: 1.5mm; vertical-align: middle; }}
   header {{
     grid-column: 1 / -1; display: flex; align-items: center; gap: 7mm;
     padding: 9mm 11mm 9mm; color: #fff;
-    background: linear-gradient(120deg, #0b1222 0%, #13254a 60%, #1e1b4b 100%);
+    background: linear-gradient(120deg, #1a0f2e 0%, #33124a 60%, #4a1a6b 100%);
     position: relative; overflow: hidden;
   }}
-  header::after {{ content:''; position:absolute; inset:auto 0 0 0; height:3px; background: linear-gradient(90deg,#2dd4bf,#818cf8,#f472b6); }}
+  header::after {{ content:''; position:absolute; inset:auto 0 0 0; height:3px; background: linear-gradient(90deg,#ff7a50,#ff4f9a,#9b6bff); }}
   header img {{ width: 28mm; height: 28mm; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.85); flex: none; }}
   header .id {{ flex: 1; }}
   h1 {{ font-family: {"'IBM Plex Sans Arabic'," if rtl else ""} 'Space Grotesk', 'Inter', sans-serif; font-size: 27pt; margin: 0; letter-spacing: -.5px; line-height: 1.05; }}
-  .title {{ margin-top: 1.5mm; font-size: 11pt; color: #99f6e4; font-weight: 500; }}
+  .title {{ margin-top: 1.5mm; font-size: 11pt; color: #ffc4a8; font-weight: 500; }}
   .contact {{ margin-top: 3.5mm; display: flex; flex-wrap: wrap; gap: 1.4mm 3.6mm; font-size: 7.9pt; color: #e2e8f0; }}
   .contact a {{ color: inherit; text-decoration: none; }}
-  .contact b {{ color: #5eead4; font-weight: 600; margin-inline-end: 1mm; }}
-  .contact a.portfolio {{ color: #5eead4; font-weight: 600; text-decoration: underline; text-underline-offset: 0.6mm; }}
+  .contact b {{ color: #ffb38f; font-weight: 600; margin-inline-end: 1mm; }}
+  .contact a.portfolio {{ color: #ffc83d; font-weight: 600; text-decoration: underline; text-underline-offset: 0.6mm; }}
   main {{ padding: 7mm 7mm 8mm 13mm; }}
   [dir=rtl] main {{ padding: 7mm 13mm 8mm 7mm; }}
   aside {{ padding: 7mm 8mm 8mm 7mm; background: var(--soft); border-inline-start: 1px solid var(--line); }}
@@ -303,7 +331,7 @@ def render(lang: str) -> str:
     margin: 0 0 2.6mm; padding-bottom: 1.4mm; border-bottom: 1.5px solid var(--line); display:flex; align-items:center; gap:2mm;
   }}
   [dir=rtl] h2 {{ letter-spacing: 0; }}
-  h2::before {{ content:''; width: 2.2mm; height: 2.2mm; border-radius: 1mm; background: linear-gradient(135deg,#2dd4bf,#6366f1); }}
+  h2::before {{ content:''; width: 2.2mm; height: 2.2mm; border-radius: 1mm; background: linear-gradient(135deg,#ff7a50,#9b6bff); }}
   h3 {{ font-size: 10pt; margin: 0; font-weight: 650; }}
   h4 {{ font-size: 8.8pt; margin: 0 0 .6mm; color: var(--ink); }}
   p {{ margin: 0; }}
@@ -318,7 +346,7 @@ def render(lang: str) -> str:
   li::marker {{ color: var(--accent); }}
   .project {{ margin-bottom: 2.6mm; break-inside: avoid; }}
   .project h3 {{ font-size: 9.3pt; }}
-  .project p {{ color: var(--muted); font-size: 8.7pt; }}
+  .project p {{ color: var(--muted); font-size: 8.5pt; line-height: 1.34; }}
   .stack {{ font-weight: 500; font-size: 7.6pt; color: var(--accent2); margin-inline-start: 1.5mm; }}
   .skill {{ margin-bottom: 2.6mm; }}
   .skill p {{ color: var(--muted); font-size: 8.6pt; text-align: start; }}
@@ -331,8 +359,8 @@ def render(lang: str) -> str:
   .row {{ display: flex; justify-content: space-between; color: var(--ink); font-weight: 500; }}
   .lvl {{ color: var(--muted); font-size: 8pt; }}
   .bar {{ height: 1.6mm; background: #e2e8f0; border-radius: 1mm; margin-top: .8mm; overflow: hidden; }}
-  .bar span {{ display:block; height:100%; background: linear-gradient(90deg,#2dd4bf,#6366f1); border-radius: inherit; }}
-  [dir=rtl] .bar span {{ margin-inline-start: auto; background: linear-gradient(270deg,#2dd4bf,#6366f1); }}
+  .bar span {{ display:block; height:100%; background: linear-gradient(90deg,#ff7a50,#ff4f9a); border-radius: inherit; }}
+  [dir=rtl] .bar span {{ margin-inline-start: auto; background: linear-gradient(270deg,#ff7a50,#ff4f9a); }}
   .page-break {{ break-before: page; }}
 </style>
 </head>
@@ -370,6 +398,7 @@ def render(lang: str) -> str:
 <div class="page2">
   <div class="mini"><strong>{esc(PERSON['name'])}</strong><span>{esc(c['title'])}</span></div>
   <section><h2>{esc(c['projects_h'])}</h2><div class="grid">{proj_html}</div></section>
+  <section><h2>{esc(c['certs_h'])}</h2><div class="certs">{certs_html}</div></section>
 </div>
 </body>
 </html>"""

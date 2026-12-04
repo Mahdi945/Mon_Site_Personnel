@@ -111,8 +111,8 @@ export class NeuralBgComponent implements AfterViewInit, OnDestroy {
 
   private draw(): void {
     const styles = getComputedStyle(document.documentElement);
-    const accent = styles.getPropertyValue('--accent-rgb').trim() || '45, 212, 191';
-    const accent2 = styles.getPropertyValue('--accent-2-rgb').trim() || '129, 140, 248';
+    const accent = styles.getPropertyValue('--accent-rgb').trim() || '255, 122, 80';
+    const accent2 = styles.getPropertyValue('--accent-2-rgb').trim() || '178, 141, 255';
     const ctx = this.ctx;
     const maxDist = 130;
 

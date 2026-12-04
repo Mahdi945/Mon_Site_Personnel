@@ -1,0 +1,33 @@
+<section id="certificates" class="section">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="kicker">{{ 'CERTS.KICKER' | translate }}</span>
+      <h2 class="section-title">{{ 'CERTS.TITLE' | translate }}</h2>
+      <p class="section-sub">{{ 'CERTS.SUB' | translate }}</p>
+    </div>
+
+    <ul class="grid">
+      @for (c of certs; track c.id; let i = $index) {
+        <li appReveal [style.transition-delay.ms]="i * 90">
+          <article class="card hoverable cert">
+            <div class="top">
+              <span class="icon"><i [class]="c.icon"></i></span>
+              <span class="chip chip-accent">{{ c.highlight }}</span>
+            </div>
+            <span class="meta mono">{{ c.issuer }} · {{ c.date | monthYear: lang.current() }}</span>
+            <h3>{{ 'CERTS.ITEMS.' + c.id + '.TITLE' | translate }}</h3>
+            <p>{{ 'CERTS.ITEMS.' + c.id + '.DESC' | translate }}</p>
+            <div class="foot">
+              <a class="btn btn-ghost btn-sm" [href]="c.file" target="_blank" rel="noopener">
+                <i class="fa-solid fa-file-pdf"></i> {{ 'CERTS.VIEW' | translate }}
+              </a>
+              @if (c.redacted) {
+                <small class="muted note"><i class="fa-solid fa-user-shield"></i> {{ 'CERTS.REDACTED' | translate }}</small>
+              }
+            </div>
+          </article>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

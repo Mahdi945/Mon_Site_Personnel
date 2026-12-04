@@ -14,6 +14,7 @@ analytics panel, a data-science case study, and a contact form that delivers to 
 | `#about` | Profile, quick facts, language levels, interests |
 | `#skills` | Tech stack grouped by Data/ML, Frontend, Backend, Databases, Tools |
 | `#experience` | Work and education timeline |
+| `#certificates` | DataCamp Associate Data Scientist, telc Deutsch B2, Bachelor (PDFs in `public/certificates`, personal data redacted) |
 | `#projects` | Filterable project grid (Data & AI / Full-Stack & ERP / IoT) |
 | `#case-study` | PAR Predictor deep dive: XGBoost nowcasting (35% → ~8% nRMSE) |
 | `#github` | Live stats computed in the browser from the GitHub REST API |

@@ -16,7 +16,12 @@
   "HERO": {
     "AVAILABLE": "Open to working-student positions",
     "GREETING": "Hi, I'm",
-    "ROLES": ["Full-Stack Developer", "Data Science Student", "Angular & NestJS Engineer", "Machine Learning Enthusiast"],
+    "ROLES": [
+      "Full-Stack Developer",
+      "Data Science Student",
+      "Angular & NestJS Engineer",
+      "Machine Learning Enthusiast"
+    ],
     "PITCH": "I build complete web applications, from the database design to the user interface, and I'm now bringing that engineering mindset to data science and machine learning.",
     "CTA_PROJECTS": "See my work",
     "CTA_CV": "Download CV",
@@ -125,6 +130,27 @@
       }
     }
   },
+  "CERTS": {
+    "KICKER": "Certificates",
+    "TITLE": "Certified, not just claimed",
+    "SUB": "Official proof of my data science skills, my German and my degree.",
+    "VIEW": "View certificate",
+    "REDACTED": "Personal details redacted",
+    "ITEMS": {
+      "DATACAMP": {
+        "TITLE": "Associate Data Scientist",
+        "DESC": "Professional certification: timed exams plus a practical case study in Python covering data preparation, exploratory analysis, statistics and machine learning."
+      },
+      "TELC": {
+        "TITLE": "telc Deutsch B2",
+        "DESC": "Upper-intermediate German (CEFR level B2), passed with 214.5 of 300 points."
+      },
+      "BACHELOR": {
+        "TITLE": "Bachelor in Information Technology",
+        "DESC": "National bachelor's diploma, specialisation in Information Systems Development, passed with the grade \"Gut\" (good). Certified German translation."
+      }
+    }
+  },
   "PROJECTS": {
     "KICKER": "Selected work",
     "TITLE": "Projects",
@@ -157,6 +183,10 @@
       "PAR": {
         "TITLE": "PAR Predictor · ML nowcasting",
         "DESC": "Master's project: an XGBoost model that nowcasts photosynthetically active radiation (PAR) for agrivoltaics. It cuts the error from 35% to ~8% nRMSE compared with the McCree formula. Deployed as a Streamlit app with live weather data, an expert mode and batch dataset scoring."
+      },
+      "ZIWENA": {
+        "TITLE": "Ziwena · Personal AI agent",
+        "DESC": "A personal AI agent built on Google Gemini with long-term memory: a ChromaDB vector store (sentence-transformer embeddings) retrieves the relevant context for every answer and compacts old memories automatically. It reads Google Calendar, supports voice input and output, and switches models when the API quota runs out. Streamlit UI."
       },
       "SHIPNOLOGY": {
         "TITLE": "Shipnology · Transport & Logistics ERP",

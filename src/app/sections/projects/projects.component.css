@@ -37,7 +37,7 @@
 .filters button:hover { color: var(--text-strong); }
 
 .filters button.active {
-  color: #06121a;
+  color: var(--on-accent);
   background: var(--gradient);
 }
 

@@ -16,7 +16,12 @@
   "HERO": {
     "AVAILABLE": "Disponible como estudiante trabajador (Werkstudent)",
     "GREETING": "Hola, soy",
-    "ROLES": ["Desarrollador Full-Stack", "Estudiante de Data Science", "Ingeniero Angular & NestJS", "Apasionado del Machine Learning"],
+    "ROLES": [
+      "Desarrollador Full-Stack",
+      "Estudiante de Data Science",
+      "Ingeniero Angular & NestJS",
+      "Apasionado del Machine Learning"
+    ],
     "PITCH": "Desarrollo aplicaciones web completas, desde el diseño de la base de datos hasta la interfaz, y ahora aplico esa mentalidad de ingeniería a la ciencia de datos y el machine learning.",
     "CTA_PROJECTS": "Ver mis proyectos",
     "CTA_CV": "Descargar CV",
@@ -125,6 +130,27 @@
       }
     }
   },
+  "CERTS": {
+    "KICKER": "Certificados",
+    "TITLE": "Certificado, no solo afirmado",
+    "SUB": "Pruebas oficiales de mis competencias en ciencia de datos, de mi alemán y de mi título.",
+    "VIEW": "Ver certificado",
+    "REDACTED": "Datos personales ocultos",
+    "ITEMS": {
+      "DATACAMP": {
+        "TITLE": "Associate Data Scientist",
+        "DESC": "Certificación profesional: exámenes cronometrados y un caso práctico en Python sobre preparación de datos, análisis exploratorio, estadística y machine learning."
+      },
+      "TELC": {
+        "TITLE": "telc Deutsch B2",
+        "DESC": "Alemán de nivel B2 (MCER), aprobado con 214,5 de 300 puntos."
+      },
+      "BACHELOR": {
+        "TITLE": "Grado en Tecnologías de la Información",
+        "DESC": "Diploma nacional de grado, especialidad Desarrollo de Sistemas de Información, aprobado con la calificación «Notable». Traducción jurada al alemán."
+      }
+    }
+  },
   "PROJECTS": {
     "KICKER": "Trabajo seleccionado",
     "TITLE": "Proyectos",
@@ -157,6 +183,10 @@
       "PAR": {
         "TITLE": "PAR Predictor · Nowcasting con ML",
         "DESC": "Proyecto de máster: un modelo XGBoost que predice a muy corto plazo (nowcasting) la radiación fotosintéticamente activa (PAR) para agrivoltaica. Reduce el error del 35 % al ~8 % de nRMSE frente a la fórmula de McCree. Desplegado como app de Streamlit con datos meteorológicos en vivo, modo experto y procesamiento de conjuntos de datos completos."
+      },
+      "ZIWENA": {
+        "TITLE": "Ziwena · Agente de IA personal",
+        "DESC": "Agente de IA personal basado en Google Gemini con memoria a largo plazo: una base vectorial ChromaDB (embeddings de sentence-transformers) aporta el contexto relevante en cada respuesta y compacta automáticamente los recuerdos antiguos. Lee Google Calendar, admite entrada y salida de voz y cambia de modelo cuando se agota la cuota de la API. Interfaz en Streamlit."
       },
       "SHIPNOLOGY": {
         "TITLE": "Shipnology · ERP de transporte y logística",

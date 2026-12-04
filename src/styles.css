@@ -3,49 +3,58 @@
    ========================================================================= */
 :root,
 [data-theme='dark'] {
-  --bg: #070b14;
-  --bg-soft: #0b1120;
-  --surface: rgba(17, 24, 39, 0.72);
-  --surface-solid: #111827;
-  --surface-2: #162033;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.28);
-  --text: #e6eaf2;
+  --bg: #0e0a1a;
+  --bg-soft: #140f24;
+  --surface: rgba(30, 22, 52, 0.66);
+  --surface-solid: #1b1430;
+  --surface-2: #241a3d;
+  --border: rgba(196, 181, 253, 0.13);
+  --border-strong: rgba(196, 181, 253, 0.26);
+  --text: #eee9f8;
   --text-strong: #ffffff;
-  --muted: #94a3b8;
-  --accent: #2dd4bf;
-  --accent-rgb: 45, 212, 191;
-  --accent-2: #818cf8;
-  --accent-2-rgb: 129, 140, 248;
-  --accent-3: #f472b6;
-  --success: #34d399;
-  --danger: #f87171;
-  --gradient: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 60%, var(--accent-3) 100%);
-  --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
-  --glow: 0 0 0 1px rgba(var(--accent-rgb), 0.25), 0 18px 45px -18px rgba(var(--accent-rgb), 0.45);
+  --muted: #a9a1c4;
+  --accent: #ff7a50;
+  --accent-rgb: 255, 122, 80;
+  --accent-2: #b28dff;
+  --accent-2-rgb: 178, 141, 255;
+  --accent-3: #ff4f9a;
+  --accent-3-rgb: 255, 79, 154;
+  --sun: #ffc83d;
+  --on-accent: #ffffff;
+  --success: #3ee0a1;
+  --danger: #ff6b6b;
+  --gradient: linear-gradient(120deg, #ff8a4c 0%, #ff4f9a 50%, #9b6bff 100%);
+  --gradient-btn: linear-gradient(120deg, #ff7040 0%, #f43f8e 50%, #8b5cf6 100%);
+  --shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+  --glow: 0 0 0 1px rgba(var(--accent-3-rgb), 0.28), 0 18px 45px -18px rgba(var(--accent-3-rgb), 0.55);
   color-scheme: dark;
 }
 
 [data-theme='light'] {
-  --bg: #f6f7fb;
-  --bg-soft: #eef1f7;
-  --surface: rgba(255, 255, 255, 0.82);
+  --bg: #fff9f4;
+  --bg-soft: #fff0e6;
+  --surface: rgba(255, 255, 255, 0.86);
   --surface-solid: #ffffff;
-  --surface-2: #f1f4f9;
-  --border: rgba(15, 23, 42, 0.09);
-  --border-strong: rgba(15, 23, 42, 0.18);
-  --text: #1e293b;
-  --text-strong: #0b1220;
-  --muted: #5b6577;
-  --accent: #0d9488;
-  --accent-rgb: 13, 148, 136;
-  --accent-2: #6366f1;
-  --accent-2-rgb: 99, 102, 241;
-  --accent-3: #db2777;
+  --surface-2: #fdf1ea;
+  --border: rgba(91, 33, 182, 0.1);
+  --border-strong: rgba(91, 33, 182, 0.2);
+  --text: #2b2140;
+  --text-strong: #170f2c;
+  --muted: #675d7d;
+  --accent: #d93d14;
+  --accent-rgb: 217, 61, 20;
+  --accent-2: #7c3aed;
+  --accent-2-rgb: 124, 58, 237;
+  --accent-3: #db1f74;
+  --accent-3-rgb: 219, 31, 116;
+  --sun: #f59e0b;
+  --on-accent: #ffffff;
   --success: #059669;
   --danger: #dc2626;
-  --shadow: 0 20px 45px -24px rgba(15, 23, 42, 0.28);
-  --glow: 0 0 0 1px rgba(var(--accent-rgb), 0.25), 0 18px 40px -20px rgba(var(--accent-rgb), 0.45);
+  --gradient: linear-gradient(120deg, #f2602f 0%, #e5267f 50%, #7c3aed 100%);
+  --gradient-btn: linear-gradient(120deg, #f2602f 0%, #e5267f 50%, #7c3aed 100%);
+  --shadow: 0 20px 45px -24px rgba(76, 29, 149, 0.28);
+  --glow: 0 0 0 1px rgba(var(--accent-3-rgb), 0.22), 0 18px 40px -20px rgba(var(--accent-3-rgb), 0.5);
   color-scheme: light;
 }
 
@@ -99,8 +108,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(900px 500px at 85% -10%, rgba(var(--accent-2-rgb), 0.16), transparent 60%),
-    radial-gradient(700px 500px at -10% 30%, rgba(var(--accent-rgb), 0.12), transparent 60%);
+    radial-gradient(900px 520px at 85% -10%, rgba(var(--accent-2-rgb), 0.18), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgba(var(--accent-rgb), 0.13), transparent 60%),
+    radial-gradient(600px 420px at 60% 110%, rgba(var(--accent-3-rgb), 0.1), transparent 60%);
 }
 
 h1, h2, h3, h4 {
@@ -254,9 +264,10 @@ html[lang='ar'] .kicker {
 .btn[disabled] { opacity: 0.6; cursor: not-allowed; transform: none; }
 
 .btn-primary {
-  background: var(--gradient);
-  background-size: 160% 100%;
-  color: #06121a;
+  background: var(--gradient-btn);
+  background-size: 180% 100%;
+  color: var(--on-accent);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
   box-shadow: var(--glow);
 }
 
@@ -371,7 +382,7 @@ html[lang='ar'] .kicker {
   padding: 0.6rem 1rem;
   border-radius: 10px;
   background: var(--accent);
-  color: #06121a;
+  color: var(--on-accent);
   font-weight: 600;
   transform: translateY(-200%);
   transition: transform 0.2s ease;
