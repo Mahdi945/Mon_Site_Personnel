@@ -93,6 +93,12 @@
     "EDU": "Education",
     "PRESENT": "Present",
     "ITEMS": {
+      "TRASENIX": {
+        "ROLE": "Working Student · Software Development, Data & AI",
+        "B1": "Help modernise TRX 2.0, Trasenix's data platform for the German care-property market, into a modular, cloud-ready platform.",
+        "B2": "Work on automated data collection and data-processing pipelines.",
+        "B3": "Develop AI-assisted features such as automated reporting."
+      },
       "MSPRO_DEV": {
         "ROLE": "Full-Stack Developer",
         "B1": "Designed and developed websites and web applications for client companies.",

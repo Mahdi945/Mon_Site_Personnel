@@ -128,6 +128,14 @@ export interface TimelineItem {
 
 export const WORK: TimelineItem[] = [
   {
+    id: 'TRASENIX',
+    org: 'Trasenix GmbH',
+    from: '2026-09',
+    icon: 'fa-solid fa-brain',
+    tags: ['Data platform', 'Data pipelines', 'AI'],
+    bullets: 3,
+  },
+  {
     id: 'MSPRO_DEV',
     org: 'MSPro / Velosi',
     from: '2025-08',

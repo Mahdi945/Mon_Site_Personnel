@@ -93,6 +93,12 @@
     "EDU": "Formación",
     "PRESENT": "Actualidad",
     "ITEMS": {
+      "TRASENIX": {
+        "ROLE": "Werkstudent · Desarrollo, datos e IA",
+        "B1": "Colaboración en la modernización de TRX 2.0, la plataforma de datos para el mercado alemán de inmuebles de cuidados, hacia una arquitectura modular y en la nube.",
+        "B2": "Trabajo en la recogida automatizada de datos y en pipelines de procesamiento de datos.",
+        "B3": "Desarrollo de funciones asistidas por IA, como informes automatizados."
+      },
       "MSPRO_DEV": {
         "ROLE": "Desarrollador Full-Stack",
         "B1": "Diseño y desarrollo de sitios y aplicaciones web para empresas clientes.",

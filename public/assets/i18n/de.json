@@ -93,6 +93,12 @@
     "EDU": "Studium & Schule",
     "PRESENT": "heute",
     "ITEMS": {
+      "TRASENIX": {
+        "ROLE": "Werkstudent · Softwareentwicklung, Daten & KI",
+        "B1": "Mitarbeit an der Modernisierung von TRX 2.0, der Datenplattform für den deutschen Pflegeimmobilienmarkt, zu einer modularen, cloudfähigen Plattform.",
+        "B2": "Arbeit an automatisierter Datenerfassung und Pipelines zur Datenverarbeitung.",
+        "B3": "Entwicklung KI-gestützter Funktionen wie automatisierter Reports."
+      },
       "MSPRO_DEV": {
         "ROLE": "Full-Stack-Entwickler",
         "B1": "Entwicklung und Gestaltung von Websites und Webanwendungen für Kundenunternehmen.",

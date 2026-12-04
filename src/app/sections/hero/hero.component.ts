@@ -2,7 +2,7 @@ import { Component, NgZone, OnDestroy, OnInit, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { LanguageService } from '../../core/language.service';
-import { SOCIALS } from '../../data/portfolio.data';
+import { SOCIALS, WORK } from '../../data/portfolio.data';
 
 @Component({
   selector: 'app-hero',
@@ -14,7 +14,7 @@ export class HeroComponent implements OnInit, OnDestroy {
   readonly typed = signal('');
 
   readonly stats = [
-    { value: 4, suffix: '', key: 'EXPERIENCE' },
+    { value: WORK.length, suffix: '', key: 'EXPERIENCE' },
     { value: 10, suffix: '+', key: 'PROJECTS' },
     { value: 4, suffix: '', key: 'LANGUAGES' },
     { value: 8, suffix: '%', key: 'ERROR' },

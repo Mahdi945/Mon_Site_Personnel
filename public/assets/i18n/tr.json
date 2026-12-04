@@ -93,6 +93,12 @@
     "EDU": "Eğitim",
     "PRESENT": "Günümüz",
     "ITEMS": {
+      "TRASENIX": {
+        "ROLE": "Çalışan öğrenci (Werkstudent) · Yazılım geliştirme, veri ve yapay zekâ",
+        "B1": "Almanya bakım gayrimenkulü pazarına yönelik veri platformu TRX 2.0'ın modüler, buluta hazır bir yapıya dönüştürülmesine katkı sağlıyorum.",
+        "B2": "Otomatik veri toplama ve veri işleme hatları (pipeline) üzerinde çalışıyorum.",
+        "B3": "Otomatik raporlama gibi yapay zekâ destekli özellikler geliştiriyorum."
+      },
       "MSPRO_DEV": {
         "ROLE": "Full-Stack Geliştirici",
         "B1": "Müşteri şirketler için web siteleri ve web uygulamaları tasarlayıp geliştirdim.",

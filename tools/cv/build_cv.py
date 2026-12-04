@@ -154,10 +154,11 @@ CV_TEXT = {
 
 # Same order/ids as src/app/data/portfolio.data.ts
 WORK = [
+    ("TRASENIX", "Trasenix GmbH", "", "2026-09", None, 3),
     ("MSPRO_DEV", "MSPro / Velosi", "", "2025-08", "2026-03", 3),
-    ("MSPRO_PFE", "MSPro", "", "2025-01", "2025-06", 3),
-    ("CNC", "CNC Service", "Tunis", "2024-01", "2024-02", 3),
-    ("SNCFT", "SNCFT", "Hammam-Lif", "2023-01", "2023-02", 2),
+    ("MSPRO_PFE", "MSPro", "", "2025-01", "2025-06", 2),
+    ("CNC", "CNC Service", "Tunis", "2024-01", "2024-02", 2),
+    ("SNCFT", "SNCFT", "Hammam-Lif", "2023-01", "2023-02", 1),
 ]
 EDUCATION = [
     ("MASTER", "Hochschule Anhalt", "Köthen", "2026-04", None),
@@ -287,7 +288,7 @@ def render(lang: str) -> str:
   html, body {{ margin:0; padding:0; }}
   body {{
     font-family: {"'IBM Plex Sans Arabic'," if rtl else ""} 'Inter', 'Segoe UI', Arial, sans-serif;
-    color: var(--ink); font-size: 8.8pt; line-height: 1.38;
+    color: var(--ink); font-size: 8.6pt; line-height: 1.36;
     -webkit-print-color-adjust: exact; print-color-adjust: exact;
   }}
   .page {{ width: 210mm; height: 297mm; display: grid; grid-template-columns: 1fr 64mm; grid-template-rows: max-content 1fr; align-content: start; overflow: hidden; break-after: page; }}
@@ -308,7 +309,7 @@ def render(lang: str) -> str:
   .badge {{ display:inline-block; font-size: 7pt; font-weight: 600; color:#be185d; background:#ffe4ef; border-radius: 1mm; padding: .2mm 1.4mm; margin-inline-start: 1.5mm; vertical-align: middle; }}
   header {{
     grid-column: 1 / -1; display: flex; align-items: center; gap: 7mm;
-    padding: 9mm 11mm 9mm; color: #fff;
+    padding: 7.5mm 11mm 7.5mm; color: #fff;
     background: linear-gradient(120deg, #1a0f2e 0%, #33124a 60%, #4a1a6b 100%);
     position: relative; overflow: hidden;
   }}
@@ -325,7 +326,7 @@ def render(lang: str) -> str:
   [dir=rtl] main {{ padding: 7mm 13mm 8mm 7mm; }}
   aside {{ padding: 7mm 8mm 8mm 7mm; background: var(--soft); border-inline-start: 1px solid var(--line); }}
   aside h2 {{ font-size: 9pt; letter-spacing: .5px; }}
-  section {{ margin-bottom: 4.2mm; }}
+  section {{ margin-bottom: 3.4mm; }}
   h2 {{
     font-size: 10.5pt; text-transform: uppercase; letter-spacing: .9px; color: var(--accent);
     margin: 0 0 2.6mm; padding-bottom: 1.4mm; border-bottom: 1.5px solid var(--line); display:flex; align-items:center; gap:2mm;
@@ -336,12 +337,12 @@ def render(lang: str) -> str:
   h4 {{ font-size: 8.8pt; margin: 0 0 .6mm; color: var(--ink); }}
   p {{ margin: 0; }}
   .profile {{ color: var(--muted); text-align: justify; }}
-  .entry {{ margin-bottom: 2.8mm; break-inside: avoid; }}
-  .entry.compact {{ margin-bottom: 2.6mm; }}
+  .entry {{ margin-bottom: 2.3mm; break-inside: avoid; }}
+  .entry.compact {{ margin-bottom: 2.1mm; }}
   .entry-head {{ display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }}
   .org {{ color: var(--accent2); font-weight: 600; font-size: 8.8pt; }}
   .date {{ white-space: nowrap; font-size: 8.3pt; color: var(--muted); font-weight: 600; }}
-  ul {{ margin: 1.2mm 0 0; padding-inline-start: 4.2mm; color: var(--muted); }}
+  ul {{ margin: 0.8mm 0 0; padding-inline-start: 4.2mm; color: var(--muted); }}
   li {{ margin-bottom: .6mm; }}
   li::marker {{ color: var(--accent); }}
   .project {{ margin-bottom: 2.6mm; break-inside: avoid; }}
