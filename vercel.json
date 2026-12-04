@@ -4,9 +4,9 @@
   "outputDirectory": "dist/mahdi-portfolio/browser",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "mahdibey-mahdis-projects-ccd0dc12.vercel.app" }],
-      "destination": "https://mahdibey-portfolio.vercel.app/:path*",
+      "destination": "https://mahdibey-portfolio.vercel.app/:path",
       "permanent": true
     },
     { "source": "/home", "destination": "/#home", "permanent": true },
