@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "poo": {
+    "mahdi-portfolio": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -23,7 +23,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/poo",
+            "outputPath": "dist/mahdi-portfolio",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -34,18 +34,12 @@
               {
                 "glob": "**/*",
                 "input": "public"
-                
               }
             ],
             "styles": [
-              "src/styles.css",
-              "node_modules/bootstrap/dist/css/bootstrap.min.css"
+              "src/styles.css"
             ],
-            "scripts": [
-                "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js",
-                "node_modules/jquery/dist/jquery.min.js"
-                
-            ]
+            "scripts": []
           },
           "configurations": {
             "production": {
@@ -61,7 +55,15 @@
                   "maximumError": "15kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                },
+                "fonts": true
+              }
             },
             "development": {
               "optimization": false,
@@ -75,10 +77,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "poo:build:production"
+              "buildTarget": "mahdi-portfolio:build:production"
             },
             "development": {
-              "buildTarget": "poo:build:development"
+              "buildTarget": "mahdi-portfolio:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -1,39 +1,318 @@
 {
-    "NAVBAR": {
-      "HOME": "Home",
-      "ABOUT": "About",
-      "CONTACT": "Contact",
-      "LANGUAGES": "Languages",
-      "FRENCH": "French",
-      "ENGLISH": "English",
-      "ARABIC": "Arabic",
-      "GERMAN": "German",
-      "TURKISH": "Turkish",
-      "SPANISH": "Spanish",
-      "DARK_MODE": "Dark Mode",
-      "LIGHT_MODE": "Light Mode"
+  "NAV": {
+    "MAIN": "Main navigation",
+    "SKIP": "Skip to content",
+    "HOME": "Home",
+    "ABOUT": "About",
+    "SKILLS": "Skills",
+    "EXPERIENCE": "Experience",
+    "PROJECTS": "Projects",
+    "CONTACT": "Contact",
+    "CV": "Download CV",
+    "THEME": "Toggle light / dark mode",
+    "LANGUAGE": "Change language",
+    "MENU": "Open menu"
+  },
+  "HERO": {
+    "AVAILABLE": "Open to freelance opportunities & projects",
+    "GREETING": "Hi, I'm",
+    "ROLES": [
+      "Full-Stack Developer",
+      "Data Science Student",
+      "Angular & NestJS Engineer",
+      "Machine Learning Enthusiast"
+    ],
+    "PITCH": "I build complete web applications, from the database design to the user interface, and I'm now bringing that engineering mindset to data science and machine learning.",
+    "CTA_PROJECTS": "See my work",
+    "CTA_CV": "Download CV",
+    "LOCATION": "Köthen (Anhalt), Germany",
+    "BADGE_MASTER": "Master's student, Data Science"
+  },
+  "STATS": {
+    "EXPERIENCE": "professional experiences",
+    "PROJECTS": "projects built",
+    "LANGUAGES": "languages spoken",
+    "ERROR": "prediction error with my ML model (nRMSE)"
+  },
+  "ABOUT": {
+    "KICKER": "About me",
+    "TITLE": "A developer who ships and a data scientist in the making",
+    "P1": "I'm Mehdi, a Data Science master's student at Hochschule Anhalt with a bachelor's degree in Information Technology (Information Systems Development) from ISET Radès.",
+    "P2": "Over the last few years I have built full-stack applications for real companies: ERP systems for gas stations and for transport & logistics, company websites and internal tools, mostly with Angular, NestJS/Node.js and SQL/NoSQL databases. I handled requirements analysis, database design, backend and frontend.",
+    "P3": "Today I combine that experience with machine learning: from data preparation and feature engineering to models that run in production. I work in a structured, analytical and reliable way. Alongside my role at Trasenix, I'm open to freelance opportunities and projects in software development, data science and AI.",
+    "INTERESTS": "Beyond the code",
+    "INTEREST": {
+      "AI": "Artificial intelligence",
+      "TECH": "New technologies",
+      "FOOTBALL": "Football",
+      "TENNIS": "Tennis"
     },
-
-    "HOME": {
-      "TITLE": "Hi, I'm Mahdi Bey",
-      "DESCRIPTION": "I hold a national diploma in Information Systems Development and I am versatile. I can work in any development field: web development, database management, and system design. I have a passion for learning new things every day and I'm always eager to expand my knowledge and skills.",
-      "CV": "GET RESUME"
+    "FACTS": {
+      "STUDY_LABEL": "Currently",
+      "STUDY": "M.Sc. Data Science, Hochschule Anhalt",
+      "FOCUS_LABEL": "Focus",
+      "FOCUS": "Full-stack development & machine learning",
+      "LOOKING_LABEL": "Open to",
+      "LOOKING": "Freelance projects & collaborations",
+      "BASE_LABEL": "Based in",
+      "BASE": "Köthen (Anhalt), Germany"
     },
-    "ABOUT": {
-      "skills": "My Skills",
-      "project": "My Projects",
-      "GITHUB_TEXT": "For more projects, visit my GitHub profile",
-      "VISIT_GITHUB": "Visit My GitHub"
-    },
-    "CONTACT": {
-        "TITLE": "Contact Information",
-        "DESCRIPTION": "Feel free to contact us!",
-        "EMAIL": "Email: Mahdibeyy@gmail.com",
-        "PHONE": "Phone: (+216) 56 327 280",
-        "ADDRESS": "Address: 14 Rue Sokrat, Bir El Bey, Ben Arous, Tunisia",
-        "EMAIL_LABEL": "Email:",
-        "PHONE_LABEL": "Phone:",
-        "ADDRESS_LABEL": "Address:"
+    "LANGUAGES": "Languages",
+    "LANG": {
+      "AR": "Arabic",
+      "FR": "French",
+      "EN": "English",
+      "DE": "German",
+      "NATIVE": "Native"
     }
+  },
+  "SKILLS": {
+    "KICKER": "Toolbox",
+    "TITLE": "Technologies I work with",
+    "SUB": "From the data pipeline to the user interface: the stack I use to build, analyse and ship.",
+    "GROUPS": {
+      "DATA": "Data Science & Machine Learning",
+      "FRONTEND": "Frontend",
+      "BACKEND": "Backend & APIs",
+      "DB": "Databases",
+      "TOOLS": "DevOps & Tools"
+    },
+    "SOFT_TITLE": "How I work",
+    "SOFT": {
+      "RELIABLE": "Reliable and responsible",
+      "STRUCTURED": "Structured and independent",
+      "INITIATIVE": "Self-motivated and eager to learn",
+      "TEAM": "Team player and good communicator"
+    }
+  },
+  "EXPERIENCE": {
+    "KICKER": "Journey",
+    "TITLE": "Experience & education",
+    "SUB": "Real projects for real companies, and a solid academic foundation.",
+    "WORK": "Work experience",
+    "EDU": "Education",
+    "PRESENT": "Present",
+    "ITEMS": {
+      "TRASENIX": {
+        "ROLE": "Working Student · Software Development, Data & AI",
+        "B1": "Help modernise TRX 2.0, Trasenix's data platform for the German care-property market, into a modular, cloud-ready platform.",
+        "B2": "Work on automated data collection and data-processing pipelines.",
+        "B3": "Develop AI-assisted features such as automated reporting."
+      },
+      "MSPRO_DEV": {
+        "ROLE": "Full-Stack Developer",
+        "B1": "Designed and developed websites and web applications for client companies.",
+        "B2": "Worked across the whole stack: user interfaces, server logic and databases.",
+        "B3": "Built Shipnology, an ERP for transport & logistics, with Angular, NestJS, PostgreSQL and Keycloak."
+      },
+      "MSPRO_PFE": {
+        "ROLE": "Final-Year Internship (Bachelor thesis project)",
+        "B1": "Developed Carbotrack, a complete ERP web application for managing gas stations.",
+        "B2": "Responsible for requirements analysis, database design and the implementation of frontend and backend.",
+        "B3": "Optimised business processes through digital solutions."
+      },
+      "CNC": {
+        "ROLE": "Advanced Internship",
+        "B1": "Planned and developed an internal web application presenting the company.",
+        "B2": "Implemented database features (CRUD) with the MEAN stack.",
+        "B3": "Carried out testing, bug fixing and documentation for internal use."
+      },
+      "SNCFT": {
+        "ROLE": "Introductory Internship",
+        "B1": "Observed and analysed the IT infrastructure of the railway control centre.",
+        "B2": "Supported simple maintenance work on hardware and network systems."
+      },
+      "MASTER": {
+        "ROLE": "Master of Science, Data Science",
+        "DESC": "Machine learning, statistics and data engineering, including the PAR nowcasting project with XGBoost."
+      },
+      "BACHELOR": {
+        "ROLE": "Bachelor in Information Technology, Information Systems Development",
+        "DESC": "Software engineering, databases, web development and information systems design."
+      },
+      "BAC": {
+        "ROLE": "Baccalaureate (Abitur), Experimental Sciences",
+        "DESC": "Secondary school diploma with a focus on natural sciences."
+      }
+    }
+  },
+  "CERTS": {
+    "KICKER": "Certificates",
+    "TITLE": "Certified, not just claimed",
+    "SUB": "Official proof of my data science skills, my German and my degree.",
+    "VIEW": "View certificate",
+    "REDACTED": "Personal details redacted",
+    "ITEMS": {
+      "DATACAMP": {
+        "TITLE": "Associate Data Scientist",
+        "DESC": "Professional certification: timed exams plus a practical case study in Python covering data preparation, exploratory analysis, statistics and machine learning."
+      },
+      "TELC": {
+        "TITLE": "telc Deutsch B2",
+        "DESC": "Upper-intermediate German (CEFR level B2), passed with 214.5 of 300 points."
+      },
+      "BACHELOR": {
+        "TITLE": "Bachelor in Information Technology",
+        "DESC": "National bachelor's diploma, specialisation in Information Systems Development, passed with the grade \"Gut\" (good). Certified German translation."
+      }
+    }
+  },
+  "PROJECTS": {
+    "KICKER": "Selected work",
+    "TITLE": "Projects",
+    "SUB": "Production ERP systems, machine learning applications and everything in between.",
+    "FILTERS": {
+      "ALL": "All",
+      "DATA": "Data & AI",
+      "WEB": "Full-Stack & ERP",
+      "OTHER": "IoT"
+    },
+    "FEATURED": "Featured",
+    "BADGE": {
+      "CURRENT": "Current work",
+      "TEAM": "Team project",
+      "PRIVATE": "Private"
+    },
+    "LIVE": "Live demo",
+    "CODE": "Source code",
+    "FRONTEND": "Frontend",
+    "BACKEND": "Backend",
+    "CONFIDENTIAL": "Internal project, code is confidential",
+    "NO_REPO": "Academic project, no public repository",
+    "MORE_TEXT": "More experiments and code live on my GitHub.",
+    "MORE": "Visit my GitHub",
+    "ITEMS": {
+      "TRX": {
+        "TITLE": "TRX 2.0 · Trasenix",
+        "DESC": "My current work at Trasenix: helping to modernise a data platform for the German care-property market. The goal is to move a legacy monolith to a modular, cloud-ready platform with automated data collection, AI-assisted reporting, map generation and fine-grained access control."
+      },
+      "PAR": {
+        "TITLE": "PAR Predictor · ML nowcasting",
+        "DESC": "Master's project: an XGBoost model that nowcasts photosynthetically active radiation (PAR) for agrivoltaics. It cuts the error from 35% to ~8% nRMSE compared with the McCree formula. Deployed as a Streamlit app with live weather data, an expert mode and batch dataset scoring."
+      },
+      "ZIWENA": {
+        "TITLE": "Ziwena · Personal AI agent",
+        "DESC": "A personal AI agent built on Google Gemini with long-term memory: a ChromaDB vector store (sentence-transformer embeddings) retrieves the relevant context for every answer and compacts old memories automatically. It reads Google Calendar, supports voice input and output, and switches models when the API quota runs out. Streamlit UI."
+      },
+      "SHIPNOLOGY": {
+        "TITLE": "Shipnology · Transport & Logistics ERP",
+        "DESC": "A unified ERP for international transport and logistics: shipment tracking, analytics dashboards, document management and secure single sign-on with Keycloak."
+      },
+      "CARBOTRACK": {
+        "TITLE": "Carbotrack · Gas Station ERP",
+        "DESC": "A complete ERP for gas stations, covering stock management, sales and cash reconciliation, staff management and reporting, with real-time updates over Socket.IO. Built as my bachelor's final project."
+      },
+      "TRADING": {
+        "TITLE": "Trading Bot",
+        "DESC": "An automated trading system that analyses market trends and runs trading strategies, developed with Python in Jupyter Notebook and Anaconda."
+      },
+      "AWEN": {
+        "TITLE": "3awen · Charity Platform",
+        "DESC": "A platform that organises charity events and collects financial support for non-profit initiatives, with online payments via Stripe."
+      },
+      "CNC": {
+        "TITLE": "CNC Service · Company Website",
+        "DESC": "A web application that presents and manages the activities of a CNC machine repair company, with a public website and an admin backend."
+      },
+      "MARYOULI": {
+        "TITLE": "Maryouli · E-Commerce",
+        "DESC": "An online shop for football jerseys built with the Symfony framework: product catalogue, cart and order management."
+      },
+      "PFE_PHP": {
+        "TITLE": "Student & Thesis Management",
+        "DESC": "A PHP application that manages students, courses and final-year project topics for ISET Radès."
+      },
+      "PARKING": {
+        "TITLE": "Automated Parking System (IoT)",
+        "DESC": "A smart parking management system that uses sensors to detect free spaces and guide drivers."
+      }
+    }
+  },
+  "CASE": {
+    "KICKER": "Data science case study",
+    "TITLE": "Predicting sunlight for crops under solar panels",
+    "INTRO": "In agrivoltaics, crops grow under solar panels, so farmers need to know how much photosynthetically active radiation (PAR) reaches the plants. The classic McCree formula is fast but inaccurate. Our team replaced it with a machine-learning pipeline.",
+    "STEPS": {
+      "DATA": {
+        "T": "Data preparation",
+        "D": "Cleaned and resampled minute-level sensor data from two field stations, handled gaps and outliers, and kept the preprocessing identical between training and inference."
+      },
+      "FEATURES": {
+        "T": "Feature engineering",
+        "D": "Derived solar geometry with pvlib (zenith, air mass, clearness index, DNI) and combined it with weather variables such as irradiance, temperature, humidity and wind."
+      },
+      "MODEL": {
+        "T": "Modelling & evaluation",
+        "D": "Trained and tuned an XGBoost regressor, compared it against the McCree baseline on held-out data and added a training-domain check so every prediction shows how far to trust it."
+      },
+      "DEPLOY": {
+        "T": "Deployment",
+        "D": "Shipped a Streamlit web app: weather is fetched automatically from Open-Meteo (1940 to +15 days), an expert mode shows feature importance, and whole datasets can be uploaded, scored and exported."
+      }
+    },
+    "METRIC": "Prediction error",
+    "BASELINE": "McCree formula (baseline)",
+    "MODEL": "XGBoost model",
+    "F_ERROR": "lower error than the baseline",
+    "F_MAE": "µmol/m²/s typical error (MAE)",
+    "F_RANGE": "weather history back to 1940",
+    "F_MODES": "app modes: normal, expert, batch",
+    "CTA_LIVE": "Try the live app",
+    "NOTE": "Team project · M.Sc. Data Science, Hochschule Anhalt, 2026"
+  },
+  "GITHUB": {
+    "KICKER": "Live data",
+    "TITLE": "My GitHub, analysed in real time",
+    "SUB": "This panel calls the GitHub API from your browser and aggregates my public repositories on the fly. It's a small example of turning raw data into insight.",
+    "REPOS": "public repositories",
+    "LANGS_COUNT": "programming languages",
+    "DEPLOYED": "projects deployed live",
+    "ACTIVE": "repositories updated this year",
+    "LANGS": "Main language per repository",
+    "RECENT": "Recently pushed",
+    "VIEW": "View full profile",
+    "ERROR": "The GitHub API isn't reachable right now (rate limit). You can still browse my profile directly."
+  },
+  "CONTACT": {
+    "KICKER": "Contact",
+    "TITLE": "Let's work together",
+    "SUB": "Have a freelance project, a collaboration or an idea in software development, data science or AI? Send me a message and it will go straight to my inbox.",
+    "EMAIL": "Email",
+    "PHONE": "Phone",
+    "LOCATION": "Location",
+    "COPY": "Copy email address",
+    "TOPIC": "What is it about?",
+    "TOPICS": {
+      "JOB": "Job offer",
+      "PROJECT": "Project",
+      "FREELANCE": "Freelance",
+      "OTHER": "Other"
+    },
+    "NAME": "Name",
+    "NAME_PH": "Your name",
+    "COMPANY": "Company",
+    "COMPANY_PH": "Company or organisation (optional)",
+    "MESSAGE": "Message",
+    "MESSAGE_PH": "Tell me about the role or project…",
+    "REQUIRED": "This field is required.",
+    "INVALID_EMAIL": "Please enter a valid email address.",
+    "MESSAGE_MIN": "Please write at least 10 characters.",
+    "SEND": "Send message",
+    "SENDING": "Sending…",
+    "SUCCESS_TITLE": "Message sent!",
+    "SUCCESS": "Thank you for reaching out. I'll get back to you as soon as possible.",
+    "ANOTHER": "Send another message",
+    "ERROR": "Sorry, the message could not be sent. Please write to me directly at",
+    "PRIVACY": "Your details are only used to reply to your message."
+  },
+  "FOOTER": {
+    "TAGLINE": "Full-Stack Developer · Data Science Student",
+    "NAV": "Footer navigation",
+    "BUILT": "Designed & built with Angular",
+    "TOP": "Back to top"
+  },
+  "SEO": {
+    "TITLE": "Mehdi Bey · Full-Stack Developer & Data Science Student",
+    "DESCRIPTION": "Portfolio of Mehdi Bey: full-stack developer (Angular, NestJS, Node.js) and Data Science master's student at Hochschule Anhalt. Web apps, ERP systems and machine learning projects."
+  }
 }
-

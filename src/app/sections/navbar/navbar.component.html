@@ -1,0 +1,96 @@
+<header class="nav" [class.scrolled]="scrolled()" [class.open]="menuOpen()">
+  <div class="progress" #progress aria-hidden="true"></div>
+
+  <nav class="container nav-inner" [attr.aria-label]="'NAV.MAIN' | translate">
+    <a href="#home" class="brand" (click)="navigate('home')" (mouseenter)="retypeBrand()" aria-label="Mehdi Bey">
+      <app-logo [size]="40" />
+      <span class="brand-name" aria-hidden="true">
+        <span class="ghost">Mehdi.Bey_</span>
+        <span class="typed"
+          >{{ brandFirst() }}@if (brandDot()) {<span class="gradient-text">.</span>}{{ brandRest()
+          }}<span class="caret" [class.off]="!typing()"></span
+        ></span>
+      </span>
+    </a>
+
+    <ul class="links" id="nav-links">
+      @for (id of sections; track id) {
+        <li>
+          <a
+            [href]="'#' + id"
+            [class.active]="active() === id"
+            [attr.aria-current]="active() === id ? 'true' : null"
+            (click)="navigate(id)"
+            >{{ 'NAV.' + id.toUpperCase() | translate }}</a
+          >
+        </li>
+      }
+      <li class="mobile-only">
+        <a class="btn btn-primary btn-sm" [href]="lang.cvUrl()" target="_blank" rel="noopener">
+          <i class="fa-solid fa-file-arrow-down"></i> {{ 'NAV.CV' | translate }}
+        </a>
+      </li>
+    </ul>
+
+    <div class="actions">
+      <div class="lang" [class.open]="langOpen()">
+        <button
+          type="button"
+          class="icon-btn lang-btn"
+          (click)="toggleLang()"
+          [attr.aria-expanded]="langOpen()"
+          aria-controls="lang-menu"
+          [attr.aria-label]="'NAV.LANGUAGE' | translate"
+        >
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <span class="mono">{{ lang.current().toUpperCase() }}</span>
+        </button>
+        @if (langOpen()) {
+          <ul class="lang-menu" id="lang-menu">
+            @for (l of lang.languages; track l.code) {
+              <li>
+                <button
+                  type="button"
+                  [attr.aria-current]="l.code === lang.current() ? 'true' : null"
+                  [class.selected]="l.code === lang.current()"
+                  (click)="setLang(l.code)"
+                >
+                  <span class="mono code" aria-hidden="true">{{ l.code.toUpperCase() }}</span>
+                  <span [attr.lang]="l.code" [attr.dir]="l.rtl ? 'rtl' : null">{{ l.label }}</span>
+                  @if (l.code === lang.current()) {
+                    <i class="fa-solid fa-check" aria-hidden="true"></i>
+                  }
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="theme.toggle()"
+        [attr.aria-label]="'NAV.THEME' | translate"
+        [title]="'NAV.THEME' | translate"
+      >
+        <i class="fa-solid" [class.fa-sun]="theme.theme() === 'dark'" [class.fa-moon]="theme.theme() === 'light'"></i>
+      </button>
+
+      <a class="btn btn-primary btn-sm desktop-only" [href]="lang.cvUrl()" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-arrow-down"></i> {{ 'NAV.CV' | translate }}
+      </a>
+
+      <button
+        type="button"
+        class="icon-btn burger"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="nav-links"
+        [attr.aria-label]="'NAV.MENU' | translate"
+      >
+        <i class="fa-solid" [class.fa-bars]="!menuOpen()" [class.fa-xmark]="menuOpen()"></i>
+      </button>
+    </div>
+  </nav>
+</header>

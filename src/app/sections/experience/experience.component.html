@@ -1,0 +1,77 @@
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <span class="kicker">{{ 'EXPERIENCE.KICKER' | translate }}</span>
+      <h2 class="section-title">{{ 'EXPERIENCE.TITLE' | translate }}</h2>
+      <p class="section-sub">{{ 'EXPERIENCE.SUB' | translate }}</p>
+    </div>
+
+    <div class="columns">
+      <div>
+        <h3 class="col-title" appReveal><i class="fa-solid fa-briefcase"></i> {{ 'EXPERIENCE.WORK' | translate }}</h3>
+        <ol class="timeline">
+          @for (item of work; track item.id) {
+            <li appReveal>
+              <span class="dot" [class.live]="!item.to"><i [class]="item.icon"></i></span>
+              <article class="card hoverable entry">
+                <div class="meta">
+                  <span class="mono date">
+                    {{ item.from | monthYear: lang.current() }} —
+                    {{ item.to ? (item.to | monthYear: lang.current()) : ('EXPERIENCE.PRESENT' | translate) }}
+                  </span>
+                  <span class="org">
+                    {{ item.org }}@if (item.place) {<span class="muted"> · {{ item.place }}</span>}
+                  </span>
+                </div>
+                <h4>{{ 'EXPERIENCE.ITEMS.' + item.id + '.ROLE' | translate }}</h4>
+                <ul class="bullets">
+                  @for (b of range(item.bullets); track b) {
+                    <li>{{ 'EXPERIENCE.ITEMS.' + item.id + '.B' + (b + 1) | translate }}</li>
+                  }
+                </ul>
+                @if (item.tags?.length) {
+                  <div class="chips">
+                    @for (t of item.tags; track t) {
+                      <span class="chip">{{ t }}</span>
+                    }
+                  </div>
+                }
+              </article>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <div>
+        <h3 class="col-title" appReveal><i class="fa-solid fa-graduation-cap"></i> {{ 'EXPERIENCE.EDU' | translate }}</h3>
+        <ol class="timeline">
+          @for (item of education; track item.id) {
+            <li appReveal>
+              <span class="dot" [class.live]="!item.to"><i [class]="item.icon"></i></span>
+              <article class="card hoverable entry">
+                <div class="meta">
+                  <span class="mono date">
+                    {{ item.from | monthYear: lang.current() }} —
+                    {{ item.to ? (item.to | monthYear: lang.current()) : ('EXPERIENCE.PRESENT' | translate) }}
+                  </span>
+                </div>
+                <h4>{{ 'EXPERIENCE.ITEMS.' + item.id + '.ROLE' | translate }}</h4>
+                <p class="org">
+                  {{ item.org }}@if (item.place) {<span class="muted"> · {{ item.place }}</span>}
+                </p>
+                <p class="desc muted">{{ 'EXPERIENCE.ITEMS.' + item.id + '.DESC' | translate }}</p>
+                @if (item.tags?.length) {
+                  <div class="chips">
+                    @for (t of item.tags; track t) {
+                      <span class="chip chip-accent">{{ t }}</span>
+                    }
+                  </div>
+                }
+              </article>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>

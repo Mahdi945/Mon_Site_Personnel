@@ -1,0 +1,126 @@
+.about {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.text .section-head { margin-bottom: 1.75rem; }
+
+.text p {
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.text p + p { margin-top: 1.1rem; }
+
+.text .lead {
+  color: var(--text);
+  font-size: 1.18rem;
+}
+
+.interests { margin-top: 2rem; }
+
+.interests h3,
+.langs h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+  color: var(--text-strong);
+}
+
+.interests .chip i { color: var(--accent); }
+
+.side {
+  display: grid;
+  gap: 1rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.facts li {
+  padding: 1.2rem;
+}
+
+.f-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 0.85rem;
+  border-radius: 11px;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.12);
+}
+
+.facts small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.facts strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-strong);
+}
+
+.langs { padding: 1.4rem; }
+
+.langs h3 i { color: var(--accent-2); margin-inline-end: 0.4rem; }
+
+.langs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.95rem;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.92rem;
+  margin-bottom: 0.35rem;
+}
+
+.level {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.bar {
+  height: 6px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient);
+}
+
+@media (max-width: 920px) {
+  .about { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .facts { grid-template-columns: 1fr; }
+}
+
+:host-context([dir='rtl']) .level { font-family: var(--font-sans); }

@@ -1,25 +1,106 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>Mahdi Bey </title>
   <base href="/">
+  <title>Mehdi Bey · Full-Stack Developer & Data Science Student</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mahdi Bey</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="icon" type="image/x-icon" href="m.jpg">
+  <meta name="description" content="Portfolio of Mehdi Bey – full-stack developer (Angular, NestJS, Node.js) and Data Science master's student at Hochschule Anhalt. Projects in web development, ERP systems and machine learning.">
+  <meta name="author" content="Mehdi Bey">
+  <meta name="theme-color" content="#0e0a1a">
 
+  <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <!-- Language versions (English = root). The canonical link and og:url/og:locale are set
+       per language by src/app/core/seo.service.ts; keep this list in sync with public/sitemap.xml. -->
+  <link rel="alternate" hreflang="en" href="https://mahdibey-portfolio.vercel.app/">
+  <link rel="alternate" hreflang="de" href="https://mahdibey-portfolio.vercel.app/?lang=de">
+  <link rel="alternate" hreflang="fr" href="https://mahdibey-portfolio.vercel.app/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://mahdibey-portfolio.vercel.app/?lang=es">
+  <link rel="alternate" hreflang="tr" href="https://mahdibey-portfolio.vercel.app/?lang=tr">
+  <link rel="alternate" hreflang="ar" href="https://mahdibey-portfolio.vercel.app/?lang=ar">
+  <link rel="alternate" hreflang="x-default" href="https://mahdibey-portfolio.vercel.app/">
+
+  <!-- Social previews (LinkedIn, WhatsApp, X…): these crawlers don't run JavaScript, so the English values below are what they show -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Mehdi Bey · Portfolio">
+  <meta property="og:title" content="Mehdi Bey · Full-Stack Developer & Data Science Student">
+  <meta property="og:description" content="Full-stack web applications, ERP systems and machine learning – projects, experience and CV.">
+  <meta property="og:url" content="https://mahdibey-portfolio.vercel.app/">
+  <meta property="og:image" content="https://mahdibey-portfolio.vercel.app/assets/img/avatar.jpg">
+  <meta property="og:image:alt" content="Portrait of Mehdi Bey">
+  <meta property="og:locale" content="en_US">
+  <meta property="profile:first_name" content="Mehdi">
+  <meta property="profile:last_name" content="Bey">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mehdi Bey · Full-Stack Developer & Data Science Student">
+  <meta name="twitter:description" content="Full-stack web applications, ERP systems and machine learning – projects, experience and CV.">
+  <meta name="twitter:image" content="https://mahdibey-portfolio.vercel.app/assets/img/avatar.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="favicon.ico">
+
+  <!-- Apply the saved theme before Angular boots to avoid a flash.
+       Kept on one line on purpose: the Content-Security-Policy in vercel.json allows exactly this
+       script by its sha256 hash. After ANY change here run: node tools/csp-hash.js --fix -->
+  <script>try{var q=new URLSearchParams(location.search),ok=function(v){return v==='light'||v==='dark'},t=q.get('theme');if(!ok(t))t=localStorage.getItem('theme');if(!ok(t))t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t);if((q.get('lang')||localStorage.getItem('language'))==='ar')document.documentElement.setAttribute('dir','rtl')}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <!-- integrity: the browser refuses the file if the CDN ever serves something else -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha384-PPIZEGYM1v8zp5Py7UjFb79S58UeqCL9pYVnVPURKEqvioPROaVAJKKLzvH2rDnI" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!-- Devicon is only needed further down (skills), so it must not block the first paint -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/devicon.min.css" integrity="sha384-IFjxIKlvgyAc/5tXXd/XhJ3PLi4dLuAR1AfVgwcTAQzexIouhxg2ebx3Nh1Zi/59" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
+
+  <!-- Structured data: lets Google show a proper "person" result and link the profiles below to this site -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://mahdibey-portfolio.vercel.app/#person",
+        "name": "Mehdi Bey",
+        "alternateName": "Mahdi Bey",
+        "url": "https://mahdibey-portfolio.vercel.app/",
+        "image": "https://mahdibey-portfolio.vercel.app/assets/img/avatar.jpg",
+        "jobTitle": "Full-Stack Developer & Data Science Student",
+        "email": "mailto:mahdibeyy@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Köthen (Anhalt)", "addressCountry": "DE" },
+        "worksFor": { "@type": "Organization", "name": "Trasenix GmbH" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "ISET Radès" },
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Hochschule Anhalt", "url": "https://www.hs-anhalt.de/" },
+        "knowsAbout": ["Angular", "TypeScript", "NestJS", "Node.js", "Python", "Machine Learning", "Data Science", "SQL", "PostgreSQL", "ERP systems"],
+        "knowsLanguage": ["ar", "fr", "en", "de"],
+        "sameAs": ["https://github.com/Mahdi945", "https://www.linkedin.com/in/mahdi-bey45/", "https://www.xing.com/profile/Mahdi_Bey"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://mahdibey-portfolio.vercel.app/#website",
+        "url": "https://mahdibey-portfolio.vercel.app/",
+        "name": "Mehdi Bey · Portfolio",
+        "inLanguage": ["en", "de", "fr", "es", "tr", "ar"],
+        "about": { "@id": "https://mahdibey-portfolio.vercel.app/#person" },
+        "author": { "@id": "https://mahdibey-portfolio.vercel.app/#person" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <style> 
-    body {
-      font-family: 'Roboto', sans-serif;
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      background-color: #f5f5f5;
-    }
-  </style>
   <app-root></app-root>
+  <!-- Read by visitors and crawlers that don't run JavaScript -->
+  <noscript>
+    <main style="max-width:720px;margin:4rem auto;padding:0 1.25rem;font-family:system-ui,sans-serif;line-height:1.6">
+      <h1>Mehdi Bey · Full-Stack Developer &amp; Data Science Student</h1>
+      <p>Full-stack developer (Angular, NestJS, Node.js, SQL) and Data Science master's student at Hochschule Anhalt in Köthen, Germany.
+        Working student in software development, data &amp; AI at Trasenix GmbH and open to freelance projects.
+        Projects in web development, ERP systems and machine learning (XGBoost, scikit-learn, Streamlit).</p>
+      <p>This portfolio needs JavaScript. Meanwhile: <a href="mailto:mahdibeyy@gmail.com">mahdibeyy@gmail.com</a> ·
+        <a href="https://github.com/Mahdi945">GitHub</a> · <a href="https://www.linkedin.com/in/mahdi-bey45/">LinkedIn</a> ·
+        <a href="/assets/cv/Mehdi_Bey_CV_EN.pdf">CV (PDF)</a></p>
+    </main>
+  </noscript>
 </body>
 </html>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One entry per language version; keep in sync with LANGUAGES in src/app/core/language.service.ts -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mahdibey-portfolio.vercel.app/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahdibey-portfolio.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahdibey-portfolio.vercel.app/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahdibey-portfolio.vercel.app/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahdibey-portfolio.vercel.app/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mahdibey-portfolio.vercel.app/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahdibey-portfolio.vercel.app/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahdibey-portfolio.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://mahdibey-portfolio.vercel.app/?lang=de</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahdibey-portfolio.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahdibey-portfolio.vercel.app/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahdibey-portfolio.vercel.app/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahdibey-portfolio.vercel.app/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mahdibey-portfolio.vercel.app/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahdibey-portfolio.vercel.app/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahdibey-portfolio.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://mahdibey-portfolio.vercel.app/?lang=fr</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahdibey-portfolio.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahdibey-portfolio.vercel.app/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahdibey-portfolio.vercel.app/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahdibey-portfolio.vercel.app/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mahdibey-portfolio.vercel.app/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahdibey-portfolio.vercel.app/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahdibey-portfolio.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://mahdibey-portfolio.vercel.app/?lang=es</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahdibey-portfolio.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahdibey-portfolio.vercel.app/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahdibey-portfolio.vercel.app/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahdibey-portfolio.vercel.app/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mahdibey-portfolio.vercel.app/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahdibey-portfolio.vercel.app/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahdibey-portfolio.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://mahdibey-portfolio.vercel.app/?lang=tr</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahdibey-portfolio.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahdibey-portfolio.vercel.app/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahdibey-portfolio.vercel.app/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahdibey-portfolio.vercel.app/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mahdibey-portfolio.vercel.app/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahdibey-portfolio.vercel.app/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahdibey-portfolio.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://mahdibey-portfolio.vercel.app/?lang=ar</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mahdibey-portfolio.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://mahdibey-portfolio.vercel.app/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mahdibey-portfolio.vercel.app/?lang=fr"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://mahdibey-portfolio.vercel.app/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mahdibey-portfolio.vercel.app/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://mahdibey-portfolio.vercel.app/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mahdibey-portfolio.vercel.app/"/>
+  </url>
+</urlset>

@@ -1,0 +1,54 @@
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-head center" appReveal>
+      <span class="kicker">{{ 'SKILLS.KICKER' | translate }}</span>
+      <h2 class="section-title">{{ 'SKILLS.TITLE' | translate }}</h2>
+      <p class="section-sub">{{ 'SKILLS.SUB' | translate }}</p>
+    </div>
+
+    <div class="groups">
+      @for (g of groups; track g.id; let i = $index) {
+        <article class="card hoverable group" [class.wide]="g.id === 'DATA' || g.id === 'BACKEND'" appReveal [revealDelay]="i * 70">
+          <header>
+            <span class="g-icon"><i [class]="g.icon"></i></span>
+            <h3>{{ 'SKILLS.GROUPS.' + g.id | translate }}</h3>
+          </header>
+          <ul>
+            @for (s of g.skills; track s.name) {
+              <li>
+                @if (s.icon) {
+                  <i [class]="s.icon" aria-hidden="true"></i>
+                } @else {
+                  <span class="mono-badge" aria-hidden="true">{{ s.name.slice(0, 2) }}</span>
+                }
+                <span>{{ s.name }}</span>
+              </li>
+            }
+          </ul>
+        </article>
+      }
+
+      <article class="card group soft wide" appReveal [revealDelay]="groups.length * 70">
+        <header>
+          <span class="g-icon alt"><i class="fa-solid fa-people-group"></i></span>
+          <h3>{{ 'SKILLS.SOFT_TITLE' | translate }}</h3>
+        </header>
+        <ul class="soft-list">
+          @for (s of soft; track s) {
+            <li><i class="fa-solid fa-check"></i> {{ 'SKILLS.SOFT.' + s | translate }}</li>
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      @for (round of [0, 1]; track round) {
+        @for (s of marquee; track s.name) {
+          <span class="m-item"><i [class]="s.icon"></i> {{ s.name }}</span>
+        }
+      }
+    </div>
+  </div>
+</section>

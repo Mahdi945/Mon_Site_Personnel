@@ -1,0 +1,49 @@
+<section id="about" class="section">
+  <div class="container about">
+    <div class="text">
+      <div class="section-head" appReveal>
+        <span class="kicker">{{ 'ABOUT.KICKER' | translate }}</span>
+        <h2 class="section-title">{{ 'ABOUT.TITLE' | translate }}</h2>
+      </div>
+      <p class="lead" appReveal>{{ 'ABOUT.P1' | translate }}</p>
+      <p appReveal>{{ 'ABOUT.P2' | translate }}</p>
+      <p appReveal>{{ 'ABOUT.P3' | translate }}</p>
+
+      <div class="interests" appReveal>
+        <h3>{{ 'ABOUT.INTERESTS' | translate }}</h3>
+        <div class="chips">
+          @for (i of interests; track i.key) {
+            <span class="chip"><i [class]="i.icon"></i> {{ 'ABOUT.INTEREST.' + i.key | translate }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <ul class="facts">
+        @for (f of facts; track f.key; let i = $index) {
+          <li class="card hoverable" appReveal [revealDelay]="i * 70">
+            <span class="f-icon"><i [class]="f.icon"></i></span>
+            <small>{{ 'ABOUT.FACTS.' + f.key + '_LABEL' | translate }}</small>
+            <strong>{{ 'ABOUT.FACTS.' + f.key | translate }}</strong>
+          </li>
+        }
+      </ul>
+
+      <div class="card langs" appReveal>
+        <h3><i class="fa-solid fa-language"></i> {{ 'ABOUT.LANGUAGES' | translate }}</h3>
+        <ul>
+          @for (l of languages; track l.key) {
+            <li>
+              <div class="row">
+                <span>{{ 'ABOUT.LANG.' + l.key | translate }}</span>
+                <span class="mono level">{{ l.label === 'NATIVE' ? ('ABOUT.LANG.NATIVE' | translate) : l.label }}</span>
+              </div>
+              <div class="bar"><span [style.width.%]="l.level"></span></div>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
