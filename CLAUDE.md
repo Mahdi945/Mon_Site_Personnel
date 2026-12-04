@@ -1,0 +1,63 @@
+# Mehdi Bey · Portfolio
+
+Single-page portfolio (Angular 18) in 6 languages, deployed on Vercel from `main`:
+https://mahdibey-mahdis-projects-ccd0dc12.vercel.app
+
+## Commands
+
+```bash
+npx ng serve --port 4300           # dev server; port 4200 is usually taken by another local project, don't kill it
+npm run build                      # production build -> dist/mahdi-portfolio/browser (must pass before committing)
+python tools/cv/build_cv.py        # regenerate all 6 CV PDFs (needs Chrome or Edge); add "de en" for only some
+```
+
+There are no unit tests; check changes in the browser (dark + light theme, one RTL language, mobile width).
+
+## Git rules
+
+- Commit only. Never push this repo: the owner pushes and merges himself (pushing `main` deploys the live site).
+- Work on a branch, not on `main`.
+
+## Where things live
+
+| What | Where |
+| --- | --- |
+| Links, dates, tech stacks, projects, certificates (language independent) | `src/app/data/portfolio.data.ts` |
+| All texts | `public/assets/i18n/{en,de,fr,es,tr,ar}.json` |
+| Sections (one component each) | `src/app/sections/` |
+| Shared directive/pipe/components (reveal, count-up, monthYear, neural background, animated logo) | `src/app/shared/` |
+| Language + theme state (signals, `?lang=` / `?theme=` URL params) | `src/app/core/` |
+| Design tokens (colours, fonts, radius) | top of `src/styles.css` |
+| Project screenshots / covers | `public/assets/img/projects/` |
+| Generated CVs | `public/assets/cv/Mehdi_Bey_CV_<LANG>.pdf` |
+| Certificate PDFs | `public/certificates/` |
+| SEO, JSON-LD, theme pre-boot script | `src/index.html` |
+| Build output dir, redirects, cache headers | `vercel.json` |
+
+## Conventions
+
+- NgModule app (`app.module.ts`, components are not standalone). Declare every new component there.
+- Use signals, `inject()`, and the `@if` / `@for` / `@switch` control flow.
+- Colours only through CSS variables (`--accent`, `--accent-2`, `--accent-3`, `--sun`, `--gradient`, `--gradient-btn`, `--on-accent`, …). No hard-coded hex values in components. Palette: coral `#ff7a50`, pink `#ff4f9a`, violet `#9b6bff`, sun `#ffc83d`.
+- Every section needs a `section-head` with kicker/title/sub and `appReveal` on revealed elements.
+- Respect `prefers-reduced-motion` for any new animation.
+
+## Changing content
+
+- **Text change:** edit the same key in all 6 JSON files. The key sets must stay identical (German uses formal "Sie"; Arabic is RTL).
+- **New project:** add an entry to `PROJECTS` in `portfolio.data.ts` and a `PROJECTS.ITEMS.<ID>` block (`TITLE`, `DESC`) to each language file. If it belongs on the CV, also add it to `PROJECTS` in `tools/cv/build_cv.py`.
+- **Links** (email, GitHub, LinkedIn, Xing) are defined in `PROFILE` (site) and `PERSON` (CV script); change both, plus `sameAs` in `src/index.html`.
+
+## CV generator (`tools/cv/build_cv.py`)
+
+- Reads the same i18n JSON as the site; CV-only texts are in `CV_TEXT` inside the script.
+- Regenerate all 6 PDFs after any change to experience, projects, skills, certificates or contact data.
+- Every CV must stay exactly 2 pages, with the header fully visible. Check page count after building; German and French are the longest.
+- The portfolio link on the CV is a translated "My Portfolio" label pointing to the Vercel URL (not `mahdibey.tech`, which is not working).
+
+## Content rules
+
+- **TRX 2.0 (Trasenix)** is the owner's current work. Describe it only in public-safe, high-level terms: no internal names, people, figures or architecture details.
+- **Certificates:** any scan that is linked on the site must have personal data (birth date, birthplace, ID / participant numbers, QR codes) redacted first.
+- **Ziwena** (personal AI agent): describe only the technology, never the personal content from its README.
+- Contact form posts to FormSubmit (`CONTACT_ENDPOINT`); there is no backend and no API key.
