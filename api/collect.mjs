@@ -2,6 +2,7 @@
 // Always answers 204 so the page never notices problems; errors only go to the function log.
 import {
   EVENTS,
+  berlinDay,
   RETENTION_DAYS,
   TRACKED_HOSTS,
   clean,
@@ -34,7 +35,7 @@ export async function POST(request) {
     const body = JSON.parse(text);
 
     const name = typeof body.n === 'string' ? body.n : '';
-    if (!(name in EVENTS)) return noContent();
+    if (!Object.hasOwn(EVENTS, name)) return noContent();
 
     const label = clean(body.l, EVENTS[name]);
     const value = Number.isFinite(body.v) ? Math.max(0, Math.min(Math.round(body.v), 86400)) : null;
@@ -45,16 +46,25 @@ export async function POST(request) {
     if (referrer && TRACKED_HOSTS.includes(referrer)) referrer = null;
 
     const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
-    const day = new Date().toISOString().slice(0, 10);
+    const visitor = visitorId(ip, ua, berlinDay());
+    if (!visitor) {
+      console.error('collect: VISITOR_SALT is missing or shorter than 32 characters; event dropped');
+      return noContent();
+    }
     const { device, browser, os } = describeClient(ua, width);
-    const city = request.headers.get('x-vercel-ip-city');
+    let city = request.headers.get('x-vercel-ip-city');
+    try {
+      city = city ? decodeURIComponent(city) : null;
+    } catch {
+      /* malformed percent-encoding: keep the raw value */
+    }
 
     await ensureSchema();
     const sql = db();
     await sql`INSERT INTO events (visitor, name, label, value, referrer, utm, country, city, device, browser, os, lang, theme)
-      VALUES (${visitorId(ip, ua, day)}, ${name}, ${label}, ${value}, ${referrer}, ${clean(body.u, 60)},
+      VALUES (${visitor}, ${name}, ${label}, ${value}, ${referrer}, ${clean(body.u, 60)},
               ${clean(request.headers.get('x-vercel-ip-country') || '', 2)},
-              ${city ? clean(decodeURIComponent(city), 60) : null},
+              ${clean(city, 60)},
               ${device}, ${browser}, ${os}, ${clean(body.lang, 4)}, ${clean(body.t, 6)})`;
 
     // Housekeeping on roughly 1 in 200 requests: keep the table small.

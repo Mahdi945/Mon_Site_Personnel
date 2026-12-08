@@ -36,7 +36,16 @@ const BREAKDOWNS: { key: BreakdownKey; title: string }[] = [
   { key: 'theme', title: 'Theme on arrival' },
 ];
 
-const dayKey = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d); // YYYY-MM-DD
+/**
+ * The last `count` Berlin calendar dates (YYYY-MM-DD), oldest first. Steps through calendar
+ * dates at UTC noon rather than subtracting 24 h, so daylight-saving changes cannot repeat or skip a day.
+ */
+function lastDays(count: number): string[] {
+  const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(new Date()).split('-').map(Number);
+  const out: string[] = [];
+  for (let i = count - 1; i >= 0; i--) out.push(new Date(Date.UTC(y, m - 1, d - i, 12)).toISOString().slice(0, 10));
+  return out;
+}
 const shortDate = (key: string) =>
   new Date(key + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 
@@ -52,11 +61,11 @@ const shortDate = (key: string) =>
 export class StatsComponent {
   readonly theme = inject(ThemeService);
   readonly ranges = [
-    { days: 1, label: '24 h' },
+    { days: 1, label: 'Today' },
     { days: 7, label: '7 days' },
     { days: 30, label: '30 days' },
     { days: 90, label: '90 days' },
-    { days: 365, label: '1 year' },
+    { days: 364, label: '1 year' }, // 52 whole weeks
   ];
   readonly breakdowns = BREAKDOWNS;
 
@@ -67,6 +76,8 @@ export class StatsComponent {
   readonly error = signal('');
   readonly optedOut = signal(safeStorage.get(OPT_OUT_KEY) === '1');
   readonly hovered = signal<Bucket | null>(null);
+  /** Id of the latest stats request; answers to older requests are ignored. */
+  private request = 0;
   private projectNames: Record<string, string> = {};
 
   readonly totals = computed(() => this.data()?.totals);
@@ -80,12 +91,10 @@ export class StatsComponent {
     const d = this.data();
     if (!d) return [];
     const byDay = new Map(d.daily.map((r) => [r.day, r]));
-    const days: Bucket[] = [];
-    for (let i = d.days - 1; i >= 0; i--) {
-      const key = dayKey(new Date(Date.now() - i * 86400000));
+    const days: Bucket[] = lastDays(d.days).map((key) => {
       const r = byDay.get(key);
-      days.push({ key, label: shortDate(key), visits: r?.visits ?? 0, pageviews: r?.pageviews ?? 0 });
-    }
+      return { key, label: shortDate(key), visits: r?.visits ?? 0, pageviews: r?.pageviews ?? 0 };
+    });
     if (d.days <= 90) return days;
     // Whole weeks counted back from today, so the newest bar is never a half-empty week.
     const weeks: Bucket[] = [];
@@ -190,6 +199,7 @@ export class StatsComponent {
   }
 
   async load(): Promise<void> {
+    const request = ++this.request;
     this.hovered.set(null);
     this.status.set(this.data() ? 'ready' : 'loading');
     this.error.set('');
@@ -198,13 +208,15 @@ export class StatsComponent {
         headers: { Authorization: `Bearer ${this.key()}` },
         cache: 'no-store',
       });
+      const body = res.ok ? await res.json() : null;
+      if (request !== this.request) return; // a newer range was picked meanwhile
       if (res.status === 401) {
         this.logout();
         this.error.set('Wrong password.');
         return;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      this.data.set(await res.json());
+      this.data.set(body);
       this.status.set('ready');
       try {
         sessionStorage.setItem(KEY_STORAGE, this.key());
@@ -217,6 +229,7 @@ export class StatsComponent {
         this.optedOut.set(true);
       }
     } catch (err) {
+      if (request !== this.request) return;
       this.error.set(`Could not load the statistics (${(err as Error).message}).`);
       this.status.set(this.data() ? 'ready' : 'error');
     }

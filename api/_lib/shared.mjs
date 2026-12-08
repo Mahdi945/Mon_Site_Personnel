@@ -72,14 +72,21 @@ export function ensureSchema() {
  * day, so visits cannot be linked across days (same approach as Plausible).
  */
 export function visitorId(ip, userAgent, day) {
-  const key = process.env.STATS_PASSWORD || 'stats';
+  const key = process.env.VISITOR_SALT;
+  if (!key || key.length < 32) return null; // never hash with a weak or guessable key
   return createHmac('sha256', key).update(`${day}|${ip}|${userAgent}`).digest('hex').slice(0, 16);
 }
+
+/** Today's date (YYYY-MM-DD) in Berlin time, the day boundary the dashboard uses. */
+export const berlinDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(d);
+
+/** Shortest STATS_PASSWORD accepted: guessing must stay hopeless even with parallel requests. */
+const MIN_PASSWORD_LENGTH = 20;
 
 /** Constant-time password check for the dashboard API. */
 export function isAuthorized(request) {
   const expected = process.env.STATS_PASSWORD;
-  if (!expected) return false;
+  if (!expected || expected.length < MIN_PASSWORD_LENGTH) return false;
   const header = request.headers.get('authorization') || '';
   const given = header.startsWith('Bearer ') ? header.slice(7) : '';
   const a = Buffer.from(given);

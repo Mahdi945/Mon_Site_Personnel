@@ -1,5 +1,6 @@
 // Aggregated visitor statistics for the /mahdenstats dashboard. Needs the STATS_PASSWORD
-// as a Bearer token; answers 401 otherwise.
+// as a Bearer token; answers 401 otherwise. "days" means whole Berlin calendar days:
+// today plus the days-1 days before it, so totals and the per-day chart cover the same span.
 import { db, ensureSchema, isAuthorized, json } from './_lib/shared.mjs';
 
 const TZ = 'Europe/Berlin';
@@ -19,7 +20,7 @@ export async function GET(request) {
     const sql = db();
     const [totals, daily, breakdowns, events, recent, live] = await sql.transaction(
       [
-        sql`WITH e AS (SELECT * FROM events WHERE ts >= now() - make_interval(days => ${days})),
+        sql`WITH e AS (SELECT * FROM events WHERE ts >= (date_trunc('day', now() AT TIME ZONE ${TZ}) - make_interval(days => ${days - 1})) AT TIME ZONE ${TZ}),
                t AS (SELECT visitor, sum(value) AS s FROM e WHERE name = 'leave' GROUP BY visitor)
             SELECT
               (SELECT count(DISTINCT visitor) FROM e WHERE name = 'pageview')::int AS visits,
@@ -33,9 +34,9 @@ export async function GET(request) {
         sql`SELECT to_char(ts AT TIME ZONE ${TZ}, 'YYYY-MM-DD') AS day,
                    count(DISTINCT visitor) FILTER (WHERE name = 'pageview')::int AS visits,
                    count(*) FILTER (WHERE name = 'pageview')::int AS pageviews
-            FROM events WHERE ts >= now() - make_interval(days => ${days})
+            FROM events WHERE ts >= (date_trunc('day', now() AT TIME ZONE ${TZ}) - make_interval(days => ${days - 1})) AT TIME ZONE ${TZ}
             GROUP BY 1 ORDER BY 1`,
-        sql`WITH pv AS (SELECT * FROM events WHERE ts >= now() - make_interval(days => ${days}) AND name = 'pageview')
+        sql`WITH pv AS (SELECT * FROM events WHERE ts >= (date_trunc('day', now() AT TIME ZONE ${TZ}) - make_interval(days => ${days - 1})) AT TIME ZONE ${TZ} AND name = 'pageview')
             SELECT 'referrer' AS k, coalesce(referrer, 'Direct') AS v, count(DISTINCT visitor)::int AS n FROM pv GROUP BY 2
             UNION ALL SELECT 'utm', utm, count(DISTINCT visitor)::int FROM pv WHERE utm IS NOT NULL GROUP BY 2
             UNION ALL SELECT 'country', coalesce(country, '?'), count(DISTINCT visitor)::int FROM pv GROUP BY 2
@@ -46,16 +47,16 @@ export async function GET(request) {
             UNION ALL SELECT 'lang', coalesce(lang, '?'), count(DISTINCT visitor)::int FROM pv GROUP BY 2
             UNION ALL SELECT 'theme', coalesce(theme, '?'), count(DISTINCT visitor)::int FROM pv GROUP BY 2`,
         sql`SELECT name AS k, coalesce(label, '') AS v, count(*)::int AS n, count(DISTINCT visitor)::int AS u
-            FROM events WHERE ts >= now() - make_interval(days => ${days}) AND name NOT IN ('pageview', 'leave')
+            FROM events WHERE ts >= (date_trunc('day', now() AT TIME ZONE ${TZ}) - make_interval(days => ${days - 1})) AT TIME ZONE ${TZ} AND name NOT IN ('pageview', 'leave')
             GROUP BY 1, 2`,
         sql`WITH v AS (
               SELECT visitor, max(ts) AS last FROM events
-              WHERE ts >= now() - make_interval(days => ${days})
+              WHERE ts >= (date_trunc('day', now() AT TIME ZONE ${TZ}) - make_interval(days => ${days - 1})) AT TIME ZONE ${TZ}
               GROUP BY visitor ORDER BY max(ts) DESC LIMIT ${RECENT_VISITS})
             SELECT e.visitor, e.ts, e.name, e.label, e.value, e.referrer, e.utm, e.country, e.city,
                    e.device, e.browser, e.os, e.lang
             FROM events e JOIN v USING (visitor)
-            WHERE e.ts >= now() - make_interval(days => ${days})
+            WHERE e.ts >= (date_trunc('day', now() AT TIME ZONE ${TZ}) - make_interval(days => ${days - 1})) AT TIME ZONE ${TZ}
             ORDER BY v.last DESC, e.ts ASC`,
         sql`SELECT count(DISTINCT visitor)::int AS n FROM events WHERE ts > now() - interval '5 minutes'`,
       ],

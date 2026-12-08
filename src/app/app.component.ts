@@ -1,4 +1,4 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { take } from 'rxjs';
 import { AnalyticsService } from './core/analytics.service';
@@ -18,8 +18,9 @@ export class AppComponent implements AfterViewInit {
     _theme: ThemeService,
     _seo: SeoService,
     private translate: TranslateService,
-    private analytics: AnalyticsService,
   ) {}
+
+  private readonly analytics = inject(AnalyticsService);
 
   /**
    * The sections only exist after Angular renders, so the browser's own jump to
