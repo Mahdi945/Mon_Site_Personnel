@@ -51,7 +51,8 @@ const shortDate = (key: string) =>
 
 /**
  * Private visitor dashboard at /mahdenstats (bootstrapped instead of the portfolio by main.ts).
- * Not linked anywhere; the data API needs the STATS_PASSWORD, which is kept in sessionStorage.
+ * Not linked anywhere; the data API needs the STATS_PASSWORD. It is kept in localStorage when
+ * "Remember this device" is ticked (stays logged in), otherwise in sessionStorage (until the tab closes).
  */
 @Component({
   selector: 'app-root',
@@ -70,6 +71,8 @@ export class StatsComponent {
   readonly breakdowns = BREAKDOWNS;
 
   readonly key = signal(this.readKey());
+  /** "Remember this device" on the login form; applied once the password is accepted. */
+  readonly remember = signal(true);
   readonly days = signal(30);
   readonly data = signal<StatsResponse | null>(null);
   readonly status = signal<'login' | 'loading' | 'ready' | 'error'>(this.key() ? 'loading' : 'login');
@@ -170,18 +173,16 @@ export class StatsComponent {
     if (this.key()) this.load();
   }
 
-  login(password: string): void {
+  login(password: string, remember: boolean): void {
     if (!password) return;
+    this.remember.set(remember);
     this.key.set(password);
     this.load();
   }
 
   logout(): void {
-    try {
-      sessionStorage.removeItem(KEY_STORAGE);
-    } catch {
-      /* storage blocked */
-    }
+    session.remove(KEY_STORAGE);
+    safeStorage.remove(KEY_STORAGE);
     this.key.set('');
     this.data.set(null);
     this.status.set('login');
@@ -218,10 +219,14 @@ export class StatsComponent {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       this.data.set(body);
       this.status.set('ready');
-      try {
-        sessionStorage.setItem(KEY_STORAGE, this.key());
-      } catch {
-        /* storage blocked: stay logged in for this page only */
+      // Remembered: localStorage (survives closing the browser); otherwise only this tab.
+      // If storage is blocked you simply stay logged in for this page.
+      if (this.remember()) {
+        safeStorage.set(KEY_STORAGE, this.key());
+        session.remove(KEY_STORAGE);
+      } else {
+        session.set(KEY_STORAGE, this.key());
+        safeStorage.remove(KEY_STORAGE);
       }
       // Your own visits should not count: the first successful login turns counting off here.
       if (safeStorage.get(OPT_OUT_KEY) === null) {
@@ -333,13 +338,34 @@ export class StatsComponent {
   }
 
   private readKey(): string {
-    try {
-      return sessionStorage.getItem(KEY_STORAGE) ?? '';
-    } catch {
-      return '';
-    }
+    return session.get(KEY_STORAGE) ?? safeStorage.get(KEY_STORAGE) ?? '';
   }
 }
+
+/** sessionStorage that never throws (same reason as safeStorage). */
+const session = {
+  get(key: string): string | null {
+    try {
+      return sessionStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key: string, value: string): void {
+    try {
+      sessionStorage.setItem(key, value);
+    } catch {
+      /* storage blocked */
+    }
+  },
+  remove(key: string): void {
+    try {
+      sessionStorage.removeItem(key);
+    } catch {
+      /* storage blocked */
+    }
+  },
+};
 
 /** Rounds the chart's top value up to 4, 10, 20, 50, 100… so the half-way grid label is a whole number. */
 function niceMax(v: number): number {

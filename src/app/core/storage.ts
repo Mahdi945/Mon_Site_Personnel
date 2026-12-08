@@ -18,4 +18,11 @@ export const safeStorage = {
       /* storage blocked or full: the choice just isn't remembered */
     }
   },
+  remove(key: string): void {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      /* storage blocked: nothing was stored */
+    }
+  },
 };

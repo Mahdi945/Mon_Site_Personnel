@@ -19,12 +19,17 @@
 
   @switch (status()) {
     @case ('login') {
-      <form class="card login" (submit)="$event.preventDefault(); login(pw.value)">
+      <form class="card login" (submit)="$event.preventDefault(); login(pw.value, rememberBox.checked)">
         <label for="pw">Password</label>
         <div class="row">
           <input #pw id="pw" type="password" autocomplete="current-password" required autofocus />
           <button type="submit" class="btn btn-primary btn-sm">Open</button>
         </div>
+        <label class="remember">
+          <input #rememberBox type="checkbox" [checked]="remember()" />
+          Remember this device
+          <small class="muted">Stay logged in here until you log out. Only tick this on your own devices.</small>
+        </label>
         @if (error()) {<p class="err" role="alert">{{ error() }}</p>}
       </form>
     }
