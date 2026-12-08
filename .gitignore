@@ -43,3 +43,6 @@ Thumbs.db
 
 # Unredacted originals (birth date, ID numbers): never commit or deploy
 /private
+
+.vercel
+.env*
