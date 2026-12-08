@@ -1,0 +1,220 @@
+<main class="container stats">
+  <header class="top">
+    <div class="section-head">
+      <span class="kicker">Private</span>
+      <h1 class="section-title">Visitor statistics</h1>
+      <p class="section-sub">
+        Anonymous, cookieless counts from the live portfolio. A “visit” is one person on one day; times are Berlin time.
+      </p>
+    </div>
+    <div class="tools">
+      <button type="button" class="icon-btn" (click)="theme.toggle()" aria-label="Toggle light / dark mode" title="Toggle light / dark mode">
+        <i class="fa-solid" [class.fa-sun]="theme.theme() === 'dark'" [class.fa-moon]="theme.theme() === 'light'"></i>
+      </button>
+      @if (key()) {
+        <button type="button" class="btn btn-ghost btn-sm" (click)="logout()"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+      }
+    </div>
+  </header>
+
+  @switch (status()) {
+    @case ('login') {
+      <form class="card login" (submit)="$event.preventDefault(); login(pw.value)">
+        <label for="pw">Password</label>
+        <div class="row">
+          <input #pw id="pw" type="password" autocomplete="current-password" required autofocus />
+          <button type="submit" class="btn btn-primary btn-sm">Open</button>
+        </div>
+        @if (error()) {<p class="err" role="alert">{{ error() }}</p>}
+      </form>
+    }
+    @case ('loading') {
+      <p class="muted state"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading…</p>
+    }
+    @case ('error') {
+      <div class="card state">
+        <p class="err" role="alert">{{ error() }}</p>
+        <button type="button" class="btn btn-ghost btn-sm" (click)="load()">Try again</button>
+      </div>
+    }
+    @case ('ready') {
+      @if (data(); as d) {
+        <div class="bar-row">
+          <div class="ranges" role="group" aria-label="Time range">
+            @for (r of ranges; track r.days) {
+              <button type="button" [class.active]="days() === r.days" [attr.aria-pressed]="days() === r.days" (click)="setRange(r.days)">
+                {{ r.label }}
+              </button>
+            }
+          </div>
+          <span class="live"><span class="dot"></span> {{ d.live }} online now</span>
+          <button type="button" class="icon-btn" (click)="load()" aria-label="Refresh" title="Refresh"><i class="fa-solid fa-rotate"></i></button>
+        </div>
+        @if (error()) {<p class="err" role="alert">{{ error() }}</p>}
+
+        <section class="tiles" aria-label="Totals">
+          <div class="card tile"><span class="muted">Visits</span><strong>{{ d.totals.visits }}</strong></div>
+          <div class="card tile"><span class="muted">Page views</span><strong>{{ d.totals.pageviews }}</strong></div>
+          <div class="card tile"><span class="muted">Avg. time on site</span><strong>{{ duration(d.totals.avg_seconds) }}</strong></div>
+          <div class="card tile">
+            <span class="muted">Visits that clicked something</span><strong>{{ engagedPct() }} %</strong>
+          </div>
+          <div class="card tile"><span class="muted">CV opened</span><strong>{{ d.totals.cv_downloads }}</strong></div>
+          <div class="card tile"><span class="muted">Messages sent</span><strong>{{ d.totals.messages }}</strong></div>
+        </section>
+
+        <section class="card chart-card">
+          <div class="chart-head">
+            <h2>Visits per {{ perWeek() ? 'week' : 'day' }}</h2>
+            <p class="tip" role="status">
+              @if (hovered(); as h) {
+                <strong>{{ h.label }}</strong> · {{ h.visits }} visits · {{ h.pageviews }} page views
+              } @else {
+                <span class="muted">Point at a bar for details</span>
+              }
+            </p>
+          </div>
+          <div class="chart">
+            <div class="grid" aria-hidden="true">
+              <span class="mono" style="--y: 100%">{{ chartMax() }}</span>
+              <span class="mono" style="--y: 50%">{{ chartMax() / 2 }}</span>
+              <span class="mono" style="--y: 0%">0</span>
+            </div>
+            <div class="bars" [class.dense]="buckets().length > 40" (mouseleave)="hovered.set(null)">
+              @for (b of buckets(); track b.key) {
+                <div
+                  class="col"
+                  tabindex="0"
+                  [attr.aria-label]="b.label + ': ' + b.visits + ' visits, ' + b.pageviews + ' page views'"
+                  (mouseenter)="hovered.set(b)"
+                  (focus)="hovered.set(b)"
+                  (blur)="hovered.set(null)"
+                >
+                  <div class="bar" [class.on]="hovered() === b" [style.height.%]="(b.visits / chartMax()) * 100"></div>
+                </div>
+              }
+            </div>
+          </div>
+          <div class="axis mono muted" aria-hidden="true">
+            <span>{{ buckets().at(0)?.label }}</span>
+            <span>{{ buckets().at(-1)?.label }}</span>
+          </div>
+          <details class="table-view">
+            <summary>Show as table</summary>
+            <table>
+              <thead><tr><th>{{ perWeek() ? 'Week' : 'Day' }}</th><th>Visits</th><th>Page views</th></tr></thead>
+              <tbody>
+                @for (b of buckets(); track b.key) {
+                  <tr><td>{{ b.label }}</td><td>{{ b.visits }}</td><td>{{ b.pageviews }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </details>
+        </section>
+
+        <h2 class="group-title">What visitors do</h2>
+        <div class="cols">
+          <section class="card list">
+            <h3>How far they scroll <small class="muted">% of visits that saw each section</small></h3>
+            <ul>
+              @for (s of funnel(); track s.label) {
+                <li>
+                  <span class="name">{{ s.label }}</span><span class="num mono">{{ s.pct }} %</span>
+                  <span class="track"><span class="fill" [style.width.%]="s.pct"></span></span>
+                </li>
+              }
+            </ul>
+          </section>
+          @for (a of actions(); track a.title) {
+            <section class="card list">
+              <h3>{{ a.title }}</h3>
+              @if (a.rows.length) {
+                <ul>
+                  @for (r of a.rows; track r.label) {
+                    <li>
+                      <span class="name">{{ r.label }}</span><span class="num mono">{{ r.n }}</span>
+                      <span class="track"><span class="fill" [style.width.%]="pct(r.n, a.rows)"></span></span>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="muted empty">Nothing yet.</p>
+              }
+            </section>
+          }
+        </div>
+
+        <h2 class="group-title">Who visits</h2>
+        <div class="cols">
+          @for (b of breakdowns; track b.key) {
+            @if (rows(b.key); as list) {
+              <section class="card list">
+                <h3>{{ b.title }}</h3>
+                @if (list.length) {
+                  <ul>
+                    @for (r of list.slice(0, 10); track r.label) {
+                      <li>
+                        <span class="name">{{ r.label }}</span><span class="num mono">{{ r.n }}</span>
+                        <span class="track"><span class="fill" [style.width.%]="pct(r.n, list)"></span></span>
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <p class="muted empty">Nothing yet.</p>
+                }
+              </section>
+            }
+          }
+        </div>
+
+        <h2 class="group-title">Latest visits <small class="muted">(newest first, click to see the full path)</small></h2>
+        @if (d.visits.length) {
+          <div class="visits">
+            @for (v of d.visits; track v.id + v.start) {
+              <details class="card visit">
+                <summary>
+                  <span class="when mono">{{ time(v.start) }}</span>
+                  <span class="where"><i class="fa-solid fa-location-dot"></i> {{ place(v) }}</span>
+                  <span class="what muted">
+                    <i class="fa-solid" [class.fa-mobile-screen]="v.device === 'Mobile'" [class.fa-tablet-screen-button]="v.device === 'Tablet'" [class.fa-desktop]="v.device === 'Desktop'"></i>
+                    {{ v.browser }} · {{ v.os }}
+                  </span>
+                  <span class="from muted"><i class="fa-solid fa-arrow-right-to-bracket"></i> {{ source(v) }}</span>
+                  <span class="dur mono">{{ duration(v.seconds) }}</span>
+                  @if (actionCount(v); as n) {
+                    <span class="chip chip-accent">{{ n }} {{ n === 1 ? 'action' : 'actions' }}</span>
+                  }
+                </summary>
+                <ol class="timeline">
+                  @for (e of v.events; track $index) {
+                    @if (describe(e); as x) {
+                      <li [class.strong]="x.strong">
+                        <span class="mono muted">{{ clock(e.ts) }}</span>
+                        <i [class]="x.icon" aria-hidden="true"></i>
+                        <span>{{ x.text }}</span>
+                      </li>
+                    }
+                  }
+                </ol>
+              </details>
+            }
+          </div>
+        } @else {
+          <p class="muted">No visits in this period yet.</p>
+        }
+
+        <footer class="foot muted">
+          <span>
+            @if (optedOut()) {
+              <i class="fa-solid fa-user-slash"></i> Visits from this browser are not counted.
+            } @else {
+              <i class="fa-solid fa-user"></i> Visits from this browser are counted.
+            }
+            <button type="button" class="linkish" (click)="toggleOptOut()">{{ optedOut() ? 'Count them again' : 'Stop counting this browser' }}</button>
+          </span>
+          <span class="mono">Updated {{ clock(d.generatedAt) }}</span>
+        </footer>
+      }
+    }
+  }
+</main>

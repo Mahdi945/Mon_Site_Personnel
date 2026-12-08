@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { CONTACT_ENDPOINT, PROFILE, SOCIALS } from '../../data/portfolio.data';
 import { LanguageService } from '../../core/language.service';
+import { AnalyticsService } from '../../core/analytics.service';
 
 const SEND_TIMEOUT_MS = 15000;
 
@@ -29,6 +30,7 @@ export class ContactComponent {
   readonly topics: Topic[] = ['JOB', 'PROJECT', 'FREELANCE', 'OTHER'];
   private readonly fb = inject(FormBuilder);
   private readonly lang = inject(LanguageService);
+  private readonly analytics = inject(AnalyticsService);
 
   readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.maxLength(100)]],
@@ -83,7 +85,10 @@ export class ContactComponent {
       const data = await res.json().catch(() => ({}));
       const ok = res.ok && (data.success === true || data.success === 'true');
       this.status.set(ok ? 'success' : 'error');
-      if (ok) this.form.reset({ topic: 'JOB' });
+      if (ok) {
+        this.analytics.track('contact_sent', v.topic);
+        this.form.reset({ topic: 'JOB' });
+      }
     } catch {
       this.status.set('error');
     } finally {
@@ -94,6 +99,7 @@ export class ContactComponent {
   async copyEmail(): Promise<void> {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
+      this.analytics.track('copy_email');
       this.copied.set(true);
       setTimeout(() => this.copied.set(false), 2000);
     } catch {

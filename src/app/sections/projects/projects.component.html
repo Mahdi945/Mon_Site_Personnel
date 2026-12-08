@@ -13,7 +13,7 @@
             type="button"
             [attr.aria-pressed]="filter() === f"
             [class.active]="filter() === f"
-            (click)="filter.set(f)"
+            (click)="setFilter(f)"
           >
             {{ 'PROJECTS.FILTERS.' + f | translate }}
             <span class="count mono">{{ count(f) }}</span>
@@ -24,7 +24,7 @@
 
     <div class="grid">
       @for (p of visible(); track p.id) {
-        <article class="card hoverable project" [class.featured]="p.featured" [class.wide]="wide().has(p.id)">
+        <article class="card hoverable project" [attr.data-project]="p.id" [class.featured]="p.featured" [class.wide]="wide().has(p.id)">
           <div class="media">
             @if (p.image) {
               <img [src]="p.image" [alt]="'PROJECTS.ITEMS.' + p.id + '.TITLE' | translate" loading="lazy" />
@@ -61,17 +61,17 @@
 
             <div class="links">
               @if (p.live) {
-                <a class="btn btn-primary btn-sm" [href]="p.live" target="_blank" rel="noopener">
+                <a class="btn btn-primary btn-sm" [href]="p.live" target="_blank" rel="noopener" data-link="live">
                   <i class="fa-solid fa-arrow-up-right-from-square"></i> {{ 'PROJECTS.LIVE' | translate }}
                 </a>
               }
               @if (p.code) {
-                <a class="btn btn-ghost btn-sm" [href]="p.code" target="_blank" rel="noopener">
+                <a class="btn btn-ghost btn-sm" [href]="p.code" target="_blank" rel="noopener" data-link="code">
                   <i class="fa-brands fa-github"></i> {{ (p.code2 ? 'PROJECTS.FRONTEND' : 'PROJECTS.CODE') | translate }}
                 </a>
               }
               @if (p.code2) {
-                <a class="btn btn-ghost btn-sm" [href]="p.code2" target="_blank" rel="noopener">
+                <a class="btn btn-ghost btn-sm" [href]="p.code2" target="_blank" rel="noopener" data-link="backend">
                   <i class="fa-brands fa-github"></i> {{ 'PROJECTS.BACKEND' | translate }}
                 </a>
               }

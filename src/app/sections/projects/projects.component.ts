@@ -1,4 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { AnalyticsService } from '../../core/analytics.service';
 import { PROFILE, PROJECTS, Project, ProjectCategory } from '../../data/portfolio.data';
 
 type Filter = 'ALL' | ProjectCategory;
@@ -12,6 +13,7 @@ export class ProjectsComponent {
   readonly github = PROFILE.github;
   readonly filters: Filter[] = ['ALL', 'DATA', 'WEB', 'OTHER'];
   readonly filter = signal<Filter>('ALL');
+  private readonly analytics = inject(AnalyticsService);
 
   readonly visible = computed<Project[]>(() => {
     const f = this.filter();
@@ -38,6 +40,11 @@ export class ProjectsComponent {
     rest.slice(rest.length - take).forEach((p) => wide.add(p.id));
     return wide;
   });
+
+  setFilter(f: Filter): void {
+    this.filter.set(f);
+    this.analytics.track('filter', f);
+  }
 
   count(f: Filter): number {
     return f === 'ALL' ? PROJECTS.length : PROJECTS.filter((p) => p.categories.includes(f)).length;
