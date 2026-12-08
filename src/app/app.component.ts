@@ -1,6 +1,7 @@
-import { AfterViewInit, Component } from '@angular/core';
+import { AfterViewInit, Component, inject } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { take } from 'rxjs';
+import { AnalyticsService } from './core/analytics.service';
 import { LanguageService } from './core/language.service';
 import { SeoService } from './core/seo.service';
 import { ThemeService } from './core/theme.service';
@@ -19,11 +20,14 @@ export class AppComponent implements AfterViewInit {
     private translate: TranslateService,
   ) {}
 
+  private readonly analytics = inject(AnalyticsService);
+
   /**
    * The sections only exist after Angular renders, so the browser's own jump to
    * "#section" on page load misses. Re-do it once the texts are loaded.
    */
   ngAfterViewInit(): void {
+    this.analytics.observeSections();
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (!id) return;
     this.translate

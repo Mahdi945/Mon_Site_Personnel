@@ -39,10 +39,13 @@ There are no unit tests; check changes in the browser (dark + light theme, one R
 | Certificate PDFs | `public/certificates/` |
 | SEO, JSON-LD, theme pre-boot script | `src/index.html` |
 | Build output dir, redirects, cache headers | `vercel.json` |
+| Visitor tracking (client) | `src/app/core/analytics.service.ts` |
+| Visitor dashboard `/mahdenstats` | `src/app/stats/` (bootstrapped by `src/main.ts` on that path) |
+| Serverless functions (stats) | `api/collect.mjs`, `api/stats.mjs`, `api/_lib/shared.mjs` |
 
 ## Conventions
 
-- NgModule app (`app.module.ts`, components are not standalone). Declare every new component there.
+- NgModule app (`app.module.ts`, components are not standalone). Declare every new component there; the only exception is the private dashboard, which `main.ts` bootstraps from its own `StatsModule` so it stays out of the portfolio bundle.
 - Use signals, `inject()`, and the `@if` / `@for` / `@switch` control flow.
 - Colours only through CSS variables (`--accent`, `--accent-2`, `--accent-3`, `--sun`, `--gradient`, `--gradient-btn`, `--on-accent`, …). No hard-coded hex values in components. Palette: coral `#ff7a50`, pink `#ff4f9a`, violet `#9b6bff`, sun `#ffc83d`.
 - Every section needs a `section-head` with kicker/title/sub and `appReveal` on revealed elements.
@@ -60,6 +63,14 @@ There are no unit tests; check changes in the browser (dark + light theme, one R
 - Regenerate all 6 PDFs after any change to experience, projects, skills, certificates or contact data.
 - Every CV must stay exactly 2 pages, with the header fully visible. Check page count after building; German and French are the longest.
 - The portfolio link on the CV is a translated "My Portfolio" label pointing to the Vercel URL (not `mahdibey.tech`, which is not working).
+
+## Visitor statistics
+
+- Cookieless, self-built: `AnalyticsService` sends events with `sendBeacon` to `/api/collect` (Vercel function) which writes to Neon Postgres (`DATABASE_URL`, table `events`, created on first use, rows older than 400 days deleted). No IP is stored; a visitor is an HMAC of IP + user agent + Berlin date, keyed with the env var `VISITOR_SALT` (random, at least 32 characters; without it nothing is stored), so it changes daily.
+- Only the hosts in `TRACKED_HOSTS` are counted (listed in both `analytics.service.ts` and `api/_lib/shared.mjs`); previews and localhost are not.
+- Dashboard: `/mahdenstats`, English only, password = env var `STATS_PASSWORD` on Vercel (at least 20 characters, otherwise every login is refused; there is no rate limit, so it must be long and random). "Days" are whole Berlin calendar days including today. It must never be linked from the site, the sitemap or `robots.txt`. Logging in turns off counting for that browser.
+- New tracked action: add the name to `EventName` (client), `EVENTS` (server, with max label length) and a line in `StatsComponent.describe()` / `actions`.
+- `ng serve` has no `/api`; test the functions with `vercel dev` or on a preview deployment.
 
 ## Content rules
 

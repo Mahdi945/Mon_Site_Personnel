@@ -1,4 +1,4 @@
-<section id="case-study" class="section case">
+<section id="case-study" class="section case" data-project="CASE_STUDY">
   <div class="container">
     <div class="section-head" appReveal>
       <span class="kicker">{{ 'CASE.KICKER' | translate }}</span>
@@ -56,10 +56,10 @@
         </div>
 
         <div class="cta">
-          <a class="btn btn-primary btn-sm" [href]="live" target="_blank" rel="noopener">
+          <a class="btn btn-primary btn-sm" [href]="live" target="_blank" rel="noopener" data-link="live">
             <i class="fa-solid fa-play"></i> {{ 'CASE.CTA_LIVE' | translate }}
           </a>
-          <a class="btn btn-ghost btn-sm" [href]="code" target="_blank" rel="noopener">
+          <a class="btn btn-ghost btn-sm" [href]="code" target="_blank" rel="noopener" data-link="code">
             <i class="fa-brands fa-github"></i> {{ 'PROJECTS.CODE' | translate }}
           </a>
         </div>
