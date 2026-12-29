@@ -186,6 +186,10 @@
         "TITLE": "TRX 2.0 · Trasenix",
         "DESC": "Mein aktuelles Projekt bei Trasenix: die Modernisierung einer Datenplattform für den deutschen Pflegeimmobilienmarkt. Ziel ist der Umbau eines Legacy-Monolithen zu einer modularen, cloudfähigen Plattform mit automatisierter Datenerfassung, KI-gestützten Reports, Kartengenerierung und feingranularer Rechteverwaltung."
       },
+      "FOOTBALL": {
+        "TITLE": "Foot Lelli Tmout · Fußball-Datenplattform",
+        "DESC": "Mein erstes Data-Engineering-Projekt: eine End-to-End-Plattform, die Fußballdaten aus 8 freien Quellen für 26 Wettbewerbe sammelt. Dagster steuert die Batch-Ladeprozesse in einen Data Lake und ein PostgreSQL-Data-Warehouse, das mit dbt modelliert und getestet wird; Live-Ergebnisse laufen als Stream über Redpanda (Kafka). Ein Tormodell mit scikit-learn berechnet Siegchancen. Eine FastAPI- und React-App zeigt Ergebnisse, ein Quiz mit 17.000 automatisch erzeugten Fragen und ein Tippspiel mit virtuellen Münzen (kein echtes Geld). Zum Ausprobieren ist ein kostenloses Konto nötig."
+      },
       "PAR": {
         "TITLE": "PAR Predictor · ML-Nowcasting",
         "DESC": "Masterprojekt: ein XGBoost-Modell zur kurzfristigen Vorhersage (Nowcasting) der photosynthetisch aktiven Strahlung (PAR) für Agri-Photovoltaik. Es senkt den Fehler gegenüber der McCree-Formel von 35 % auf ~8 % nRMSE. Bereitgestellt als Streamlit-App mit Live-Wetterdaten, Expertenmodus und Batch-Auswertung ganzer Datensätze."

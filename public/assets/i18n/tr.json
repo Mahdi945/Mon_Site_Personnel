@@ -186,6 +186,10 @@
         "TITLE": "TRX 2.0 · Trasenix",
         "DESC": "Trasenix'teki güncel çalışmam: Almanya bakım gayrimenkulü pazarı için bir veri platformunun modernizasyonuna katkı sağlıyorum. Hedef, eski bir monolitik sistemi otomatik veri toplama, yapay zekâ destekli raporlama, harita oluşturma ve ayrıntılı yetkilendirme içeren modüler, buluta hazır bir platforma dönüştürmek."
       },
+      "FOOTBALL": {
+        "TITLE": "Foot Lelli Tmout · Futbol veri platformu",
+        "DESC": "İlk veri mühendisliği projem: 26 turnuva için 8 ücretsiz kaynaktan futbol verisi toplayan uçtan uca bir platform. Dagster, toplu yüklemeleri bir veri gölüne ve dbt ile modellenip test edilen bir PostgreSQL veri ambarına yönetir; canlı skorlar ise Redpanda (Kafka) üzerinden akış olarak gelir. scikit-learn ile kurulan bir gol modeli kazanma olasılıklarını hesaplar. FastAPI ve React uygulaması sonuçları, otomatik üretilen 17.000 soruluk bir bilgi yarışmasını ve sanal jetonlarla oynanan bir tahmin oyununu (gerçek para yok) sunar. Denemek için ücretsiz bir hesap gerekir."
+      },
       "PAR": {
         "TITLE": "PAR Predictor · ML ile anlık tahmin",
         "DESC": "Yüksek lisans projesi: tarımsal fotovoltaik sistemler için fotosentetik aktif radyasyonu (PAR) anlık tahmin eden (nowcasting) bir XGBoost modeli. McCree formülüne göre hatayı %35'ten ~%8 nRMSE'ye düşürüyor. Canlı hava verisi, uzman modu ve toplu veri seti puanlaması sunan bir Streamlit uygulaması olarak yayında."
