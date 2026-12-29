@@ -284,6 +284,16 @@ export const PROJECTS: Project[] = [
     year: '2026',
   },
   {
+    // Private repository (Mahdi945/football-data-platform), so only the live link.
+    id: 'FOOTBALL',
+    categories: ['DATA', 'WEB'],
+    image: 'assets/img/projects/football.svg',
+    tags: ['Python', 'dbt', 'Dagster', 'PostgreSQL', 'Kafka (Redpanda)', 'FastAPI', 'React', 'scikit-learn', 'Docker'],
+    featured: true,
+    live: 'https://footlellitmout.vercel.app/',
+    year: '2026',
+  },
+  {
     id: 'SHIPNOLOGY',
     categories: ['WEB'],
     image: 'assets/img/projects/shipnology.webp',

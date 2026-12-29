@@ -186,6 +186,10 @@
         "TITLE": "TRX 2.0 · Trasenix",
         "DESC": "My current work at Trasenix: helping to modernise a data platform for the German care-property market. The goal is to move a legacy monolith to a modular, cloud-ready platform with automated data collection, AI-assisted reporting, map generation and fine-grained access control."
       },
+      "FOOTBALL": {
+        "TITLE": "Foot Lelli Tmout · Football data platform",
+        "DESC": "My first data engineering project: an end-to-end platform that collects football data from 8 free sources for 26 competitions. Dagster orchestrates batch loads into a data lake and a PostgreSQL warehouse modelled and tested with dbt, while live scores stream through Redpanda (Kafka). A scikit-learn goals model computes win chances. A FastAPI and React app serves results, a quiz of 17,000 auto-generated questions and a prediction game with virtual coins (no real money). A free account is needed to try it."
+      },
       "PAR": {
         "TITLE": "PAR Predictor · ML nowcasting",
         "DESC": "Master's project: an XGBoost model that nowcasts photosynthetically active radiation (PAR) for agrivoltaics. It cuts the error from 35% to ~8% nRMSE compared with the McCree formula. Deployed as a Streamlit app with live weather data, an expert mode and batch dataset scoring."

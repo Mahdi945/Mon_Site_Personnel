@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" font-family="Inter, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#120c22"/>
+      <stop offset="1" stop-color="#1d1238"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff7a50"/>
+      <stop offset="0.6" stop-color="#b28dff"/>
+      <stop offset="1" stop-color="#ff4f9a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#b28dff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#b28dff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity="0.08"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#7a6e9c"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- window -->
+  <rect x="60" y="70" width="1080" height="610" rx="22" fill="#160f28" stroke="#3b2f5c" stroke-opacity="0.6"/>
+  <circle cx="98" cy="106" r="7" fill="#f87171"/><circle cx="122" cy="106" r="7" fill="#ffc83d"/><circle cx="146" cy="106" r="7" fill="#3ee0a1"/>
+  <text x="600" y="112" fill="#7a6e9c" font-size="16" text-anchor="middle">football-data-platform · pipeline</text>
+  <line x1="60" y1="138" x2="1140" y2="138" stroke="#3b2f5c" stroke-opacity="0.6"/>
+
+  <!-- sources -->
+  <rect x="95" y="170" width="215" height="380" rx="16" fill="#211838" stroke="#ffc83d" stroke-opacity="0.45"/>
+  <text x="117" y="206" fill="#ffffff" font-size="20" font-weight="700">8 free sources</text>
+  <g fill="#a9a1c4" font-size="15">
+    <text x="117" y="246">OpenLigaDB</text>
+    <text x="117" y="281">TheSportsDB</text>
+    <text x="117" y="316">football-data.org</text>
+    <text x="117" y="351">API-Football</text>
+    <text x="117" y="386">openfootball</text>
+    <text x="117" y="421">Transfermarkt data</text>
+    <text x="117" y="456">Wikidata · Commons</text>
+    <text x="117" y="491">Wikipedia</text>
+  </g>
+  <text x="117" y="530" fill="#ffc83d" font-size="14" font-weight="600">26 competitions</text>
+
+  <!-- lane labels -->
+  <text x="365" y="166" fill="#ff7a50" font-size="14" font-weight="600" letter-spacing="1">BATCH · DAGSTER</text>
+  <text x="365" y="406" fill="#ff4f9a" font-size="14" font-weight="600" letter-spacing="1">LIVE · EVERY MINUTE</text>
+
+  <!-- batch lane -->
+  <rect x="365" y="180" width="175" height="80" rx="14" fill="#211838" stroke="#ff7a50" stroke-opacity="0.5"/>
+  <text x="385" y="214" fill="#ffffff" font-size="20" font-weight="700">Data lake</text>
+  <text x="385" y="240" fill="#a9a1c4" font-size="15">raw files</text>
+
+  <rect x="580" y="180" width="195" height="80" rx="14" fill="#211838" stroke="#ff7a50" stroke-opacity="0.5"/>
+  <text x="600" y="214" fill="#ffffff" font-size="20" font-weight="700">dbt warehouse</text>
+  <text x="600" y="240" fill="#a9a1c4" font-size="15">raw → marts · tests</text>
+
+  <rect x="580" y="295" width="195" height="80" rx="14" fill="#211838" stroke="#b28dff" stroke-opacity="0.5"/>
+  <text x="600" y="329" fill="#ffffff" font-size="20" font-weight="700">Win chances</text>
+  <text x="600" y="355" fill="#a9a1c4" font-size="15">goals model · sklearn</text>
+
+  <!-- live lane -->
+  <rect x="365" y="420" width="175" height="80" rx="14" fill="#211838" stroke="#ff4f9a" stroke-opacity="0.5"/>
+  <text x="385" y="454" fill="#ffffff" font-size="20" font-weight="700">Redpanda</text>
+  <text x="385" y="480" fill="#a9a1c4" font-size="15">Kafka stream</text>
+
+  <rect x="580" y="420" width="195" height="80" rx="14" fill="#211838" stroke="#ff4f9a" stroke-opacity="0.5"/>
+  <text x="600" y="454" fill="#ffffff" font-size="20" font-weight="700">Live scores</text>
+  <text x="600" y="480" fill="#a9a1c4" font-size="15">PostgreSQL · live</text>
+
+  <!-- serving -->
+  <rect x="815" y="180" width="285" height="80" rx="14" fill="#211838" stroke="#b28dff" stroke-opacity="0.5"/>
+  <text x="835" y="214" fill="#ffffff" font-size="20" font-weight="700">FastAPI</text>
+  <text x="835" y="240" fill="#a9a1c4" font-size="15">REST API · accounts · game</text>
+
+  <rect x="815" y="295" width="285" height="255" rx="16" fill="#211838" stroke="#b28dff" stroke-opacity="0.5"/>
+  <text x="835" y="331" fill="#ffffff" font-size="20" font-weight="700">React web app</text>
+  <rect x="835" y="350" width="245" height="46" rx="12" fill="#2a1f45"/>
+  <circle cx="858" cy="373" r="6" fill="#ff4f9a"/>
+  <text x="874" y="379" fill="#eee9f8" font-size="15">Matches &amp; live scores</text>
+  <rect x="835" y="406" width="245" height="46" rx="12" fill="#2a1f45"/>
+  <circle cx="858" cy="429" r="6" fill="#b28dff"/>
+  <text x="874" y="435" fill="#eee9f8" font-size="15">Quiz · 17,000 questions</text>
+  <rect x="835" y="462" width="245" height="46" rx="12" fill="#2a1f45"/>
+  <circle cx="858" cy="485" r="6" fill="#ffc83d"/>
+  <text x="874" y="491" fill="#eee9f8" font-size="15">Halal Bets · virtual coins</text>
+  <text x="835" y="532" fill="#7a6e9c" font-size="13">installable web app (PWA)</text>
+
+  <!-- arrows -->
+  <g stroke="#7a6e9c" stroke-width="2.5" fill="none" marker-end="url(#arrow)">
+    <path d="M310 220H360"/>
+    <path d="M310 460H360"/>
+    <path d="M540 220H575"/>
+    <path d="M540 460H575"/>
+    <path d="M677 260V290"/>
+    <path d="M775 220H810"/>
+    <path d="M775 335H810"/>
+    <path d="M775 460H810"/>
+    <path d="M957 260V290"/>
+  </g>
+
+  <!-- stack chips -->
+  <g font-size="15" font-weight="600" fill="#ffffff">
+    <rect x="95" y="592" width="110" height="40" rx="20" fill="#2a1f45"/><text x="150" y="617" text-anchor="middle">Dagster</text>
+    <rect x="215" y="592" width="80" height="40" rx="20" fill="#2a1f45"/><text x="255" y="617" text-anchor="middle">dbt</text>
+    <rect x="305" y="592" width="105" height="40" rx="20" fill="#2a1f45"/><text x="357" y="617" text-anchor="middle">Docker</text>
+    <rect x="420" y="592" width="160" height="40" rx="20" fill="#2a1f45"/><text x="500" y="617" text-anchor="middle">GitHub Actions</text>
+    <rect x="590" y="592" width="150" height="40" rx="20" fill="#2a1f45"/><text x="665" y="617" text-anchor="middle">Vercel · Neon</text>
+  </g>
+  <rect x="930" y="586" width="170" height="52" rx="26" fill="url(#acc)"/>
+  <text x="1015" y="619" fill="#ffffff" font-size="20" font-weight="700" text-anchor="middle">Data Eng.</text>
+</svg>
