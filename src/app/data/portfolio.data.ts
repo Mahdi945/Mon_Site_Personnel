@@ -287,7 +287,7 @@ export const PROJECTS: Project[] = [
     // Private repository (Mahdi945/football-data-platform), so only the live link.
     id: 'FOOTBALL',
     categories: ['DATA', 'WEB'],
-    image: 'assets/img/projects/football.svg',
+    image: 'assets/img/projects/football.webp',
     tags: ['Python', 'dbt', 'Dagster', 'PostgreSQL', 'Kafka (Redpanda)', 'FastAPI', 'React', 'scikit-learn', 'Docker'],
     featured: true,
     live: 'https://footlellitmout.vercel.app/',
